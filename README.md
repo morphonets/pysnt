@@ -147,6 +147,9 @@ Prefer conda/mamba? `mamba env create -f environment-dev.yml && mamba activate p
 does the same. Select the resulting interpreter in your IDE (see the
 [install docs](https://pysnt.readthedocs.io/en/latest/install.html#choosing-an-interpreter-ides-and-notebooks)).
 
+> IDEs like PyCharm may only install core dependencies on project import. In that case
+> tun `pip install -e ".[dev]"` in its terminal (with the project interpreter active) to get pytest and the other dev tools.
+
 ### Project Structure
 
 ```
