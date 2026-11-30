@@ -121,8 +121,12 @@ def _print_dataframe(df, title="DataFrame", **kwargs) -> None:
     if precision is None or not isinstance(precision, int) or precision < 0:
         precision = 6
 
-    # Handle None values in DataFrame that can cause formatting issues
-    df_display = df.copy().fillna('None')
+    # Handle None values in DataFrame that can cause formatting issues. Only
+    # columns with missing values are cast to object (pandas 3+ rejects filling
+    # numeric columns with a string), so other columns keep numeric formatting
+    df_display = df.copy()
+    for col in df_display.columns[df_display.isna().any().to_numpy()]:
+        df_display[col] = df_display[col].astype(object).fillna('None')
 
     with pandas.option_context('display.max_rows', max_rows,
                                'display.max_columns', max_cols,

@@ -144,6 +144,7 @@ gui = { features = ["gui"], solve-group = "default" }
 info = { features = ["info"], solve-group = "default" }
 java = { features = ["java"], solve-group = "default" }
 napari = { features = ["napari"], solve-group = "default" }
+test = { features = ["display", "info"], solve-group = "default" }
 
 [tool.pixi.tasks]
 
@@ -153,3 +154,7 @@ openjdk = "21.*"
 pip = ">=26.2.2,<27"
 cairo = ">=1.18.6,<2"
 jupyterlab = ">=4.6.6,<5"
+pytest = "*"
+pytest-timeout = "*"
+nbclient = "*"
+typing_extensions = "*"
