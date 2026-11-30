@@ -145,6 +145,8 @@ info = { features = ["info"], solve-group = "default" }
 java = { features = ["java"], solve-group = "default" }
 napari = { features = ["napari"], solve-group = "default" }
 test = { features = ["display", "info"], solve-group = "default" }
+# Own solve (no solve-group): twine pins docutils, which conflicts with sphinx in the docs environment
+release = { features = ["release"] }
 
 [tool.pixi.tasks]
 
@@ -158,6 +160,16 @@ pytest = "*"
 pytest-timeout = "*"
 nbclient = "*"
 typing_extensions = "*"
+
+[tool.pixi.feature.release.dependencies]
+python-build = "*"
+twine = "*"
+
+[tool.pixi.feature.release.tasks]
+# Clean build of the sdist and wheel, then validate the metadata
+build = { cmd = "rm -rf dist && python -m build && twine check dist/*", description = "Build sdist and wheel into dist/ and run twine check" }
+# Irreversible: PyPI never accepts the same version twice. Run build first
+publish = { cmd = "twine upload dist/*", description = "Upload dist/* to PyPI" }
 
 [tool.pixi.system-requirements]
 macos = "14.0"
