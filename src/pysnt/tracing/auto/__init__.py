@@ -35,7 +35,15 @@ CURATED_CLASSES = [
 EXTENDED_CLASSES = [
     "AbstractAutoTracer",
     "AbstractGWDTTracer",
+    "AutoTraceTrainer",
     "ComponentReconnector",
+    "ImageProbe",
+    "OccupancyMask",
+    "SavedTipDetection",
+    "TipDetectionConfig",
+    "TipDetector",
+    "TipFinder",
+    "TipTrainingPaths",
 ]
 
 # =============================================================================

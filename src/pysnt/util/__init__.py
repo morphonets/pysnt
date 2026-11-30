@@ -32,6 +32,7 @@ CURATED_CLASSES = [
 # Extended classes - available via get_class() after discovery
 EXTENDED_CLASSES = [
     "CircleCursor3D",
+    "CloseableIterator",
     "DiskCursor3D",
     "GLUtils",
     "Integration",
@@ -42,8 +43,10 @@ EXTENDED_CLASSES = [
     "PathCursor",
     "PointDeduplicator",
     "PointInCanvas",
+    "SNTDoctor",
     "ShollPoint",
     "SigmaUtils",
+    "UpdateChecker",
 ]
 
 

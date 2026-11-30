@@ -18,8 +18,8 @@ CURATED_CLASSES = [
     "InsectBrainLoader",
     "MouseLightLoader",
     "MouseLightQuerier",
-    "NeurolucidaImporter",
     "NeuroMorphoLoader",
+    "NeurolucidaImporter",
     "RemoteSWCLoader",
     "WekaModelLoader",
 ]
@@ -28,6 +28,7 @@ CURATED_CLASSES = [
 # These are less commonly used classes that are loaded on-demand
 EXTENDED_CLASSES = [
     "NDFImporter",
+    "RemoteRetriever",
     "SWCExportException",
     "TracesFileFormatException",
 ]

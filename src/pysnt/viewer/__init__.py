@@ -18,6 +18,7 @@ CURATED_CLASSES = [
     "Bvv",
     "BvvMultiSource",
     "BvvUtils",
+    "FigureUtils",
     "MultiViewer2D",
     "MultiViewer3D",
     "OBJMesh",
@@ -28,10 +29,14 @@ CURATED_CLASSES = [
 # Extended classes - available via get_class() after discovery
 EXTENDED_CLASSES = [
     "AbstractBigViewer",
+    "BdvRegionSelector",
     "BvvProfiler",
+    "BvvRegionSelector",
     "GraphViewer",
     "Keyframe",
     "PathPlayer",
+    "RegionSelector",
+    "ViewerMaterializer",
 ]
 
 
