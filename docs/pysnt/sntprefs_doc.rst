@@ -80,7 +80,7 @@ Getters Methods
 
 .. py:method:: get(String, String)
 
-   Gets a string preference value.
+   Gets a persisted key as a ``String``.
 
 
 .. py:method:: getAutoLoadToolbarButton()
@@ -110,7 +110,7 @@ Getters Methods
 
 .. py:method:: getBoolean(String, boolean)
 
-   Gets a boolean preference value.
+   Gets a persisted key as a ``boolean``.
 
 
 .. py:method:: getBvvCacheMB()
@@ -181,6 +181,11 @@ Getters Methods
 .. py:method:: getThreads()
 
    Gets the current number of threads setting.
+
+
+.. py:method:: getTipDetectionDir()
+
+   Returns the directory of the saved tip detection parameters, or null if workspace doesn't exist.
 
 
 .. py:method:: getUseNativeFileChooser()
@@ -404,6 +409,11 @@ Other Methods
 .. py:method:: lastKnownDir()
 
    
+
+
+.. py:method:: put(Class, String, String)
+
+   Saves a key/value pair in persistent storage.
 
 
 .. py:method:: selectedPathColor()

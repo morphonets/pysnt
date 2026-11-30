@@ -154,6 +154,15 @@ Getters Methods
    Gets whether SNT is currently running in Stream mode ("SNT Stream"), i.e., tethered to a streamed dataset (N5/OME-Zarr/IMS/BDV-XML) via the Big Data Loader, with no in-core ``ImagePlus``/classic canvas available. Several script-facing APIs (ImagePlus-based snapshots, ROI-based inputs, ``SNT#rebuildDisplayCanvases()``, etc.) are not available in this mode. Scripts can use this method to detect that and abort/adapt early.
 
 
+Analysis Methods
+~~~~~~~~~~~~~~~~
+
+
+.. py:method:: newMeasureUI()
+
+   Instantiates a new Measurements dialog (not yet displayed) for the specified trees.
+
+
 Visualization Methods
 ~~~~~~~~~~~~~~~~~~~~~
 
@@ -239,6 +248,8 @@ Other Methods
 .. py:method:: initialize(boolean)
 
    Initializes SNT from an ``ImgPlus`` image. This is the imglib2 counterpart of ``initialize(ImagePlus, boolean)``.
+
+   Headless operation: in headless mode no display canvases are assembled, but the image data is still loaded so that tracing functions that do not require a GUI (e.g., ``SNT.autoTraceSync(java.util.List, sc.fiji.snt.util.PointInImage)`` or ``AStarRefiner``) can be used. Note that instantiating ``SNT`` directly (e.g., ``new SNT(imp)``) does *not* load pixel data: call ``SNT.reloadImage(int, int)`` afterwards.
 
 
 .. py:method:: requireVersion(String)

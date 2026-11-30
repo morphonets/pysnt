@@ -2,7 +2,7 @@ Filtered Method Index
 ====================
 
 Methods filtered by: category 'Getters'
-Total matching methods: **1370**
+Total matching methods: **1405**
 
 Matching Methods
 ----------------
@@ -514,7 +514,7 @@ Matching Methods
    * - :meth:`SNTPrefs.getBoolean`
      - :class:`SNTPrefs`
      - ``bool``
-     - Gets a boolean preference value.
+     - Gets a persisted key as a `boolean`.
    * - :meth:`ConvexHullAnalyzer.getBoundarySize`
      - :class:`ConvexHullAnalyzer`
      - ``float``
@@ -775,6 +775,10 @@ Matching Methods
      - :class:`SNT`
      - ``int``
      - No description available
+   * - :meth:`SNT.getChannelCount`
+     - :class:`SNT`
+     - ``int``
+     - No description available
    * - :meth:`ImpUtils.getChannelStack`
      - :class:`ImpUtils`
      - ``Any``
@@ -995,6 +999,10 @@ Matching Methods
      - :class:`RootAngleAnalyzer`
      - ``float``
      - Computes the Cramér-von Mises statistic between computed root angles and fitted von Mises distribution. A value of 0...
+   * - :meth:`ImpUtils.getCropMetadata`
+     - :class:`ImpUtils`
+     - ``Any``
+     - Retrieves the metadata stored by `setCropMetadata(ImagePlus, long[], int, int)`.
    * - :meth:`ImgUtils.getCtSlice`
      - :class:`ImgUtils`
      - ``Any``
@@ -1391,6 +1399,14 @@ Matching Methods
      - :class:`BvvUtils`
      - ``int``
      - No description available
+   * - :meth:`NeuroMorphoLoader.getFieldValues`
+     - :class:`NeuroMorphoLoader`
+     - ``List[Any]``
+     - Lists the values present in the database for a neuron field.
+   * - :meth:`NeuroMorphoLoader.getFields`
+     - :class:`NeuroMorphoLoader`
+     - ``List[Any]``
+     - Lists the neuron fields that can be used in queries.
    * - :meth:`ImpUtils.getFilePath`
      - :class:`ImpUtils`
      - ``str``
@@ -1538,7 +1554,7 @@ Matching Methods
    * - :meth:`SNT.getFullSourceData`
      - :class:`SNT`
      - ``Any``
-     - Non-generic wrapper around `getStreamedOrLoadedData()`, for callers outside this class that need the full,...
+     - Crop-independent data of any channel, in the same grid as `getFullSourceData()`, at the current frame
    * - :meth:`SNT.getFullSourceDataAsImp`
      - :class:`SNT`
      - ``Any``
@@ -1739,10 +1755,18 @@ Matching Methods
      - :class:`SNTChart`
      - ``Any``
      - Gets an ImagePlus representation of the chart. Creates an ImagePlus object containing a rasterized version of the chart...
+   * - :meth:`IOUtils.getImageExtensions`
+     - :class:`IOUtils`
+     - ``List[str]``
+     - Returns the extensions (lower case, without the leading period) of the core image formats. See `IOUtils.FileType.IMAGE`
    * - :meth:`SNT.getImageFilenamePrefix`
      - :class:`SNT`
      - ``str``
      - Returns a filesystem-safe basename identifying the image currently being traced, for use as a prefix when generating...
+   * - :meth:`SNTUtils.getImageJVersion`
+     - :class:`SNTUtils`
+     - ``str``
+     - No description available
    * - :meth:`SNT.getImagePlus`
      - :class:`SNT`
      - ``Any``
@@ -1983,6 +2007,14 @@ Matching Methods
      - :class:`Viewer3D`
      - ``Any``
      - Returns a reference to control panel.
+   * - :meth:`Bdv.getMarkMode`
+     - :class:`Bdv`
+     - ``Any``
+     - No description available
+   * - :meth:`Bvv.getMarkMode`
+     - :class:`Bvv`
+     - ``Any``
+     - No description available
    * - :meth:`NeurolucidaImporter.getMarkerColors`
      - :class:`NeurolucidaImporter`
      - ``List[Any]``
@@ -2295,6 +2327,10 @@ Matching Methods
      - :class:`SNT`
      - ``float``
      - No description available
+   * - :meth:`NeuroMorphoLoader.getMorphometry`
+     - :class:`NeuroMorphoLoader`
+     - ``Any``
+     - Gets the morphometry of a neuron as computed by NeuroMorpho.org.
    * - :meth:`PathProfiler.getMultiFrameProfile`
      - :class:`PathProfiler`
      - ``List[List[float]]``
@@ -2475,6 +2511,14 @@ Matching Methods
      - :class:`InsectBrainLoader`
      - ``Any``
      - No description available
+   * - :meth:`NeuroMorphoLoader.getNeuronInfo`
+     - :class:`NeuroMorphoLoader`
+     - ``Any``
+     - Gets the metadata of a neuron.
+   * - :meth:`NeuroMorphoLoader.getNeuronNames`
+     - :class:`NeuroMorphoLoader`
+     - ``List[Any]``
+     - Same as `getNeuronNames(Map)`, but stops after retrieving the specified number of names.
    * - :meth:`SNTPrefs.getNextImgExtensions`
      - :class:`SNTPrefs`
      - ``List[Any]``
@@ -2771,6 +2815,10 @@ Matching Methods
      - :class:`TreeStatistics`
      - ``Tree``
      - Returns the set of parsed Paths.
+   * - :meth:`NeuroMorphoLoader.getPartition`
+     - :class:`NeuroMorphoLoader`
+     - ``Dict[str, Any]``
+     - Counts neurons per value of a neuron field.
    * - :meth:`MultiTreeStatistics.getPartitionAsymmetry`
      - :class:`MultiTreeStatistics`
      - ``List[Any]``
@@ -3154,7 +3202,7 @@ Matching Methods
    * - :meth:`NeuroMorphoLoader.getReader`
      - :class:`NeuroMorphoLoader`
      - ``Any``
-     - Gets the SWC data ('CNG version') associated with the specified cell ID as a reader
+     - Gets the SWC data associated with the specified cell ID as a reader
    * - :meth:`RemoteSWCLoader.getReader`
      - :class:`RemoteSWCLoader`
      - ``Any``
@@ -3186,7 +3234,7 @@ Matching Methods
    * - :meth:`IOUtils.getReconstructionExtensions`
      - :class:`IOUtils`
      - ``List[str]``
-     - Returns the extensions (lower case, without the leading period) of the supported reconstruction formats that can be...
+     - Returns the extensions (lower case, without the leading period) of the supported reconstruction formats, optionally...
    * - :meth:`SNTUtils.getReconstructionFiles`
      - :class:`SNTUtils`
      - ``List[str]``
@@ -3198,7 +3246,7 @@ Matching Methods
    * - :meth:`NeuroMorphoLoader.getReconstructionURL`
      - :class:`NeuroMorphoLoader`
      - ``str``
-     - Gets the URL of the SWC file ('CNG version') associated with the specified cell ID.
+     - Gets the URL of the SWC file associated with the specified cell ID. If the CCF version is requested but not available,...
    * - :meth:`RemoteSWCLoader.getReconstructionURL`
      - :class:`RemoteSWCLoader`
      - ``str``
@@ -3627,6 +3675,14 @@ Matching Methods
      - :class:`LinearProfileStats`
      - ``float``
      - No description available
+   * - :meth:`Bvv.getSlab`
+     - :class:`Bvv`
+     - ``List[float]``
+     - Gets the slab set by `setSlab(double)`.
+   * - :meth:`Bvv.getSlabAxis`
+     - :class:`Bvv`
+     - ``int``
+     - Gets the world axis currently aligned with the viewing (depth) direction, i.e., the axis along which `getSlab()` bounds...
    * - :meth:`SearchImageStack.getSlice`
      - :class:`SearchImageStack`
      - ``Any``
@@ -3671,6 +3727,14 @@ Matching Methods
      - :class:`OBJMesh`
      - ``Any``
      - Returns the `BrainAnnotation` (atlas compartment) from which this mesh was retrieved, or null if this mesh was loaded...
+   * - :meth:`Bdv.getSourceCount`
+     - :class:`Bdv`
+     - ``int``
+     - No description available
+   * - :meth:`Bvv.getSourceCount`
+     - :class:`Bvv`
+     - ``int``
+     - No description available
    * - :meth:`Bdv.getSourceData`
      - :class:`Bdv`
      - ``Any``
@@ -3678,6 +3742,14 @@ Matching Methods
    * - :meth:`Bvv.getSourceData`
      - :class:`Bvv`
      - ``Any``
+     - No description available
+   * - :meth:`Bdv.getSourceLevels`
+     - :class:`Bdv`
+     - ``List[Any]``
+     - No description available
+   * - :meth:`Bvv.getSourceLevels`
+     - :class:`Bvv`
+     - ``List[Any]``
      - No description available
    * - :meth:`Bdv.getSourceName`
      - :class:`Bdv`
@@ -3714,6 +3786,14 @@ Matching Methods
    * - :meth:`BvvMultiSource.getSources`
      - :class:`BvvMultiSource`
      - ``List[Any]``
+     - No description available
+   * - :meth:`Bdv.getSourcesAsImg`
+     - :class:`Bdv`
+     - ``Any``
+     - No description available
+   * - :meth:`Bvv.getSourcesAsImg`
+     - :class:`Bvv`
+     - ``Any``
      - No description available
    * - :meth:`ImgUtils.getSpacing`
      - :class:`ImgUtils`
@@ -3995,6 +4075,10 @@ Matching Methods
      - :class:`GrowthAnalysisResults`
      - ``str``
      - No description available
+   * - :meth:`SNTPrefs.getTipDetectionDir`
+     - :class:`SNTPrefs`
+     - ``str``
+     - Returns the directory of the saved tip detection parameters, or null if workspace doesn't exist.
    * - :meth:`DiskBackedGWDTTracer.getTipExtensionDistance`
      - :class:`DiskBackedGWDTTracer`
      - ``float``
@@ -4163,6 +4247,18 @@ Matching Methods
      - :class:`DirectedWeightedGraph`
      - ``List[Any]``
      - No description available
+   * - :meth:`FlyCircuitLoader.getTrees`
+     - :class:`FlyCircuitLoader`
+     - ``List[Any]``
+     - No description available
+   * - :meth:`MouseLightLoader.getTrees`
+     - :class:`MouseLightLoader`
+     - ``List[Any]``
+     - Retrieves multiple neurons concurrently, reporting progress.
+   * - :meth:`NeuroMorphoLoader.getTrees`
+     - :class:`NeuroMorphoLoader`
+     - ``List[Any]``
+     - Retrieves multiple neurons concurrently, see `RemoteRetriever`.
    * - :meth:`NeurolucidaImporter.getTrees`
      - :class:`NeurolucidaImporter`
      - ``List[Any]``
@@ -4171,6 +4267,10 @@ Matching Methods
      - :class:`PathAndFillManager`
      - ``List[Any]``
      - Returns all the paths associated with this PathAndFillManager instance, grouped by Tree.
+   * - :meth:`RemoteSWCLoader.getTrees`
+     - :class:`RemoteSWCLoader`
+     - ``List[Any]``
+     - Retrieves multiple reconstructions concurrently, see `RemoteRetriever`.
    * - :meth:`SNTService.getTrees`
      - :class:`SNTService`
      - ``List[Any]``
@@ -4183,6 +4283,10 @@ Matching Methods
      - :class:`Annotation3D`
      - ``str``
      - Gets the type of this annotation.
+   * - :meth:`IOUtils.getType`
+     - :class:`IOUtils`
+     - ``Any``
+     - Classifies a file from its name alone (case-insensitive). The file is not accessed
    * - :meth:`SNT.getUI`
      - :class:`SNT`
      - ``SNTUI``
@@ -4283,6 +4387,10 @@ Matching Methods
      - :class:`PCAnalyzer`
      - ``List[float]``
      - Computes the variance percentages for an array of principal axes. This is a convenience method that returns the...
+   * - :meth:`NeuroMorphoLoader.getVersion`
+     - :class:`NeuroMorphoLoader`
+     - ``Any``
+     - Gets the version of the SWC files to be retrieved
    * - :meth:`Path.getVersionInUse`
      - :class:`Path`
      - ``Path``
@@ -4807,6 +4915,10 @@ Matching Methods
      - :class:`LabelsToSeeds`
      - ``bool``
      - No description available
+   * - :meth:`SNTUI.isBusy`
+     - :class:`SNTUI`
+     - ``bool``
+     - Assesses whether SNT is in the middle of an operation that importing data (e.g., through drag-and-drop) could corrupt:...
    * - :meth:`SNTPrefs.isBvvCachePromptSuppressed`
      - :class:`SNTPrefs`
      - ``bool``
@@ -4983,6 +5095,14 @@ Matching Methods
      - :class:`SNTChart`
      - ``bool``
      - No description available
+   * - :meth:`BigDataUtils.isHdf5LockingFailure`
+     - :class:`BigDataUtils`
+     - ``bool``
+     - Checks if `t`, or any of its causes, is a `BigDataUtils.Hdf5LockingException`
+   * - :meth:`IOUtils.isImageFile`
+     - :class:`IOUtils`
+     - ``bool``
+     - Checks if a file is a core image, based on its extension only. See `IOUtils.FileType.IMAGE`
    * - :meth:`TreeUtils.isInSubtree`
      - :class:`TreeUtils`
      - ``bool``
@@ -5135,6 +5255,10 @@ Matching Methods
      - :class:`Bvv`
      - ``bool``
      - No description available
+   * - :meth:`SNT.isPathInProgress`
+     - :class:`SNT`
+     - ``bool``
+     - No description available
    * - :meth:`ImpUtils.isPointVisible`
      - :class:`ImpUtils`
      - ``bool``
@@ -5171,14 +5295,22 @@ Matching Methods
      - :class:`SWCPoint`
      - ``bool``
      - No description available
+   * - :meth:`IOUtils.isReconstructionEntry`
+     - :class:`IOUtils`
+     - ``bool``
+     - Whether a zip entry may be a reconstruction file: by name, and not hidden/macOS resource-fork debris
    * - :meth:`IOUtils.isReconstructionFile`
      - :class:`IOUtils`
      - ``bool``
      - Checks if a file is a reconstruction file. Apart from the extension-only check, XML files are recognized as Neurolucida...
-   * - :meth:`SNTUtils.isReconstructionFile`
-     - :class:`SNTUtils`
+   * - :meth:`IOUtils.isReconstructionZip`
+     - :class:`IOUtils`
      - ``bool``
-     - Checks if a file is a reconstruction file, optionally inspecting the header of .xml files (Neurolucida).
+     - Checks if a zip archive holds reconstruction files (and no ROIs). See `sniffZip(File, int)`
+   * - :meth:`BigDataUtils.isRemoteUrl`
+     - :class:`BigDataUtils`
+     - ``bool``
+     - Whether `path` is a remote URL (e.g. `https://.../dataset.ome.zarr`, `s3://bucket/key`, `gs://bucket/key`) rather than...
    * - :meth:`ImageParser2D.isRetrieveIntDensitiesSet`
      - :class:`ImageParser2D`
      - ``bool``
@@ -5191,6 +5323,10 @@ Matching Methods
      - :class:`Viewer3D`
      - ``bool``
      - Checks whether this instance is SNT's Reconstruction Viewer.
+   * - :meth:`IOUtils.isSWCEntry`
+     - :class:`IOUtils`
+     - ``bool``
+     - Whether a zip entry is a SWC file: by name, and not hidden/macOS resource-fork debris
    * - :meth:`IOUtils.isSWCFile`
      - :class:`IOUtils`
      - ``bool``
@@ -5259,6 +5395,10 @@ Matching Methods
      - :class:`SNT`
      - ``bool``
      - No description available
+   * - :meth:`BigDataUtils.isSpimDataXml`
+     - :class:`BigDataUtils`
+     - ``bool``
+     - Checks whether a file is a BigDataViewer dataset descriptor (i.e., its root element is `SpimData`). Only the first few...
    * - :meth:`Viewer3D.isSplitDendritesFromAxons`
      - :class:`Viewer3D`
      - ``bool``
@@ -5498,4 +5638,4 @@ Matching Methods
 
 ----
 
-*Filtered index generated on 2026-11-05 07:43:37*
+*Filtered index generated on 2026-11-29 22:39:43*

@@ -1,9 +1,9 @@
 {
   "class_name": "SNTUI",
   "package": "sc.fiji.snt",
-  "extracted_at": "2026-11-02T00:24:01.712265",
+  "extracted_at": "2026-11-29T22:33:20.333237",
   "extractor_version": "2.0.0",
-  "enhancement_timestamp": "2026-11-05T07:43:36.732757",
+  "enhancement_timestamp": "2026-11-29T22:39:43.049556",
   "enhancement_version": "1.0.0",
   "methods": [
     {
@@ -507,6 +507,26 @@
       "examples": []
     },
     {
+      "name": "isBusy",
+      "overloads": [
+        {
+          "signature": "isBusy() -> boolean",
+          "params": [],
+          "return_type": "bool",
+          "java_return_type": "boolean",
+          "return_description": "true if SNT is busy, i.e., imports should be deferred",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: isBusy",
+      "javadoc_description": "Assesses whether SNT is in the middle of an operation that importing data (e.g., through drag-and-drop) could corrupt: an unfinished path, a search, editing, a running command, etc. Unlike `isReady()`, an unfinished path counts as busy even in states that mask it (e.g., Stream mode reports idle while a path is in progress), and the visibility of the dialog is not considered.",
+      "category": "Getters",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
       "name": "isOtherBigViewerEditing",
       "overloads": [
         {
@@ -639,6 +659,57 @@
       "examples": []
     },
     {
+      "name": "materializeRegionInViewer",
+      "overloads": [
+        {
+          "signature": "materializeRegionInViewer(Runnable) -> void",
+          "params": [
+            {
+              "name": "onMaterialized",
+              "type": "Any",
+              "java_type": "Runnable",
+              "description": "- called (on the EDT) once the region is available. May be null",
+              "javadoc_name": "onMaterialized"
+            }
+          ],
+          "return_type": "None",
+          "java_return_type": "void",
+          "return_description": "",
+          "throws": {}
+        },
+        {
+          "signature": "materializeRegionInViewer(Runnable, Runnable) -> void",
+          "params": [
+            {
+              "name": "onMaterialized",
+              "type": "Any",
+              "java_type": "Runnable",
+              "description": "",
+              "javadoc_name": null
+            },
+            {
+              "name": "onEnded",
+              "type": "Any",
+              "java_type": "Runnable",
+              "description": "",
+              "javadoc_name": null
+            }
+          ],
+          "return_type": "None",
+          "java_return_type": "void",
+          "return_description": "",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: materializeRegionInViewer",
+      "javadoc_description": "Same as `materializeRegionInViewer(Runnable)`",
+      "category": "Visualization",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
       "name": "pause",
       "overloads": [
         {
@@ -763,6 +834,48 @@
       "examples": []
     },
     {
+      "name": "runAutotracingWithConfig",
+      "overloads": [
+        {
+          "signature": "runAutotracingWithConfig(boolean, AutoTraceConfig, boolean) -> void",
+          "params": [
+            {
+              "name": "multiCell",
+              "type": "bool",
+              "java_type": "boolean",
+              "description": "- whether the multi-cell tracer is to be used instead of the single-cell one",
+              "javadoc_name": "multiCell"
+            },
+            {
+              "name": "learned",
+              "type": "AutoTraceConfig",
+              "java_type": "AutoTraceConfig",
+              "description": "",
+              "javadoc_name": "param_1"
+            },
+            {
+              "name": "newCrop",
+              "type": "bool",
+              "java_type": "boolean",
+              "description": "",
+              "javadoc_name": "param_2"
+            }
+          ],
+          "return_type": "None",
+          "java_return_type": "void",
+          "return_description": "",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: runAutotracingWithConfig",
+      "javadoc_description": "Opens the prompt of the (intensity) auto-tracer pre-populated with a learned configuration, replacing any such prompt that is already open",
+      "category": "Utilities",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
       "name": "runAutotracingWizard",
       "overloads": [
         {
@@ -772,17 +885,30 @@
           "java_return_type": "void",
           "return_description": "",
           "throws": {}
+        },
+        {
+          "signature": "runAutotracingWizard(boolean) -> void",
+          "params": [
+            {
+              "name": "newCrop",
+              "type": "bool",
+              "java_type": "boolean",
+              "description": "- whether the image is a crop that was just materialized for this command, for which its notice that commands run on the crop only is omitted",
+              "javadoc_name": "newCrop"
+            }
+          ],
+          "return_type": "None",
+          "java_return_type": "void",
+          "return_description": "",
+          "throws": {}
         }
       ],
       "documentation": "Java method: runAutotracingWizard",
-      "javadoc_description": "Launches the autotracing wizard for the active image.\n\nThe tracer implementation is selected based on image type:\n\n- **Binary images** : `BinaryTracerCmd` (topology-based skeletonization)\n\n- **Grayscale images** : `GWDTTracerCmd` (intensity-weighted distance transform)",
+      "javadoc_description": "Same as `runAutotracingWizard()`",
       "category": "Utilities",
       "deprecated": false,
       "since_version": null,
-      "see_also": [
-        "BinaryTracerCmd",
-        "GWDTTracerCmd"
-      ],
+      "see_also": [],
       "examples": []
     },
     {
@@ -927,6 +1053,34 @@
       "documentation": "Java method: selectTab",
       "javadoc_description": "Activates the specified tab.",
       "category": "Utilities",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
+      "name": "setAbortHook",
+      "overloads": [
+        {
+          "signature": "setAbortHook(Runnable) -> void",
+          "params": [
+            {
+              "name": "hook",
+              "type": "Any",
+              "java_type": "Runnable",
+              "description": "- the action",
+              "javadoc_name": "hook"
+            }
+          ],
+          "return_type": "None",
+          "java_return_type": "void",
+          "return_description": "",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: setAbortHook",
+      "javadoc_description": "Registers (or clears, if null) an action to be run once when the user aborts the current operation (Cancel/Esc), e.g., to stop a long-running computation that is not handled by a `SwingWorker`",
+      "category": "Setters",
       "deprecated": false,
       "since_version": null,
       "see_also": [],
@@ -1204,6 +1358,26 @@
       "since_version": null,
       "see_also": [],
       "examples": []
+    },
+    {
+      "name": "traceRegionInViewer",
+      "overloads": [
+        {
+          "signature": "traceRegionInViewer() -> void",
+          "params": [],
+          "return_type": "None",
+          "java_return_type": "void",
+          "return_description": "",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: traceRegionInViewer",
+      "javadoc_description": "Selects a region in the active BDV/BVV viewer, materializes it, and opens the prompt for automated tracing of the resulting image (Stream mode only)",
+      "category": "Visualization",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
     }
   ],
   "fields": [],
@@ -1255,27 +1429,27 @@
   "deprecated": false,
   "since_version": null,
   "see_also": [
-    "Constant Field Values",
     "BinaryTracerCmd",
-    "Serialized Form",
     "GWDTTracerCmd",
+    "Serialized Form",
+    "Constant Field Values",
     "JDialog"
   ],
   "enhancement_metadata": {
     "matching_statistics": {
-      "total_javadoc_methods": 84,
-      "total_json_methods": 45,
-      "total_matches": 48,
-      "exact_matches": 48,
+      "total_javadoc_methods": 91,
+      "total_json_methods": 50,
+      "total_matches": 55,
+      "exact_matches": 55,
       "signature_matches": 0,
       "fuzzy_matches": 0,
       "name_only_matches": 0,
       "unmatched_javadoc": 36,
-      "unmatched_json": -3,
-      "match_percentage": 57.1
+      "unmatched_json": -5,
+      "match_percentage": 60.4
     },
     "unmatched_javadoc_methods": 36,
     "unmatched_json_methods": 0,
-    "enhancement_quality_score": 0.685
+    "enhancement_quality_score": 0.725
   }
 }

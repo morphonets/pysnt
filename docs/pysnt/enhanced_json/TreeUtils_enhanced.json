@@ -1,9 +1,9 @@
 {
   "class_name": "TreeUtils",
   "package": "sc.fiji.snt.util",
-  "extracted_at": "2026-11-02T00:24:01.759739",
+  "extracted_at": "2026-11-29T22:33:20.385797",
   "extractor_version": "2.0.0",
-  "enhancement_timestamp": "2026-11-05T07:43:36.807376",
+  "enhancement_timestamp": "2026-11-29T22:39:43.115456",
   "enhancement_version": "1.0.0",
   "methods": [
     {
@@ -749,13 +749,13 @@
         }
       ],
       "documentation": "Java method: mergeContinuousPaths",
-      "javadoc_description": "Merges paths that continue along the same trajectory at branch points, reducing fragmentation in auto-traced reconstructions.\n\n**Problem:** Auto-tracers like `GWDTTracer` often create separate paths at every branch point, even when the neurite continues straight through. This may fragment continuous paths into smaller segments.\n\n**Solution:** At each junction where a parent path ends and children begin, this method checks if any child's trajectory aligns with the parent's. If the angle between their direction vectors is below the threshold, the most aligned child is merged into the parent, creating a longer continuous path.\n\n**Algorithm:**\n\n#. For each path with children, compute the parent's end tangent vector (direction at its terminal segment)\n\n#. For each child, compute its start tangent vector\n\n#. Find the child with the smallest angle to the parent direction\n\n#. If this angle ≤ threshold: append child's nodes to parent, reparent grandchildren to the extended parent, remove child from tree\n\n#. Repeat until no more merges are possible\n\n**Criteria for merging:** Two paths are merged when:\n\n- The child starts at the parent's endpoint (branch point)\n\n- The angle between their direction vectors ≤ `angleThreshold`\n\n- The child is the *most aligned* among all siblings\n\n**Example:** A traced axon might be split into 5 paths at 4 branch points: \n```\nBefore: P1 → P2 → P3 → P4 → P5  (with side branches B1, B2, B3, B4)\n After:  P1 (merged trunk) with children B1, B2, B3, B4\n```\n",
+      "javadoc_description": "Merges paths that continue along the same trajectory at branch points, reducing fragmentation in auto-traced reconstructions.\n\n**Problem:** Auto-tracers like `GWDTTracer` often create separate paths at every branch point, even when the neurite continues straight through. This may fragment continuous paths into smaller segments.\n\n**Solution:** At each junction where a parent path ends and children begin, this method checks if any child's trajectory aligns with the parent's. If the angle between their direction vectors is below the threshold, the most aligned child is merged into the parent, creating a longer continuous path.\n\n**Algorithm:**\n\n#. For each path with children, compute the parent's end tangent vector (direction at its terminal segment)\n\n#. For each child, compute its start tangent vector\n\n#. Find the child with the smallest angle to the parent direction\n\n#. If this angle ≤ threshold: append child's nodes to parent, reparent grandchildren to the extended parent, remove child from tree\n\n#. Repeat until no more merges are possible\n\n**Criteria for merging:** Two paths are merged when:\n\n- The child starts at the parent's endpoint (branch point)\n\n- The angle between their direction vectors ≤ `angleThreshold`\n\n- The child is the *most aligned* among all siblings\n\n**Example:** A traced axon might be split into 5 paths at 4 branch points: \n```\nBefore: P1 → P2 → P3 → P4 → P5  (with side branches B1, B2, B3, B4)\nAfter:  P1 (merged trunk) with children B1, B2, B3, B4\n```\n",
       "category": "I/O Operations",
       "deprecated": false,
       "since_version": null,
       "see_also": [],
       "examples": [
-        "Before: P1 → P2 → P3 → P4 → P5  (with side branches B1, B2, B3, B4)\n After:  P1 (merged trunk) with children B1, B2, B3, B4"
+        "Before: P1 → P2 → P3 → P4 → P5  (with side branches B1, B2, B3, B4)\nAfter:  P1 (merged trunk) with children B1, B2, B3, B4"
       ]
     },
     {
@@ -786,7 +786,7 @@
         }
       ],
       "documentation": "Java method: mergePaths",
-      "javadoc_description": "Merges a list of paths into a single path by appending nodes sequentially.\n\nThe paths should be pre-ordered and oriented using `orderByEndpointProximity(java.util.Collection<sc.fiji.snt.Path>)` and `orientPathsForMerging(java.util.List<sc.fiji.snt.Path>)`.\n\nThis method handles:\n\n- Appending nodes from each path to the result\n\n- Optionally reparenting children of merged paths to the result\n\n- Preserving the first path's parent connection (if any)\n\n**Note:** This method does NOT delete the original paths from any manager. The caller is responsible for cleanup.",
+      "javadoc_description": "Merges a list of paths into a single path by appending nodes sequentially.\n\nThe paths should be pre-ordered and oriented using `orderByEndpointProximity(Collection)` and `orientPathsForMerging(List)`.\n\nThis method handles:\n\n- Appending nodes from each path to the result\n\n- Optionally reparenting children of merged paths to the result\n\n- Preserving the first path's parent connection (if any)\n\n**Note:** This method does NOT delete the original paths from any manager. The caller is responsible for cleanup.",
       "category": "I/O Operations",
       "deprecated": false,
       "since_version": null,
@@ -831,7 +831,7 @@
               "name": "orderedPaths",
               "type": "List[Any]",
               "java_type": "List",
-              "description": "- list of paths previously ordered by orderByEndpointProximity(java.util.Collection<sc.fiji.snt.Path>)",
+              "description": "- list of paths previously ordered by orderByEndpointProximity(Collection)",
               "javadoc_name": "orderedPaths"
             }
           ],
@@ -1117,11 +1117,11 @@
   "see_also": [
     "TreeToRaster",
     "assignUniqueColors(Collection)",
-    "SNTColor.getDistinctColors(int)",
-    "Path.hasNodeColors()",
     "SNTColor.getDistinctColors(int, String)",
-    "Object",
-    "Path.hasCustomColor()"
+    "Path.hasNodeColors()",
+    "SNTColor.getDistinctColors(int)",
+    "Path.hasCustomColor()",
+    "Object"
   ],
   "enhancement_metadata": {
     "matching_statistics": {

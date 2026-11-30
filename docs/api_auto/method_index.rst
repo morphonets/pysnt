@@ -3,7 +3,7 @@ Method Index
 
 This page provides an index of all methods available in the SNT API.
 
-Total methods: **3172** across **149** classes.
+Total methods: **3279** across **151** classes.
 
 
 A
@@ -65,6 +65,7 @@ A
 * `PathAndFillManager.addTree <../pysnt/pathandfillmanager_doc.html#addTree>`_ - Adds a `Tree`. If an image is currently being traced, it is assumed it is large enough to contain the tree.
 * `Viewer3D.addTree <../pysnt/viewer/viewer3d_doc.html#addTree>`_ - Adds a tree to this viewer. Note that calling `updateView()` may be required to ensure that the current View's bounding...
 * `PathAndFillManager.addTrees <../pysnt/pathandfillmanager_doc.html#addTrees>`_ - Adds a collection of `Tree`s.
+* `PathAndFillManager.addTreesTaggedByLabel <../pysnt/pathandfillmanager_doc.html#addTreesTaggedByLabel>`_ - Adds a collection of `Tree`s, tagging the paths of each tree with its label. Equivalent to calling `addTree(Tree,...
 * `DirectedWeightedGraph.addVertex <../pysnt/analysis/directedweightedgraph_doc.html#addVertex>`_ - No description available
 * `SNTUtils.addViewer <../pysnt/sntutils_doc.html#addViewer>`_ - No description available
 * `BookmarkManager.addViewerToolbarButton <../pysnt/bookmarkmanager_doc.html#addViewerToolbarButton>`_ - Adds a component to the viewer toolbar section of this panel. The component is appended after a separator the first...
@@ -201,6 +202,7 @@ C
 * `SNT.captureView <../pysnt/snt_doc.html#captureView>`_ - Retrieves a WYSIWYG 'snapshot' of a tracing canvas without voxel data.
 * `Profile.center <../pysnt/analysis/profile_doc.html#center>`_ - No description available
 * `RootAngleAnalyzer.centripetalBias <../pysnt/analysis/rootangleanalyzer_doc.html#centripetalBias>`_ - Returns the strength of the centripetal bias, also known as κ. κ is defined as the concentration of the von Mises fit...
+* `NodeStatistics.centroid <../pysnt/analysis/nodestatistics_doc.html#centroid>`_ - No description available
 * `SNTUI.changeState <../pysnt/sntui_doc.html#changeState>`_ - Changes this UI to a new state. Does nothing if `newState` is the current UI state
 * `SNT.changeUIState <../pysnt/snt_doc.html#changeUIState>`_ - No description available
 * `BvvMultiSource.channelSetup <../pysnt/viewer/bvvmultisource_doc.html#channelSetup>`_ - No description available
@@ -228,6 +230,7 @@ C
 * `BookmarkManager.clearSelection <../pysnt/bookmarkmanager_doc.html#clearSelection>`_ - Clears the selection of bookmarks in the table. Does nothing if no selection exists.
 * `PathManagerUI.clearSelection <../pysnt/pathmanagerui_doc.html#clearSelection>`_ - Clears the current path selection.
 * `SeedOverlay.clearSelection <../pysnt/seedoverlay_doc.html#clearSelection>`_ - No description available
+* `Bvv.clearSlab <../pysnt/viewer/bvv_doc.html#clearSlab>`_ - Removes the slab set by `setSlab(double)` (restoring the camera clipping in place before the slab was set). Must be...
 * `BoundingBox.clone <../pysnt/util/boundingbox_doc.html#clone>`_ - Creates a copy of this BoundingBox.
 * `Path.clone <../pysnt/path_doc.html#clone>`_ - Creates a copy of this Path with optional inclusion of immediate children. This method creates a clone of this path and...
 * `PointInImage.clone <../pysnt/util/pointinimage_doc.html#clone>`_ - Creates a copy of this PointInImage. This method creates a copy of the point including all properties such as...
@@ -237,6 +240,7 @@ C
 * `SNTChart.closeAll <../pysnt/analysis/sntchart_doc.html#closeAll>`_ - Closes all open charts
 * `SNT.closeAndResetAllPanes <../pysnt/snt_doc.html#closeAndResetAllPanes>`_ - No description available
 * `SNTUI.closeBigViewers <../pysnt/sntui_doc.html#closeBigViewers>`_ - Closes any tethered `Bvv`/`Bdv` viewer(s), if open. Unlike `resetUI()`, this does not touch the loaded image or paths:...
+* `NodeStatistics.clusterByProximity <../pysnt/analysis/nodestatistics_doc.html#clusterByProximity>`_ - Groups points that lie within `threshold` of each other using agglomerative clustering with centroid linkage: the...
 * `TreeUtils.collectChildren <../pysnt/util/treeutils_doc.html#collectChildren>`_ - Collects direct children of a path into the provided collection.
 * `TreeUtils.collectDescendants <../pysnt/util/treeutils_doc.html#collectDescendants>`_ - Collects all descendants (children, grandchildren, etc.) of a path into the provided collection.
 * `SWCPoint.collectionAsReader <../pysnt/util/swcpoint_doc.html#collectionAsReader>`_ - Converts a collection of SWC points into a Reader.
@@ -287,6 +291,7 @@ C
 * `TreeUtils.computeUprightAngle <../pysnt/util/treeutils_doc.html#computeUprightAngle>`_ - Computes the angle (in degrees) needed to make a tree appear upright in the XY viewing plane. The angle is derived from...
 * `SNT.confirmTemporary <../pysnt/snt_doc.html#confirmTemporary>`_ - No description available
 * `LabelsToSeeds.connectedComponents <../pysnt/labelstoseeds_doc.html#connectedComponents>`_ - No description available
+* `SNT.consumeMaterializedCropNoticeSuppression <../pysnt/snt_doc.html#consumeMaterializedCropNoticeSuppression>`_ - No description available
 * `BoundingBox.contains <../pysnt/util/boundingbox_doc.html#contains>`_ - No description available
 * `Path.contains <../pysnt/path_doc.html#contains>`_ - Checks if this path contains the specified point within the given tolerance.
 * `BoundingBox.contains2D <../pysnt/util/boundingbox_doc.html#contains2D>`_ - No description available
@@ -303,12 +308,15 @@ C
 * `ImpUtils.convertTo32bit <../pysnt/util/imputils_doc.html#convertTo32bit>`_ - No description available
 * `ImpUtils.convertTo8bit <../pysnt/util/imputils_doc.html#convertTo8bit>`_ - No description available
 * `ImpUtils.convertToSimple2D <../pysnt/util/imputils_doc.html#convertToSimple2D>`_ - Converts the specified image into an easy displayable form, i.e., a non-composite 2D image If the image is a timelapse,...
+* `ImgUtils.copyToMemory <../pysnt/util/imgutils_doc.html#copyToMemory>`_ - Copies a `RandomAccessibleInterval` into memory (e.g., to detach it from a lazy or remote source)
 * `Difference.costMovingTo <../pysnt/tracing/difference_doc.html#costMovingTo>`_ - No description available
 * `DifferenceSq.costMovingTo <../pysnt/tracing/differencesq_doc.html#costMovingTo>`_ - No description available
 * `OneMinusErf.costMovingTo <../pysnt/tracing/oneminuserf_doc.html#costMovingTo>`_ - No description available
 * `Reciprocal.costMovingTo <../pysnt/tracing/reciprocal_doc.html#costMovingTo>`_ - No description available
 * `TreeUtils.countDescendants <../pysnt/util/treeutils_doc.html#countDescendants>`_ - Counts all descendants (children, grandchildren, etc.) of a path.
 * `SeedOverlay.countOutOfBounds <../pysnt/seedoverlay_doc.html#countOutOfBounds>`_ - No description available
+* `IOUtils.countReconstructionEntries <../pysnt/util/ioutils_doc.html#countReconstructionEntries>`_ - Counts the entries of a zip archive that may be reconstruction files, see `isReconstructionEntry(String)`. May block on...
+* `BigDataUtils.countSources <../pysnt/util/bigdatautils_doc.html#countSources>`_ - No description available
 * `Profile.counts <../pysnt/analysis/profile_doc.html#counts>`_ - No description available
 * `Profile.countsAsArray <../pysnt/analysis/profile_doc.html#countsAsArray>`_ - No description available
 * `DiskBackedGWDTTracer.create <../pysnt/tracing/diskbackedgwdttracer_doc.html#create>`_ - No description available
@@ -331,6 +339,7 @@ C
 * `SupplierUtil.createSupplier <../pysnt/tracing/supplierutil_doc.html#createSupplier>`_ - No description available
 * `ImgUtils.crop <../pysnt/util/imgutils_doc.html#crop>`_ - Crop a region from a RandomAccessibleInterval using (x, y, z) pixel coordinates. For RAIs without axis metadata,...
 * `ImpUtils.crop <../pysnt/util/imputils_doc.html#crop>`_ - Crops the image around non-background values. Does nothing if the image does not have non-background values.
+* `SNT.cropFromImage <../pysnt/snt_doc.html#cropFromImage>`_ - Recognizes an image saved from a materialized crop (see `ImpUtils.getCropMetadata(ImagePlus)`) as a crop of this...
 * `SNTUtils.csvQuoteAndPrint <../pysnt/sntutils_doc.html#csvQuoteAndPrint>`_ - No description available
 
 D
@@ -340,6 +349,8 @@ D
 * `ShollPlot.defaultXtitle <../pysnt/analysis/shollplot_doc.html#defaultXtitle>`_ - No description available
 * `PathAndFillManager.deletePath <../pysnt/pathandfillmanager_doc.html#deletePath>`_ - Deletes a path.
 * `PathAndFillManager.deletePaths <../pysnt/pathandfillmanager_doc.html#deletePaths>`_ - Delete paths by position.
+* `IOUtils.deleteRecursively <../pysnt/util/ioutils_doc.html#deleteRecursively>`_ - Deletes a file or folder, including its contents. Failures are ignored (best effort)
+* `BookmarkManager.deleteSelected <../pysnt/bookmarkmanager_doc.html#deleteSelected>`_ - Deletes the entries currently selected in the table (nothing is deleted if there is no selection)
 * `ImpUtils.demo <../pysnt/util/imputils_doc.html#demo>`_ - Returns one of the demo images bundled with SNT image associated with the demo (fractal) tree.
 * `SNTService.demoImage <../pysnt/sntservice_doc.html#demoImage>`_ - Returns one of the demo images bundled with SNT image associated with the demo (fractal) tree.
 * `SNTService.demoImgPlus <../pysnt/sntservice_doc.html#demoImgPlus>`_ - Returns one of the demo images bundled with SNT as an `ImgPlus`. This is the imglib2 counterpart of `demoImage(String)`.
@@ -348,6 +359,7 @@ D
 * `SNTService.demoTrees <../pysnt/sntservice_doc.html#demoTrees>`_ - Returns a collection of four demo reconstructions (dendrites from pyramidal cells from the MouseLight database). NB:...
 * `BoundingBox.depth <../pysnt/util/boundingbox_doc.html#depth>`_ - No description available
 * `ImgUtils.depthCodedProjection <../pysnt/util/imgutils_doc.html#depthCodedProjection>`_ - Computes a depth color-coded slab max-intensity projection (analogous to ImageJ's "Temporal-Color Code" or "Hyperstack...
+* `BigDataUtils.describe <../pysnt/util/bigdatautils_doc.html#describe>`_ - Describes a dataset without reading its pixels: channels, timepoints, chunking and the dimensions and voxel size of...
 * `SNT.deselectLastPath <../pysnt/snt_doc.html#deselectLastPath>`_ - Removes the most recently selected path from the current selection (so nothing remains selected if only one path was...
 * `SNTPrefs.deselectedPathColor <../pysnt/sntprefs_doc.html#deselectedPathColor>`_ - No description available
 * `Path.detachFromParent <../pysnt/path_doc.html#detachFromParent>`_ - Detaches this path from its parent, converting it into an independent primary path. Removes the parent-child...
@@ -383,13 +395,14 @@ D
 * `StrahlerAnalyzer.dispose <../pysnt/analysis/strahleranalyzer_doc.html#dispose>`_ - Clears internal caches and mappings to free memory.
 * `TreeStatistics.dispose <../pysnt/analysis/treestatistics_doc.html#dispose>`_ - Clears internal caches and mappings to free memory.
 * `Viewer3D.dispose <../pysnt/viewer/viewer3d_doc.html#dispose>`_ - Closes and releases all the resources used by this viewer.
+* `IOUtils.disposeHttpClient <../pysnt/util/ioutils_doc.html#disposeHttpClient>`_ - Releases the resources (idle connections and their threads) of the client returned by `httpClient()`. It is safe to...
 * `SeedPoint.distanceSqTo <../pysnt/seedpoint_doc.html#distanceSqTo>`_ - No description available
 * `PointInImage.distanceSquaredTo <../pysnt/util/pointinimage_doc.html#distanceSquaredTo>`_ - No description available
 * `SWCPoint.distanceSquaredTo <../pysnt/util/swcpoint_doc.html#distanceSquaredTo>`_ - No description available
 * `SeedPoint.distanceSquaredTo <../pysnt/seedpoint_doc.html#distanceSquaredTo>`_ - No description available
 * `PointInImage.distanceTo <../pysnt/util/pointinimage_doc.html#distanceTo>`_ - No description available
 * `SWCPoint.distanceTo <../pysnt/util/swcpoint_doc.html#distanceTo>`_ - No description available
-* `RemoteSWCLoader.download <../pysnt/io/remoteswcloader_doc.html#download>`_ - No description available
+* `SNTUtils.doctorHint <../pysnt/sntutils_doc.html#doctorHint>`_ - Hint pointing at the SNT Doctor, adapted to how SNT is running
 * `SNTUtils.downloadAndExtractZip <../pysnt/sntutils_doc.html#downloadAndExtractZip>`_ - Downloads a zip archive from the specified URL and extracts it to a fresh temporary directory. Both the downloaded...
 * `SNTUtils.downloadToTempFile <../pysnt/sntutils_doc.html#downloadToTempFile>`_ - Downloads a file from the specified URL to a temporary file
 * `Path.downsample <../pysnt/path_doc.html#downsample>`_ - Downsamples this path (in-place) by reducing the number of nodes while preserving its overall shape. This method...
@@ -416,11 +429,12 @@ E
 * `ShollPlot.enableLegend <../pysnt/analysis/shollplot_doc.html#enableLegend>`_ - No description available
 * `SNT.enableSecondaryLayerTracing <../pysnt/snt_doc.html#enableSecondaryLayerTracing>`_ - No description available
 * `SNT.enableSnapCursor <../pysnt/snt_doc.html#enableSnapCursor>`_ - Enables SNT's XYZ snap cursor feature. Does nothing if no image data is available or currently loaded image is binary
-* `NeuroMorphoLoader.enableSourceVersion <../pysnt/io/neuromorpholoader_doc.html#enableSourceVersion>`_ - Enables or disables the use of source version URLs.
 * `Bdv.enableTracing <../pysnt/viewer/bdv_doc.html#enableTracing>`_ - No description available
 * `Bvv.enableTracing <../pysnt/viewer/bvv_doc.html#enableTracing>`_ - No description available
 * `PathAndFillManager.endElement <../pysnt/pathandfillmanager_doc.html#endElement>`_ - No description available
 * `Profile.endRadius <../pysnt/analysis/profile_doc.html#endRadius>`_ - No description available
+* `Bdv.ensureActiveSourceSynced <../pysnt/viewer/bdv_doc.html#ensureActiveSourceSynced>`_ - No description available
+* `Bvv.ensureActiveSourceSynced <../pysnt/viewer/bvv_doc.html#ensureActiveSourceSynced>`_ - No description available
 * `BvvUtils.ensureCellBacked <../pysnt/viewer/bvvutils_doc.html#ensureCellBacked>`_ - As `ensureCellBacked(SourceAndConverter)`, sizing the cells after the chunks of the underlying data
 * `SNTPrefs.ensureWorkspaceExists <../pysnt/sntprefs_doc.html#ensureWorkspaceExists>`_ - Creates workspace directory if it doesn't exist.
 * `SNT.enterEditMode <../pysnt/snt_doc.html#enterEditMode>`_ - Enables 'Edit Mode' on all front-ends (tracing canvas, Bdv and Bvv)
@@ -440,13 +454,13 @@ E
 * `Dijkstra.estimateCostToGoal <../pysnt/tracing/dijkstra_doc.html#estimateCostToGoal>`_ - No description available
 * `Euclidean.estimateCostToGoal <../pysnt/tracing/euclidean_doc.html#estimateCostToGoal>`_ - No description available
 * `Heuristic.estimateCostToGoal <../pysnt/tracing/heuristic_doc.html#estimateCostToGoal>`_ - No description available
-* `BvvUtils.estimateLocalCopyBytes <../pysnt/viewer/bvvutils_doc.html#estimateLocalCopyBytes>`_ - Estimates the heap needed to copy level 0 of `source` into memory (see `synthesizeMipmapPyramid(bdv.viewer.Source, int,...
+* `BvvUtils.estimateLocalCopyBytes <../pysnt/viewer/bvvutils_doc.html#estimateLocalCopyBytes>`_ - Estimates the heap needed to copy level 0 of `source` into memory (see `synthesizeMipmapPyramid(Source, int, boolean)`)
 * `SNT.estimateMaterializationBytes <../pysnt/snt_doc.html#estimateMaterializationBytes>`_ - Estimates the number of bytes required to materialize a crop of the given voxel dimensions from this session's streamed...
 * `ArrayStorageBackend.estimateMemoryUsage <../pysnt/tracing/arraystoragebackend_doc.html#estimateMemoryUsage>`_ - No description available
 * `DiskBackedStorageBackend.estimateMemoryUsage <../pysnt/tracing/diskbackedstoragebackend_doc.html#estimateMemoryUsage>`_ - No description available
 * `SparseStorageBackend.estimateMemoryUsage <../pysnt/tracing/sparsestoragebackend_doc.html#estimateMemoryUsage>`_ - No description available
 * `SomaUtils.estimateMinSomaDistance <../pysnt/tracing/somautils_doc.html#estimateMinSomaDistance>`_ - No description available
-* `BvvUtils.estimateTiledPyramidBytes <../pysnt/viewer/bvvutils_doc.html#estimateTiledPyramidBytes>`_ - Estimates the heap needed by `buildTiledPyramid(net.imagej.ImgPlus, int)`: the full XYZ volume of every channel, plus...
+* `BvvUtils.estimateTiledPyramidBytes <../pysnt/viewer/bvvutils_doc.html#estimateTiledPyramidBytes>`_ - Estimates the heap needed by `buildTiledPyramid(ImgPlus, int)`: the full XYZ volume of every channel, plus ~15% for the...
 * `GWDTTracerFactory.estimateWorkingMemoryMB <../pysnt/tracing/gwdttracerfactory_doc.html#estimateWorkingMemoryMB>`_ - No description available
 * `PointInImage.euclideanDxTo <../pysnt/util/pointinimage_doc.html#euclideanDxTo>`_ - No description available
 * `SWCPoint.euclideanDxTo <../pysnt/util/swcpoint_doc.html#euclideanDxTo>`_ - No description available
@@ -459,11 +473,12 @@ E
 * `PathAndFillManager.exportToCSV <../pysnt/pathandfillmanager_doc.html#exportToCSV>`_ - Output some potentially useful information about all the Paths managed by this instance as a CSV (comma separated...
 * `PathAndFillManager.exportTree <../pysnt/pathandfillmanager_doc.html#exportTree>`_ - No description available
 * `SomaUtils.extractContour <../pysnt/tracing/somautils_doc.html#extractContour>`_ - No description available
-* `MouseLightLoader.extractNodes <../pysnt/io/mouselightloader_doc.html#extractNodes>`_ - No description available
+* `MouseLightLoader.extractNodes <../pysnt/io/mouselightloader_doc.html#extractNodes>`_ - Extracts reconstruction(s) from a JSON file.
 * `SNTUtils.extractReadableTimeStamp <../pysnt/sntutils_doc.html#extractReadableTimeStamp>`_ - No description available
 * `PathManagerUI.extractTagsFromPath <../pysnt/pathmanagerui_doc.html#extractTagsFromPath>`_ - No description available
 * `PathManagerUI.extractTagsFromPaths <../pysnt/pathmanagerui_doc.html#extractTagsFromPaths>`_ - No description available
 * `MouseLightLoader.extractTrees <../pysnt/io/mouselightloader_doc.html#extractTrees>`_ - No description available
+* `IOUtils.extractZip <../pysnt/util/ioutils_doc.html#extractZip>`_ - Extracts the entries of a local zip archive accepted by a filter into a new temporary directory. Same safeguards as...
 * `Profile.extras <../pysnt/analysis/profile_doc.html#extras>`_ - No description available
 
 F
@@ -547,6 +562,7 @@ F
 * `MultiTreeStatistics.fromCollection <../pysnt/analysis/multitreestatistics_doc.html#fromCollection>`_ - No description available
 * `PathStatistics.fromCollection <../pysnt/analysis/pathstatistics_doc.html#fromCollection>`_ - No description available
 * `TreeStatistics.fromCollection <../pysnt/analysis/treestatistics_doc.html#fromCollection>`_ - Creates a TreeStatistics instance from a group of Trees and a specific metric for convenient retrieval of histograms
+* `ImpUtils.fromComponent <../pysnt/util/imputils_doc.html#fromComponent>`_ - Paints a Swing/AWT component into an `ImagePlus` (RGB). See `paintToBufferedImage(Component)`.
 * `SNTTable.fromFile <../pysnt/analysis/snttable_doc.html#fromFile>`_ - Script-friendly method for loading tabular data from a file/URL.
 * `ShollTable.fromFile <../pysnt/analysis/sholltable_doc.html#fromFile>`_ - No description available
 * `Tree.fromFile <../pysnt/tree_doc.html#fromFile>`_ - Script-friendly method for loading a Tree from a reconstruction file.
@@ -566,11 +582,12 @@ G
 * `SNTTable.geRowStats <../pysnt/analysis/snttable_doc.html#geRowStats>`_ - No description available
 * `ShollTable.geRowStats <../pysnt/analysis/sholltable_doc.html#geRowStats>`_ - No description available
 * `PathManagerUI.geSelectedPathsAsTree <../pysnt/pathmanagerui_doc.html#geSelectedPathsAsTree>`_ - Gets the collection of paths listed in the Path Manager as a `Tree` object. All paths are retrieved if none are...
+* `BigDataUtils.geometryOf <../pysnt/util/bigdatautils_doc.html#geometryOf>`_ - No description available
 * `ColorMaps.get <../pysnt/util/colormaps_doc.html#get>`_ - Returns a 'core' color table from its title
 * `ConvexHullAnalyzer.get <../pysnt/analysis/convexhullanalyzer_doc.html#get>`_ - Gets the value of a specific convex hull metric. Retrieves the computed value for the specified metric name. The metric...
 * `NeuroMorphoLoader.get <../pysnt/io/neuromorpholoader_doc.html#get>`_ - Convenience method for retrieving SWC data,
 * `NodeStatistics.get <../pysnt/analysis/nodestatistics_doc.html#get>`_ - Gets the list of nodes associated with the specified compartment (neuropil label).
-* `SNTPrefs.get <../pysnt/sntprefs_doc.html#get>`_ - Gets a string preference value.
+* `SNTPrefs.get <../pysnt/sntprefs_doc.html#get>`_ - Gets a persisted key as a `String`.
 * `SeedOverlay.get <../pysnt/seedoverlay_doc.html#get>`_ - No description available
 * `Tree.get <../pysnt/tree_doc.html#get>`_ - Returns the Path at the specified position.
 * `GrowthAnalyzer.getAbsoluteWindowSize <../pysnt/analysis/growthanalyzer_doc.html#getAbsoluteWindowSize>`_ - No description available
@@ -684,7 +701,7 @@ G
 * `StrahlerAnalyzer.getBifurcationRatios <../pysnt/analysis/strahleranalyzer_doc.html#getBifurcationRatios>`_ - No description available
 * `SNTPrefs.getBigViewerPickRadius <../pysnt/sntprefs_doc.html#getBigViewerPickRadius>`_ - No description available
 * `SNTUI.getBookmarkManager <../pysnt/sntui_doc.html#getBookmarkManager>`_ - Gets the Bookmark Manager pane.
-* `SNTPrefs.getBoolean <../pysnt/sntprefs_doc.html#getBoolean>`_ - Gets a boolean preference value.
+* `SNTPrefs.getBoolean <../pysnt/sntprefs_doc.html#getBoolean>`_ - Gets a persisted key as a `boolean`.
 * `ConvexHullAnalyzer.getBoundarySize <../pysnt/analysis/convexhullanalyzer_doc.html#getBoundarySize>`_ - Gets the boundary size (perimeter for 2D hulls or surface area for 3D hulls) of the convex hull.
 * `Bdv.getBoundingBox <../pysnt/viewer/bdv_doc.html#getBoundingBox>`_ - No description available
 * `Bvv.getBoundingBox <../pysnt/viewer/bvv_doc.html#getBoundingBox>`_ - No description available
@@ -750,6 +767,7 @@ G
 * `ImpUtils.getChannel <../pysnt/util/imputils_doc.html#getChannel>`_ - No description available
 * `Path.getChannel <../pysnt/path_doc.html#getChannel>`_ - Gets the hyperstack channel associated with this Path.
 * `SNT.getChannel <../pysnt/snt_doc.html#getChannel>`_ - No description available
+* `SNT.getChannelCount <../pysnt/snt_doc.html#getChannelCount>`_ - No description available
 * `ImpUtils.getChannelStack <../pysnt/util/imputils_doc.html#getChannelStack>`_ - Returns a lightweight read-only view of a single channel as an ImageStack. Unlike `getChannel(ImagePlus, int)`, the...
 * `Viewer2D.getChart <../pysnt/viewer/viewer2d_doc.html#getChart>`_ - Gets the current viewer as a `SNTChart` object
 * `AllenCompartment.getChildren <../pysnt/annotation/allencompartment_doc.html#getChildren>`_ - Gets the child ontologies of this compartment as a flat (non-hierarchical) list.
@@ -805,6 +823,7 @@ G
 * `BookmarkManager.getCount <../pysnt/bookmarkmanager_doc.html#getCount>`_ - Returns the number of bookmarks.
 * `Profile.getCountAtRadius <../pysnt/analysis/profile_doc.html#getCountAtRadius>`_ - No description available
 * `RootAngleAnalyzer.getCramerVonMisesStatistic <../pysnt/analysis/rootangleanalyzer_doc.html#getCramerVonMisesStatistic>`_ - Computes the Cramér-von Mises statistic between computed root angles and fitted von Mises distribution. A value of 0...
+* `ImpUtils.getCropMetadata <../pysnt/util/imputils_doc.html#getCropMetadata>`_ - Retrieves the metadata stored by `setCropMetadata(ImagePlus, long[], int, int)`.
 * `ImgUtils.getCtSlice <../pysnt/util/imgutils_doc.html#getCtSlice>`_ - Extracts a channel/time slice by squeezing singleton dimensions. Convenience overload that removes any singleton...
 * `ImgUtils.getCtSlice3d <../pysnt/util/imgutils_doc.html#getCtSlice3d>`_ - Get a view of the `ImagePlus` at the specified channel and frame.
 * `SNTUI.getCurationManager <../pysnt/sntui_doc.html#getCurationManager>`_ - Returns the Curation Manager (Curation Assistant).
@@ -904,6 +923,8 @@ G
 * `BiSearchNode.getFFromStart <../pysnt/tracing/bisearchnode_doc.html#getFFromStart>`_ - No description available
 * `AStarRefiner.getFailureReason <../pysnt/astarrefiner_doc.html#getFailureReason>`_ - Human-readable reason `call()` failed, or null if it succeeded (or hasn't run yet).
 * `BvvUtils.getFetchersPref <../pysnt/viewer/bvvutils_doc.html#getFetchersPref>`_ - No description available
+* `NeuroMorphoLoader.getFieldValues <../pysnt/io/neuromorpholoader_doc.html#getFieldValues>`_ - Lists the values present in the database for a neuron field.
+* `NeuroMorphoLoader.getFields <../pysnt/io/neuromorpholoader_doc.html#getFields>`_ - Lists the neuron fields that can be used in queries.
 * `ImpUtils.getFilePath <../pysnt/util/imputils_doc.html#getFilePath>`_ - Returns the file path of an image.
 * `FillerThread.getFill <../pysnt/tracing/fillerthread_doc.html#getFill>`_ - No description available
 * `SNTUI.getFillManager <../pysnt/sntui_doc.html#getFillManager>`_ - Gets the Fill Manager dialog.
@@ -940,7 +961,7 @@ G
 * `Viewer3D.getFrame <../pysnt/viewer/viewer3d_doc.html#getFrame>`_ - Gets the frame containing this viewer, optionally controlling its visibility. Returns the AWT Frame that contains this...
 * `GrowthAnalysisResults.getFrameInterval <../pysnt/analysis/growthanalysisresults_doc.html#getFrameInterval>`_ - No description available
 * `SNT.getFullImageDimensions <../pysnt/snt_doc.html#getFullImageDimensions>`_ - Returns the dimensions of the full loaded image/dataset, even while a materialized crop (see...
-* `SNT.getFullSourceData <../pysnt/snt_doc.html#getFullSourceData>`_ - Non-generic wrapper around `getStreamedOrLoadedData()`, for callers outside this class that need the full,...
+* `SNT.getFullSourceData <../pysnt/snt_doc.html#getFullSourceData>`_ - Crop-independent data of any channel, in the same grid as `getFullSourceData()`, at the current frame
 * `SNT.getFullSourceDataAsImp <../pysnt/snt_doc.html#getFullSourceDataAsImp>`_ - Crop-independent counterpart of `getLoadedDataAsImp()`: the full source data (`getFullSourceData()`) as an ImagePlus,...
 * `BiSearchNode.getG <../pysnt/tracing/bisearchnode_doc.html#getG>`_ - No description available
 * `BiSearchNode.getGFromGoal <../pysnt/tracing/bisearchnode_doc.html#getGFromGoal>`_ - No description available
@@ -991,7 +1012,9 @@ G
 * `Viewer3D.getID <../pysnt/viewer/viewer3d_doc.html#getID>`_ - Returns this Viewer's id.
 * `MouseLightQuerier.getIDs <../pysnt/io/mouselightquerier_doc.html#getIDs>`_ - Gets neuron IDs matching the specified collection of IDs or DOIs.
 * `SNTChart.getImage <../pysnt/analysis/sntchart_doc.html#getImage>`_ - Gets an ImagePlus representation of the chart. Creates an ImagePlus object containing a rasterized version of the chart...
+* `IOUtils.getImageExtensions <../pysnt/util/ioutils_doc.html#getImageExtensions>`_ - Returns the extensions (lower case, without the leading period) of the core image formats. See `IOUtils.FileType.IMAGE`
 * `SNT.getImageFilenamePrefix <../pysnt/snt_doc.html#getImageFilenamePrefix>`_ - Returns a filesystem-safe basename identifying the image currently being traced, for use as a prefix when generating...
+* `SNTUtils.getImageJVersion <../pysnt/sntutils_doc.html#getImageJVersion>`_ - No description available
 * `SNT.getImagePlus <../pysnt/snt_doc.html#getImagePlus>`_ - Gets the Image associated with a view pane.
 * `SNTChart.getImages <../pysnt/analysis/sntchart_doc.html#getImages>`_ - No description available
 * `Tree.getImpContainer <../pysnt/tree_doc.html#getImpContainer>`_ - Gets an empty image capable of holding the skeletonized version of this tree.
@@ -1052,6 +1075,8 @@ G
 * `ImpUtils.getMIP <../pysnt/util/imputils_doc.html#getMIP>`_ - No description available
 * `ImpUtils.getMagnification <../pysnt/util/imputils_doc.html#getMagnification>`_ - No description available
 * `Viewer3D.getManagerPanel <../pysnt/viewer/viewer3d_doc.html#getManagerPanel>`_ - Returns a reference to control panel.
+* `Bdv.getMarkMode <../pysnt/viewer/bdv_doc.html#getMarkMode>`_ - No description available
+* `Bvv.getMarkMode <../pysnt/viewer/bvv_doc.html#getMarkMode>`_ - No description available
 * `NeurolucidaImporter.getMarkerColors <../pysnt/io/neurolucidaimporter_doc.html#getMarkerColors>`_ - Returns the colors for each parsed marker, in the same order as `getMarkerPoints()`.
 * `NeurolucidaImporter.getMarkerLabels <../pysnt/io/neurolucidaimporter_doc.html#getMarkerLabels>`_ - Returns the labels for each parsed marker, in the same order as `getMarkerPoints()`.
 * `Bdv.getMarkerManager <../pysnt/viewer/bdv_doc.html#getMarkerManager>`_ - Description copied from class: `AbstractBigViewer`
@@ -1130,6 +1155,7 @@ G
 * `SparseGWDTTracer.getMinSomaDistance <../pysnt/tracing/sparsegwdttracer_doc.html#getMinSomaDistance>`_ - No description available
 * `Path.getMinimumSeparation <../pysnt/path_doc.html#getMinimumSeparation>`_ - No description available
 * `SNT.getMinimumSeparation <../pysnt/snt_doc.html#getMinimumSeparation>`_ - No description available
+* `NeuroMorphoLoader.getMorphometry <../pysnt/io/neuromorpholoader_doc.html#getMorphometry>`_ - Gets the morphometry of a neuron as computed by NeuroMorpho.org.
 * `PathProfiler.getMultiFrameProfile <../pysnt/analysis/pathprofiler_doc.html#getMultiFrameProfile>`_ - Builds a multi-frame intensity profile matrix from a list of matched paths (one per time frame, ordered by frame...
 * `Bvv.getMultiSources <../pysnt/viewer/bvv_doc.html#getMultiSources>`_ - Returns all `BvvMultiSource` groups currently managed by this viewer. This includes multichannel images and any grouped...
 * `MultiTreeColorMapper.getMultiViewer <../pysnt/analysis/multitreecolormapper_doc.html#getMultiViewer>`_ - Description copied from class: `TreeColorMapper`
@@ -1175,6 +1201,8 @@ G
 * `MouseLightLoader.getNeuronCount <../pysnt/io/mouselightloader_doc.html#getNeuronCount>`_ - Gets the number of cells publicly available in the MouseLight database.
 * `MouseLightQuerier.getNeuronCount <../pysnt/io/mouselightquerier_doc.html#getNeuronCount>`_ - Gets the number of cells publicly available in the MouseLight database.
 * `InsectBrainLoader.getNeuronInfo <../pysnt/io/insectbrainloader_doc.html#getNeuronInfo>`_ - No description available
+* `NeuroMorphoLoader.getNeuronInfo <../pysnt/io/neuromorpholoader_doc.html#getNeuronInfo>`_ - Gets the metadata of a neuron.
+* `NeuroMorphoLoader.getNeuronNames <../pysnt/io/neuromorpholoader_doc.html#getNeuronNames>`_ - Same as `getNeuronNames(Map)`, but stops after retrieving the specified number of names.
 * `SNTPrefs.getNextImgExtensions <../pysnt/sntprefs_doc.html#getNextImgExtensions>`_ - Returns the list of filename suffixes used to identify images when navigating to the next/previous image in a folder...
 * `SWCPoint.getNextPoints <../pysnt/util/swcpoint_doc.html#getNextPoints>`_ - Returns the list holding the subsequent nodes in the reconstructed structure after this one.
 * `MultiTreeStatistics.getNoSpinesOrVaricosities <../pysnt/analysis/multitreestatistics_doc.html#getNoSpinesOrVaricosities>`_ - No description available
@@ -1249,6 +1277,7 @@ G
 * `MultiTreeStatistics.getParsedTree <../pysnt/analysis/multitreestatistics_doc.html#getParsedTree>`_ - No description available
 * `PathStatistics.getParsedTree <../pysnt/analysis/pathstatistics_doc.html#getParsedTree>`_ - No description available
 * `TreeStatistics.getParsedTree <../pysnt/analysis/treestatistics_doc.html#getParsedTree>`_ - Returns the set of parsed Paths.
+* `NeuroMorphoLoader.getPartition <../pysnt/io/neuromorpholoader_doc.html#getPartition>`_ - Counts neurons per value of a neuron field.
 * `MultiTreeStatistics.getPartitionAsymmetry <../pysnt/analysis/multitreestatistics_doc.html#getPartitionAsymmetry>`_ - No description available
 * `PathStatistics.getPartitionAsymmetry <../pysnt/analysis/pathstatistics_doc.html#getPartitionAsymmetry>`_ - No description available
 * `TreeStatistics.getPartitionAsymmetry <../pysnt/analysis/treestatistics_doc.html#getPartitionAsymmetry>`_ - Gets the partition asymmetry at each bifurcation point in the analyzed tree. Note that branch points with more than 2...
@@ -1344,7 +1373,7 @@ G
 * `MultiTreeStatistics.getRawValues <../pysnt/analysis/multitreestatistics_doc.html#getRawValues>`_ - No description available
 * `SNTUtils.getReadableVersion <../pysnt/sntutils_doc.html#getReadableVersion>`_ - No description available
 * `FlyCircuitLoader.getReader <../pysnt/io/flycircuitloader_doc.html#getReader>`_ - Gets the SWC data associated with the specified cell ID as a reader
-* `NeuroMorphoLoader.getReader <../pysnt/io/neuromorpholoader_doc.html#getReader>`_ - Gets the SWC data ('CNG version') associated with the specified cell ID as a reader
+* `NeuroMorphoLoader.getReader <../pysnt/io/neuromorpholoader_doc.html#getReader>`_ - Gets the SWC data associated with the specified cell ID as a reader
 * `RemoteSWCLoader.getReader <../pysnt/io/remoteswcloader_doc.html#getReader>`_ - No description available
 * `SNTService.getRecViewer <../pysnt/sntservice_doc.html#getRecViewer>`_ - Returns a reference to an opened Reconstruction Viewer (standalone instance). *
 * `SNTPrefs.getRecentDir <../pysnt/sntprefs_doc.html#getRecentDir>`_ - No description available
@@ -1352,10 +1381,10 @@ G
 * `AutoTraceConfig.getReconnectMaxAngleDeg <../pysnt/tracing/autotraceconfig_doc.html#getReconnectMaxAngleDeg>`_ - No description available
 * `AutoTraceConfig.getReconnectMaxBridgeDist <../pysnt/tracing/autotraceconfig_doc.html#getReconnectMaxBridgeDist>`_ - No description available
 * `AutoTraceConfig.getReconnectMinContraction <../pysnt/tracing/autotraceconfig_doc.html#getReconnectMinContraction>`_ - No description available
-* `IOUtils.getReconstructionExtensions <../pysnt/util/ioutils_doc.html#getReconstructionExtensions>`_ - Returns the extensions (lower case, without the leading period) of the supported reconstruction formats that can be...
+* `IOUtils.getReconstructionExtensions <../pysnt/util/ioutils_doc.html#getReconstructionExtensions>`_ - Returns the extensions (lower case, without the leading period) of the supported reconstruction formats, optionally...
 * `SNTUtils.getReconstructionFiles <../pysnt/sntutils_doc.html#getReconstructionFiles>`_ - Retrieves a list of reconstruction files stored in a common directory matching the specified criteria.
 * `FlyCircuitLoader.getReconstructionURL <../pysnt/io/flycircuitloader_doc.html#getReconstructionURL>`_ - Gets the URL of the SWC file associated with the specified cell ID.
-* `NeuroMorphoLoader.getReconstructionURL <../pysnt/io/neuromorpholoader_doc.html#getReconstructionURL>`_ - Gets the URL of the SWC file ('CNG version') associated with the specified cell ID.
+* `NeuroMorphoLoader.getReconstructionURL <../pysnt/io/neuromorpholoader_doc.html#getReconstructionURL>`_ - Gets the URL of the SWC file associated with the specified cell ID. If the CCF version is requested but not available,...
 * `RemoteSWCLoader.getReconstructionURL <../pysnt/io/remoteswcloader_doc.html#getReconstructionURL>`_ - No description available
 * `SNTUI.getReconstructionViewer <../pysnt/sntui_doc.html#getReconstructionViewer>`_ - Gets the Reconstruction Viewer.
 * `SNTUI.getRecorder <../pysnt/sntui_doc.html#getRecorder>`_ - No description available
@@ -1463,6 +1492,8 @@ G
 * `Tree.getSkeleton <../pysnt/tree_doc.html#getSkeleton>`_ - Retrieves the rasterized skeleton of this tree at 1:1 scaling.
 * `Tree.getSkeleton2D <../pysnt/tree_doc.html#getSkeleton2D>`_ - Retrieves a 2D projection of the rasterized skeleton of this tree at 1:1 scaling.
 * `LinearProfileStats.getSkewness <../pysnt/analysis/linearprofilestats_doc.html#getSkewness>`_ - No description available
+* `Bvv.getSlab <../pysnt/viewer/bvv_doc.html#getSlab>`_ - Gets the slab set by `setSlab(double)`.
+* `Bvv.getSlabAxis <../pysnt/viewer/bvv_doc.html#getSlabAxis>`_ - Gets the world axis currently aligned with the viewing (depth) direction, i.e., the axis along which `getSlab()` bounds...
 * `SearchImageStack.getSlice <../pysnt/tracing/searchimagestack_doc.html#getSlice>`_ - No description available
 * `ImpUtils.getSliceLabels <../pysnt/util/imputils_doc.html#getSliceLabels>`_ - No description available
 * `NormalizedProfileStats.getSlope <../pysnt/analysis/normalizedprofilestats_doc.html#getSlope>`_ - No description available
@@ -1474,8 +1505,12 @@ G
 * `GWDTTracer.getSomaRoi <../pysnt/tracing/gwdttracer_doc.html#getSomaRoi>`_ - No description available
 * `SparseGWDTTracer.getSomaRoi <../pysnt/tracing/sparsegwdttracer_doc.html#getSomaRoi>`_ - No description available
 * `OBJMesh.getSourceAnnotation <../pysnt/viewer/objmesh_doc.html#getSourceAnnotation>`_ - Returns the `BrainAnnotation` (atlas compartment) from which this mesh was retrieved, or null if this mesh was loaded...
+* `Bdv.getSourceCount <../pysnt/viewer/bdv_doc.html#getSourceCount>`_ - No description available
+* `Bvv.getSourceCount <../pysnt/viewer/bvv_doc.html#getSourceCount>`_ - No description available
 * `Bdv.getSourceData <../pysnt/viewer/bdv_doc.html#getSourceData>`_ - No description available
 * `Bvv.getSourceData <../pysnt/viewer/bvv_doc.html#getSourceData>`_ - No description available
+* `Bdv.getSourceLevels <../pysnt/viewer/bdv_doc.html#getSourceLevels>`_ - No description available
+* `Bvv.getSourceLevels <../pysnt/viewer/bvv_doc.html#getSourceLevels>`_ - No description available
 * `Bdv.getSourceName <../pysnt/viewer/bdv_doc.html#getSourceName>`_ - Description copied from class: `AbstractBigViewer`
 * `Bvv.getSourceName <../pysnt/viewer/bvv_doc.html#getSourceName>`_ - Description copied from class: `AbstractBigViewer`
 * `Bdv.getSourcePaths <../pysnt/viewer/bdv_doc.html#getSourcePaths>`_ - No description available
@@ -1485,6 +1520,8 @@ G
 * `Fill.getSourcePathsStringHuman <../pysnt/fill_doc.html#getSourcePathsStringHuman>`_ - No description available
 * `Fill.getSourcePathsStringMachine <../pysnt/fill_doc.html#getSourcePathsStringMachine>`_ - No description available
 * `BvvMultiSource.getSources <../pysnt/viewer/bvvmultisource_doc.html#getSources>`_ - No description available
+* `Bdv.getSourcesAsImg <../pysnt/viewer/bdv_doc.html#getSourcesAsImg>`_ - No description available
+* `Bvv.getSourcesAsImg <../pysnt/viewer/bvv_doc.html#getSourcesAsImg>`_ - No description available
 * `ImgUtils.getSpacing <../pysnt/util/imgutils_doc.html#getSpacing>`_ - Returns the voxel spacing for a specific axis type, defaulting to 1.0 if the axis is absent or has zero scale. Unlike...
 * `ImgUtils.getSpacingUnits <../pysnt/util/imgutils_doc.html#getSpacingUnits>`_ - Extracts spacing units from an ImgPlus.
 * `NeurolucidaImporter.getSpacingUnits <../pysnt/io/neurolucidaimporter_doc.html#getSpacingUnits>`_ - Returns the spacing units string (default "um").
@@ -1555,6 +1592,7 @@ G
 * `PathProfiler.getTimeProfile <../pysnt/analysis/pathprofiler_doc.html#getTimeProfile>`_ - Gets the time profile for the specified path as a list of `getValues(Path, int, int)` profiles, with one entry per...
 * `SNTUtils.getTimeStamp <../pysnt/sntutils_doc.html#getTimeStamp>`_ - No description available
 * `GrowthAnalysisResults.getTimeUnits <../pysnt/analysis/growthanalysisresults_doc.html#getTimeUnits>`_ - No description available
+* `SNTPrefs.getTipDetectionDir <../pysnt/sntprefs_doc.html#getTipDetectionDir>`_ - Returns the directory of the saved tip detection parameters, or null if workspace doesn't exist.
 * `DiskBackedGWDTTracer.getTipExtensionDistance <../pysnt/tracing/diskbackedgwdttracer_doc.html#getTipExtensionDistance>`_ - No description available
 * `GWDTTracer.getTipExtensionDistance <../pysnt/tracing/gwdttracer_doc.html#getTipExtensionDistance>`_ - No description available
 * `SparseGWDTTracer.getTipExtensionDistance <../pysnt/tracing/sparsegwdttracer_doc.html#getTipExtensionDistance>`_ - No description available
@@ -1597,11 +1635,16 @@ G
 * `AnnotationGraph.getTrees <../pysnt/analysis/annotationgraph_doc.html#getTrees>`_ - No description available
 * `BinaryTracer.getTrees <../pysnt/tracing/binarytracer_doc.html#getTrees>`_ - No description available
 * `DirectedWeightedGraph.getTrees <../pysnt/analysis/directedweightedgraph_doc.html#getTrees>`_ - No description available
+* `FlyCircuitLoader.getTrees <../pysnt/io/flycircuitloader_doc.html#getTrees>`_ - No description available
+* `MouseLightLoader.getTrees <../pysnt/io/mouselightloader_doc.html#getTrees>`_ - Retrieves multiple neurons concurrently, reporting progress.
+* `NeuroMorphoLoader.getTrees <../pysnt/io/neuromorpholoader_doc.html#getTrees>`_ - Retrieves multiple neurons concurrently, see `RemoteRetriever`.
 * `NeurolucidaImporter.getTrees <../pysnt/io/neurolucidaimporter_doc.html#getTrees>`_ - Returns the parsed trees (one per `` element in the file).
 * `PathAndFillManager.getTrees <../pysnt/pathandfillmanager_doc.html#getTrees>`_ - Returns all the paths associated with this PathAndFillManager instance, grouped by Tree.
+* `RemoteSWCLoader.getTrees <../pysnt/io/remoteswcloader_doc.html#getTrees>`_ - Retrieves multiple reconstructions concurrently, see `RemoteRetriever`.
 * `SNTService.getTrees <../pysnt/sntservice_doc.html#getTrees>`_ - Gets the collection of paths listed in the Path Manager as a `Tree` object.
 * `Viewer3D.getTrees <../pysnt/viewer/viewer3d_doc.html#getTrees>`_ - Returns all trees added to this viewer.
 * `Annotation3D.getType <../pysnt/viewer/annotation3d_doc.html#getType>`_ - Gets the type of this annotation.
+* `IOUtils.getType <../pysnt/util/ioutils_doc.html#getType>`_ - Classifies a file from its name alone (case-insensitive). The file is not accessed
 * `SNT.getUI <../pysnt/snt_doc.html#getUI>`_ - Gets the main UI.
 * `SNTService.getUI <../pysnt/sntservice_doc.html#getUI>`_ - Returns a reference to SNT's UI.
 * `AllenCompartment.getUUID <../pysnt/annotation/allencompartment_doc.html#getUUID>`_ - No description available
@@ -1627,6 +1670,7 @@ G
 * `PathProfiler.getValues <../pysnt/analysis/pathprofiler_doc.html#getValues>`_ - Gets the profile for the specified path as a map of lists, with distances (or indices) stored under `X_VALUES`...
 * `LinearProfileStats.getVariance <../pysnt/analysis/linearprofilestats_doc.html#getVariance>`_ - No description available
 * `PCAnalyzer.getVariancePercentages <../pysnt/analysis/pcanalyzer_doc.html#getVariancePercentages>`_ - Computes the variance percentages for an array of principal axes. This is a convenience method that returns the...
+* `NeuroMorphoLoader.getVersion <../pysnt/io/neuromorpholoader_doc.html#getVersion>`_ - Gets the version of the SWC files to be retrieved
 * `Path.getVersionInUse <../pysnt/path_doc.html#getVersionInUse>`_ - Returns the version of this path that is in use, i.e., the one that is displayed and analyzed: its fitted flavor if...
 * `PathAndFillManager.getVersionInUse <../pysnt/pathandfillmanager_doc.html#getVersionInUse>`_ - Returns the version of a path that is in use, i.e., the one that is displayed and analyzed: its fitted flavor if...
 * `AnnotationGraph.getVertexColor <../pysnt/analysis/annotationgraph_doc.html#getVertexColor>`_ - No description available
@@ -1748,6 +1792,8 @@ H
 * `SWCPoint.hashCode <../pysnt/util/swcpoint_doc.html#hashCode>`_ - No description available
 * `Viewer3D.hashCode <../pysnt/viewer/viewer3d_doc.html#hashCode>`_ - No description available
 * `ImgUtils.haveSameSpatialDimensions <../pysnt/util/imgutils_doc.html#haveSameSpatialDimensions>`_ - Checks whether an `ImagePlus` and a `RandomAccessibleInterval` have compatible spatial dimensions (width, height, and...
+* `BigDataUtils.hdf5LockingCommand <../pysnt/util/bigdatautils_doc.html#hdf5LockingCommand>`_ - Returns the single-line command that disables HDF5 file locking on the current platform (to be run in a terminal,...
+* `BigDataUtils.hdf5LockingInstructions <../pysnt/util/bigdatautils_doc.html#hdf5LockingInstructions>`_ - Describes where `hdf5LockingCommand()` should be run
 * `BiSearchNode.heapDecreaseKey <../pysnt/tracing/bisearchnode_doc.html#heapDecreaseKey>`_ - No description available
 * `BiSearchNode.heapInsert <../pysnt/tracing/bisearchnode_doc.html#heapInsert>`_ - No description available
 * `BoundingBox.height <../pysnt/util/boundingbox_doc.html#height>`_ - No description available
@@ -1758,6 +1804,7 @@ H
 * `DiskBackedGWDTTracer.honoredSeedRoles <../pysnt/tracing/diskbackedgwdttracer_doc.html#honoredSeedRoles>`_ - No description available
 * `GWDTTracer.honoredSeedRoles <../pysnt/tracing/gwdttracer_doc.html#honoredSeedRoles>`_ - No description available
 * `SparseGWDTTracer.honoredSeedRoles <../pysnt/tracing/sparsegwdttracer_doc.html#honoredSeedRoles>`_ - No description available
+* `IOUtils.httpClient <../pysnt/util/ioutils_doc.html#httpClient>`_ - Gets the HTTP client shared by SNT's remote loaders (NeuroMorpho, MouseLight, etc.), creating it if needed. Sharing a...
 
 I
 ^
@@ -1773,7 +1820,7 @@ I
 * `DelineationsManager.importFromLabelImage <../pysnt/delineationsmanager_doc.html#importFromLabelImage>`_ - Convenience overload accepting an `ImagePlus`, which is converted to an `ImgPlus` via `ImpUtils.toImgPlus3D(ImagePlus,...
 * `PathAndFillManager.importNeurons <../pysnt/pathandfillmanager_doc.html#importNeurons>`_ - Import neuron(s) as a collection of reconstruction nodes (SWC points)
 * `PathAndFillManager.importSWC <../pysnt/pathandfillmanager_doc.html#importSWC>`_ - Imports an SWC file using advanced options.
-* `PathAndFillManager.importSWCs <../pysnt/pathandfillmanager_doc.html#importSWCs>`_ - Imports a group of SWC files (Remote URLs supported).
+* `PathAndFillManager.importSWCs <../pysnt/pathandfillmanager_doc.html#importSWCs>`_ - Same as `importSWCs(Map, ColorRGB)`, but reports progress. UI updates (Path Manager, bounding box) are suppressed while...
 * `AllenCompartment.includes <../pysnt/annotation/allencompartment_doc.html#includes>`_ - No description available
 * `Path.indexNearestTo <../pysnt/path_doc.html#indexNearestTo>`_ - No description available
 * `Path.indexNearestToUnscaled <../pysnt/path_doc.html#indexNearestToUnscaled>`_ - Returns the index of the node nearest to the specified position in pixel (unscaled) coordinates, searching across all...
@@ -1782,7 +1829,7 @@ I
 * `BoundingBox.inferSpacing <../pysnt/util/boundingbox_doc.html#inferSpacing>`_ - Infers the voxel spacing of this box from the inter-node distances of a Collection of `SWCPoint`s.
 * `SNT.initPathsToFill <../pysnt/snt_doc.html#initPathsToFill>`_ - No description available
 * `SNT.initialize <../pysnt/snt_doc.html#initialize>`_ - No description available
-* `SNTService.initialize <../pysnt/sntservice_doc.html#initialize>`_ - Initializes SNT from an `ImgPlus` image. This is the imglib2 counterpart of `initialize(ImagePlus, boolean)`.
+* `SNTService.initialize <../pysnt/sntservice_doc.html#initialize>`_ - Initializes SNT from an `ImgPlus` image. This is the imglib2 counterpart of `initialize(ImagePlus, boolean)`. Headless...
 * `ArrayStorageBackend.initializeFastMarching <../pysnt/tracing/arraystoragebackend_doc.html#initializeFastMarching>`_ - No description available
 * `DiskBackedStorageBackend.initializeFastMarching <../pysnt/tracing/diskbackedstoragebackend_doc.html#initializeFastMarching>`_ - No description available
 * `SparseStorageBackend.initializeFastMarching <../pysnt/tracing/sparsestoragebackend_doc.html#initializeFastMarching>`_ - No description available
@@ -1820,6 +1867,7 @@ I
 * `ImgUtils.isBinary <../pysnt/util/imgutils_doc.html#isBinary>`_ - No description available
 * `ImpUtils.isBinary <../pysnt/util/imputils_doc.html#isBinary>`_ - No description available
 * `LabelsToSeeds.isBinaryMask <../pysnt/labelstoseeds_doc.html#isBinaryMask>`_ - No description available
+* `SNTUI.isBusy <../pysnt/sntui_doc.html#isBusy>`_ - Assesses whether SNT is in the middle of an operation that importing data (e.g., through drag-and-drop) could corrupt:...
 * `SNTPrefs.isBvvCachePromptSuppressed <../pysnt/sntprefs_doc.html#isBvvCachePromptSuppressed>`_ - No description available
 * `BvvUtils.isCachePromptSuppressed <../pysnt/viewer/bvvutils_doc.html#isCachePromptSuppressed>`_ - No description available
 * `NodeProfiler.isCanceled <../pysnt/analysis/nodeprofiler_doc.html#isCanceled>`_ - No description available
@@ -1864,6 +1912,8 @@ I
 * `Path.isFittedVersionOfAnotherPath <../pysnt/path_doc.html#isFittedVersionOfAnotherPath>`_ - Checks if this Path is a fitted version of another path.
 * `SNTChart.isGMMDistributionVisible <../pysnt/analysis/sntchart_doc.html#isGMMDistributionVisible>`_ - Gets whether the GMM distribution curve is being overlaid over histogram frequencies
 * `SNTChart.isGridlinesVisible <../pysnt/analysis/sntchart_doc.html#isGridlinesVisible>`_ - No description available
+* `BigDataUtils.isHdf5LockingFailure <../pysnt/util/bigdatautils_doc.html#isHdf5LockingFailure>`_ - Checks if `t`, or any of its causes, is a `BigDataUtils.Hdf5LockingException`
+* `IOUtils.isImageFile <../pysnt/util/ioutils_doc.html#isImageFile>`_ - Checks if a file is a core image, based on its extension only. See `IOUtils.FileType.IMAGE`
 * `TreeUtils.isInSubtree <../pysnt/util/treeutils_doc.html#isInSubtree>`_ - Checks if 'target' is in the subtree rooted at 'root'. This traverses down through all descendants of root.
 * `Profile.isIntDensityProfile <../pysnt/analysis/profile_doc.html#isIntDensityProfile>`_ - No description available
 * `MultiTreeColorMapper.isIntegerScale <../pysnt/analysis/multitreecolormapper_doc.html#isIntegerScale>`_ - No description available
@@ -1902,6 +1952,7 @@ I
 * `SparseGWDTTracer.isPathFittingEnabled <../pysnt/tracing/sparsegwdttracer_doc.html#isPathFittingEnabled>`_ - No description available
 * `Bdv.isPathInProgress <../pysnt/viewer/bdv_doc.html#isPathInProgress>`_ - No description available
 * `Bvv.isPathInProgress <../pysnt/viewer/bvv_doc.html#isPathInProgress>`_ - No description available
+* `SNT.isPathInProgress <../pysnt/snt_doc.html#isPathInProgress>`_ - No description available
 * `ImpUtils.isPointVisible <../pysnt/util/imputils_doc.html#isPointVisible>`_ - Checks if a given point (in image coordinates) is currently visible in an image
 * `Path.isPrimary <../pysnt/path_doc.html#isPrimary>`_ - Checks if this Path is root.
 * `LinearProfileStats.isPrimaryBranchesInferred <../pysnt/analysis/linearprofilestats_doc.html#isPrimaryBranchesInferred>`_ - No description available
@@ -1911,11 +1962,14 @@ I
 * `SNTUI.isReady <../pysnt/sntui_doc.html#isReady>`_ - Assesses whether the UI is blocked.
 * `PointInImage.isReal <../pysnt/util/pointinimage_doc.html#isReal>`_ - No description available
 * `SWCPoint.isReal <../pysnt/util/swcpoint_doc.html#isReal>`_ - No description available
+* `IOUtils.isReconstructionEntry <../pysnt/util/ioutils_doc.html#isReconstructionEntry>`_ - Whether a zip entry may be a reconstruction file: by name, and not hidden/macOS resource-fork debris
 * `IOUtils.isReconstructionFile <../pysnt/util/ioutils_doc.html#isReconstructionFile>`_ - Checks if a file is a reconstruction file. Apart from the extension-only check, XML files are recognized as Neurolucida...
-* `SNTUtils.isReconstructionFile <../pysnt/sntutils_doc.html#isReconstructionFile>`_ - Checks if a file is a reconstruction file, optionally inspecting the header of .xml files (Neurolucida).
+* `IOUtils.isReconstructionZip <../pysnt/util/ioutils_doc.html#isReconstructionZip>`_ - Checks if a zip archive holds reconstruction files (and no ROIs). See `sniffZip(File, int)`
+* `BigDataUtils.isRemoteUrl <../pysnt/util/bigdatautils_doc.html#isRemoteUrl>`_ - Whether `path` is a remote URL (e.g. `https://.../dataset.ome.zarr`, `s3://bucket/key`, `gs://bucket/key`) rather than...
 * `ImageParser2D.isRetrieveIntDensitiesSet <../pysnt/analysis/imageparser2d_doc.html#isRetrieveIntDensitiesSet>`_ - No description available
 * `ImageParser3D.isRetrieveIntDensitiesSet <../pysnt/analysis/imageparser3d_doc.html#isRetrieveIntDensitiesSet>`_ - No description available
 * `Viewer3D.isSNTInstance <../pysnt/viewer/viewer3d_doc.html#isSNTInstance>`_ - Checks whether this instance is SNT's Reconstruction Viewer.
+* `IOUtils.isSWCEntry <../pysnt/util/ioutils_doc.html#isSWCEntry>`_ - Whether a zip entry is a SWC file: by name, and not hidden/macOS resource-fork debris
 * `IOUtils.isSWCFile <../pysnt/util/ioutils_doc.html#isSWCFile>`_ - Checks if a file has an SWC extension, i.e., .swc or .eswc (extended SWC, which holds extra columns that are ignored on...
 * `PointInImage.isSameLocation <../pysnt/util/pointinimage_doc.html#isSameLocation>`_ - No description available
 * `SWCPoint.isSameLocation <../pysnt/util/swcpoint_doc.html#isSameLocation>`_ - No description available
@@ -1933,6 +1987,7 @@ I
 * `TreeParser.isSkipSomaticSegments <../pysnt/analysis/treeparser_doc.html#isSkipSomaticSegments>`_ - No description available
 * `SNTPrefs.isSomaDisplayTriangle <../pysnt/sntprefs_doc.html#isSomaDisplayTriangle>`_ - Sets whether single-node paths tagged as are rendered w/ triangular shape.
 * `SNT.isSpacingKnownFromSource <../pysnt/snt_doc.html#isSpacingKnownFromSource>`_ - No description available
+* `BigDataUtils.isSpimDataXml <../pysnt/util/bigdatautils_doc.html#isSpimDataXml>`_ - Checks whether a file is a BigDataViewer dataset descriptor (i.e., its root element is `SpimData`). Only the first few...
 * `Viewer3D.isSplitDendritesFromAxons <../pysnt/viewer/viewer3d_doc.html#isSplitDendritesFromAxons>`_ - Checks whether axons and dendrites of imported Trees are set to be imported as separated objects.
 * `SNTUtils.isStandaloneContext <../pysnt/sntutils_doc.html#isStandaloneContext>`_ - Returns whether the current context was self-initialized by SNT (i.e., no host application like ImageJ/Fiji provided...
 * `SNT.isStreamMode <../pysnt/snt_doc.html#isStreamMode>`_ - Returns whether this session is running in stream mode ("SNT Stream"), i.e., without access to a full in-core...
@@ -1980,16 +2035,22 @@ L
 * `OBJMesh.label <../pysnt/viewer/objmesh_doc.html#label>`_ - Gets this mesh label.
 * `SNTPrefs.lastKnownDir <../pysnt/sntprefs_doc.html#lastKnownDir>`_ - No description available
 * `Path.lastNode <../pysnt/path_doc.html#lastNode>`_ - Returns the last node of this path.
+* `IOUtils.latestSession <../pysnt/util/ioutils_doc.html#latestSession>`_ - Returns the most recent session folder in a folder of sessions
 * `SNTUI.launchSigmaPaletteAround <../pysnt/sntui_doc.html#launchSigmaPaletteAround>`_ - Crops a small region around the given point and launches the `SigmaPalette` preview grid, exactly as if the user had...
 * `SNTUI.launchSigmaPaletteAroundStreamed <../pysnt/sntui_doc.html#launchSigmaPaletteAroundStreamed>`_ - Crop-independent counterpart of `launchSigmaPaletteAround(int, int, int)`: sources its bounds from...
 * `Profile.lengths <../pysnt/analysis/profile_doc.html#lengths>`_ - No description available
 * `Profile.lengthsAsArray <../pysnt/analysis/profile_doc.html#lengthsAsArray>`_ - No description available
+* `BigDataUtils.levelOrigin <../pysnt/util/bigdatautils_doc.html#levelOrigin>`_ - World position of voxel (0, 0, 0) of a resolution level of a source
 * `SeedOverlay.list <../pysnt/seedoverlay_doc.html#list>`_ - No description available
 * `Tree.list <../pysnt/tree_doc.html#list>`_ - Gets all the paths from this tree.
 * `PlausibilityCalibrator.listCurationFiles <../pysnt/analysis/plausibilitycalibrator_doc.html#listCurationFiles>`_ - No description available
+* `IOUtils.listFiles <../pysnt/util/ioutils_doc.html#listFiles>`_ - Flattens files and directories (searched recursively) into a list of files accepted by a filter. The search stops once...
 * `Tree.listFromDir <../pysnt/tree_doc.html#listFromDir>`_ - Retrieves a list of `Tree`s from reconstruction files stored in a common directory matching the specified criteria.
 * `Tree.listFromFile <../pysnt/tree_doc.html#listFromFile>`_ - Retrieves a list of `Tree`s from a single file.
 * `ShollTable.listProfileEntries <../pysnt/analysis/sholltable_doc.html#listProfileEntries>`_ - No description available
+* `IOUtils.listReconstructionFiles <../pysnt/util/ioutils_doc.html#listReconstructionFiles>`_ - Flattens files and directories (searched recursively) into a list of reconstruction files, as defined by...
+* `IOUtils.listReconstructionSources <../pysnt/util/ioutils_doc.html#listReconstructionSources>`_ - Flattens files and directories (searched recursively) into a list of sources that `Tree.listFromFile(String)` can read:...
+* `IOUtils.listTopLevelReconstructionFiles <../pysnt/util/ioutils_doc.html#listTopLevelReconstructionFiles>`_ - Lists the reconstruction files at the top level of a folder (not recursive), as defined by `isReconstructionFile(File,...
 * `BookmarkManager.load <../pysnt/bookmarkmanager_doc.html#load>`_ - No description available
 * `DelineationsManager.load <../pysnt/delineationsmanager_doc.html#load>`_ - Loads delineations from a list of area ROIs. Each ROI is mapped to a delineation entry, and path nodes whose XY...
 * `PathAndFillManager.load <../pysnt/pathandfillmanager_doc.html#load>`_ - Imports a reconstruction file (any supported extension).
@@ -2006,6 +2067,7 @@ L
 * `SNTService.loadTracings <../pysnt/sntservice_doc.html#loadTracings>`_ - Loads the specified tracings file.
 * `SNTService.loadTree <../pysnt/sntservice_doc.html#loadTree>`_ - Loads the specified tree. Note that if SNT has not been properly initialized, spatial calibration mismatches may occur....
 * `SNTService.loadTrees <../pysnt/sntservice_doc.html#loadTrees>`_ - Loads the specified collection of trees.
+* `BigDataUtils.lockImarisReads <../pysnt/util/bigdatautils_doc.html#lockImarisReads>`_ - Serializes all HDF5 reads of an Imaris-backed `spimData`. BDV's `HDF5AccessHack` only synchronizes its byte reads: the...
 * `SNTUtils.log <../pysnt/sntutils_doc.html#log>`_ - No description available
 * `Viewer3D.logSceneControls <../pysnt/viewer/viewer3d_doc.html#logSceneControls>`_ - Logs API calls controlling the scene (view point, bounds, etc.) to Script Recorder (or Console if Script Recorder is...
 
@@ -2023,9 +2085,11 @@ M
 * `TreeColorMapper.mapTrees <../pysnt/analysis/treecolormapper_doc.html#mapTrees>`_ - Colorizes a list of trees, with each tree being assigned a LUT index.
 * `Viewer2D.mapTrees <../pysnt/viewer/viewer2d_doc.html#mapTrees>`_ - No description available
 * `ShollPlot.markPoint <../pysnt/analysis/shollplot_doc.html#markPoint>`_ - No description available
+* `NodeStatistics.matchAcrossPartitions <../pysnt/analysis/nodestatistics_doc.html#matchAcrossPartitions>`_ - Matches points across partitions (e.g., channels): the points of the first partition are the references, and each is...
 * `ImgUtils.materialize <../pysnt/util/imgutils_doc.html#materialize>`_ - Copies a (possibly lazy/remote) view into a local, contiguous `ArrayImgFactory`-backed image. Use before repeated...
 * `SNT.materializeDisplayCanvas <../pysnt/snt_doc.html#materializeDisplayCanvas>`_ - As `materializeDisplayCanvas(BoundingBox)`, but reading from either this session's main streamed source or its...
-* `ImgUtils.materializeTiled <../pysnt/util/imgutils_doc.html#materializeTiled>`_ - Copies a (possibly lazy/remote) view into a local `CellImg`. Unlike...
+* `SNTUI.materializeRegionInViewer <../pysnt/sntui_doc.html#materializeRegionInViewer>`_ - Same as `materializeRegionInViewer(Runnable)`
+* `ImgUtils.materializeTiled <../pysnt/util/imgutils_doc.html#materializeTiled>`_ - Copies a (possibly lazy/remote) view into a local `CellImg`. Unlike `materialize(RandomAccessibleInterval)`, the result...
 * `RootAngleAnalyzer.max <../pysnt/analysis/rootangleanalyzer_doc.html#max>`_ - No description available
 * `BvvUtils.maxCacheMB <../pysnt/viewer/bvvutils_doc.html#maxCacheMB>`_ - No description available
 * `ImgUtils.maxDimension <../pysnt/util/imgutils_doc.html#maxDimension>`_ - No description available
@@ -2054,6 +2118,7 @@ M
 * `OneMinusErf.minStepCost <../pysnt/tracing/oneminuserf_doc.html#minStepCost>`_ - No description available
 * `Reciprocal.minStepCost <../pysnt/tracing/reciprocal_doc.html#minStepCost>`_ - No description available
 * `SNTColor.mix <../pysnt/util/sntcolor_doc.html#mix>`_ - Linearly mixes two colors together based on a specified weight, using a gamma-corrected linear blend by squaring the...
+* `FigureUtils.montage <../pysnt/viewer/figureutils_doc.html#montage>`_ - Renders trees in a multi-panel montage (1 cell/pane). Trees are used as is, i.e., no transformations are applied (see...
 * `TracerCanvas.mouseDragged <../pysnt/tracercanvas_doc.html#mouseDragged>`_ - No description available
 * `SNT.mouseMovedTo <../pysnt/snt_doc.html#mouseMovedTo>`_ - No description available
 * `Path.moveNode <../pysnt/path_doc.html#moveNode>`_ - Assigns a new location to the specified node using raw coordinates. This is a performance-optimized version of...
@@ -2079,12 +2144,15 @@ N
 * `PathAndFillManager.nearestNodeOnPaths <../pysnt/pathandfillmanager_doc.html#nearestNodeOnPaths>`_ - Finds the node nearest to a position, across the given paths as they are (no fitted/unfitted resolution: see...
 * `Path.nearestNodeTo <../pysnt/path_doc.html#nearestNodeTo>`_ - Gets the closest node associated with the specified node.
 * `PathAndFillManager.nearestPointOnAnyPath <../pysnt/pathandfillmanager_doc.html#nearestPointOnAnyPath>`_ - No description available
+* `SNTService.newMeasureUI <../pysnt/sntservice_doc.html#newMeasureUI>`_ - Instantiates a new Measurements dialog (not yet displayed) for the specified trees.
 * `SNTService.newRecViewer <../pysnt/sntservice_doc.html#newRecViewer>`_ - Instantiates a new standalone Reconstruction Viewer.
 * `SearchImageStack.newSlice <../pysnt/tracing/searchimagestack_doc.html#newSlice>`_ - No description available
 * `ImpUtils.nextZoomLevel <../pysnt/util/imputils_doc.html#nextZoomLevel>`_ - No description available
 * `SpectralSimilarity.nodeToPixelCoords <../pysnt/filter/spectralsimilarity_doc.html#nodeToPixelCoords>`_ - As `nodeToPixelCoords(sc.fiji.snt.util.PointInImage, double, double, double)`, but also adding a pixel-space offset...
 * `ImgUtils.normalizeToXYZ <../pysnt/util/imgutils_doc.html#normalizeToXYZ>`_ - Normalizes the axes of an `ImgPlus` for volume viewers and tracing: singleton axes are dropped and the remaining ones...
 * `SpectralSimilarity.normalizeVector <../pysnt/filter/spectralsimilarity_doc.html#normalizeVector>`_ - Normalizes a vector to unit length in place. If the vector has zero magnitude, it is left unchanged.
+* `Bdv.notePicked <../pysnt/viewer/bdv_doc.html#notePicked>`_ - No description available
+* `Bvv.notePicked <../pysnt/viewer/bvv_doc.html#notePicked>`_ - No description available
 * `SNT.notifyActiveNodeChanged <../pysnt/snt_doc.html#notifyActiveNodeChanged>`_ - Refreshes the active-node (and lock) markers of the Bdv/Bvv viewers after the active node of the editing path was...
 * `SNT.notifyEditingPathChanged <../pysnt/snt_doc.html#notifyEditingPathChanged>`_ - Refreshes the Bdv/Bvv rendering of the path being edited after it was modified by the tracing canvas. Throttled so that...
 * `SNT.notifyListeners <../pysnt/snt_doc.html#notifyListeners>`_ - No description available
@@ -2111,7 +2179,9 @@ O
 * `Bvv.open <../pysnt/viewer/bvv_doc.html#open>`_ *has examples* - Convenience factory: opens one or more file paths into the same BVV viewer window, choosing the most appropriate...
 * `ImgUtils.open <../pysnt/util/imgutils_doc.html#open>`_ - Opens an image file as an ImgPlus.
 * `ImpUtils.open <../pysnt/util/imputils_doc.html#open>`_ - No description available
+* `BigDataUtils.openChannel <../pysnt/util/bigdatautils_doc.html#openChannel>`_ - Opens one channel of a dataset at the specified resolution level. See `openChannel(String, int, int)`.
 * `SNTChart.openCharts <../pysnt/analysis/sntchart_doc.html#openCharts>`_ - No description available
+* `RemoteSWCLoader.openReader <../pysnt/io/remoteswcloader_doc.html#openReader>`_ - Opens a character stream to a remote text resource using the shared HTTP client. Transient failures (HTTP 429 and 5xx)...
 * `SNTUtils.openRemoteStream <../pysnt/sntutils_doc.html#openRemoteStream>`_ - Opens an `InputStream` to `url` with explicit connect/read timeouts, so a stalled or unreachable remote host fails with...
 * `SNTColor.oppositeColor <../pysnt/util/sntcolor_doc.html#oppositeColor>`_ - Returns a suitable 'opposite' color.
 * `TreeUtils.orderByEndpointProximity <../pysnt/util/treeutils_doc.html#orderByEndpointProximity>`_ - Orders a collection of paths to form a spatially continuous chain based on endpoint proximity. The algorithm greedily...
@@ -2128,11 +2198,13 @@ P
 
 * `TracerCanvas.paint <../pysnt/tracercanvas_doc.html#paint>`_ - No description available
 * `CrossSectionUtils.paintAnnulus <../pysnt/tracing/crosssectionutils_doc.html#paintAnnulus>`_ - Paints an annular cross-section into a 3D output image. For each pixel in the annulus (between `innerRadius` and...
+* `ImpUtils.paintToBufferedImage <../pysnt/util/imputils_doc.html#paintToBufferedImage>`_ - Paints a Swing/AWT component into an image. The painting is performed on the Event Dispatch Thread.
 * `SNT.panEventOccurred <../pysnt/snt_doc.html#panEventOccurred>`_ - No description available
 * `ImageParser2D.parse <../pysnt/analysis/imageparser2d_doc.html#parse>`_ - No description available
 * `ImageParser3D.parse <../pysnt/analysis/imageparser3d_doc.html#parse>`_ - No description available
 * `TreeParser.parse <../pysnt/analysis/treeparser_doc.html#parse>`_ - No description available
 * `SeedOverlay.parseCsv <../pysnt/seedoverlay_doc.html#parseCsv>`_ - No description available
+* `BigDataUtils.patchImsXml <../pysnt/util/bigdatautils_doc.html#patchImsXml>`_ - Patches an IMS XML sidecar file, replacing all `"(name not specified)"` placeholders with sequential channel names...
 * `PathAndFillManager.pathChanged <../pysnt/pathandfillmanager_doc.html#pathChanged>`_ - No description available
 * `SNTUI.pause <../pysnt/sntui_doc.html#pause>`_ - Pauses/Resume SNT (equivalent to command in image contextual menu).
 * `SNTUI.pauseTracing <../pysnt/sntui_doc.html#pauseTracing>`_ - Pauses/Resume tracing functions (equivalent to command in image contextual menu).
@@ -2140,8 +2212,8 @@ P
 * `ImgUtils.permuteToXYZCT <../pysnt/util/imgutils_doc.html#permuteToXYZCT>`_ - Reorders the axes of an `ImgPlus` to the canonical XYZCT order expected by BVV and most ImageJ tools, applying swaps as...
 * `Bdv.playPaths <../pysnt/viewer/bdv_doc.html#playPaths>`_ - No description available
 * `Bvv.playPaths <../pysnt/viewer/bvv_doc.html#playPaths>`_ - No description available
-* `Bdv.playback <../pysnt/viewer/bdv_doc.html#playback>`_ - No description available
-* `Bvv.playback <../pysnt/viewer/bvv_doc.html#playback>`_ - No description available
+* `Bdv.playback <../pysnt/viewer/bdv_doc.html#playback>`_ - Description copied from class: `AbstractBigViewer`
+* `Bvv.playback <../pysnt/viewer/bvv_doc.html#playback>`_ - Description copied from class: `AbstractBigViewer`
 * `LinearProfileStats.plot <../pysnt/analysis/linearprofilestats_doc.html#plot>`_ - No description available
 * `Profile.plot <../pysnt/analysis/profile_doc.html#plot>`_ - No description available
 * `Profile.points <../pysnt/analysis/profile_doc.html#points>`_ - No description available
@@ -2167,6 +2239,7 @@ P
 * `Bdv.promptGoTo <../pysnt/viewer/bdv_doc.html#promptGoTo>`_ - No description available
 * `Bvv.promptGoTo <../pysnt/viewer/bvv_doc.html#promptGoTo>`_ - No description available
 * `SNT.proportionDone <../pysnt/snt_doc.html#proportionDone>`_ - No description available
+* `SNTPrefs.put <../pysnt/sntprefs_doc.html#put>`_ - Saves a key/value pair in persistent storage.
 
 R
 ^
@@ -2205,7 +2278,7 @@ R
 * `SparseStorageBackend.reinitializeFastMarching <../pysnt/tracing/sparsestoragebackend_doc.html#reinitializeFastMarching>`_ - No description available
 * `BvvUtils.releaseSources <../pysnt/viewer/bvvutils_doc.html#releaseSources>`_ - Releases the in-memory cell caches of the given sources (those not backed by `BvvUtils.CellBackedSource` are ignored)...
 * `PathManagerUI.reload <../pysnt/pathmanagerui_doc.html#reload>`_ - Reloads the contents of `PathAndFillManager`
-* `SNT.reloadImage <../pysnt/snt_doc.html#reloadImage>`_ - No description available
+* `SNT.reloadImage <../pysnt/snt_doc.html#reloadImage>`_ - (Re)loads the pixel data of the image associated with this instance for the specified position. Does not require...
 * `SNT.reloadZYXZpanes <../pysnt/snt_doc.html#reloadZYXZpanes>`_ - No description available
 * `BookmarkManager.remove <../pysnt/bookmarkmanager_doc.html#remove>`_ - No description available
 * `SeedOverlay.remove <../pysnt/seedoverlay_doc.html#remove>`_ - No description available
@@ -2240,6 +2313,7 @@ R
 * `Viewer3D.removeTree <../pysnt/viewer/viewer3d_doc.html#removeTree>`_ - Removes the specified Tree.
 * `SNTUtils.removeViewer <../pysnt/sntutils_doc.html#removeViewer>`_ - No description available
 * `PlausibilityMonitor.removeWarningListener <../pysnt/analysis/plausibilitymonitor_doc.html#removeWarningListener>`_ - No description available
+* `FigureUtils.render <../pysnt/viewer/figureutils_doc.html#render>`_ - Convenience method to quickly display a collection of `Tree`s
 * `Bdv.renderFrames <../pysnt/viewer/bdv_doc.html#renderFrames>`_ - No description available
 * `Bvv.renderFrames <../pysnt/viewer/bvv_doc.html#renderFrames>`_ - No description available
 * `Bdv.repaint <../pysnt/viewer/bdv_doc.html#repaint>`_ - Description copied from class: `AbstractBigViewer`
@@ -2259,7 +2333,10 @@ R
 * `FillerThread.reportFinished <../pysnt/tracing/fillerthread_doc.html#reportFinished>`_ - No description available
 * `SearchThread.reportFinished <../pysnt/tracing/searchthread_doc.html#reportFinished>`_ - No description available
 * `TracerThread.reportFinished <../pysnt/tracing/tracerthread_doc.html#reportFinished>`_ - No description available
+* `SNTUtils.reportOutOfMemory <../pysnt/sntutils_doc.html#reportOutOfMemory>`_ - Logs an out-of-memory failure (including the heap state) and builds the message to be displayed to the user. Meant to...
+* `SNT.requireMaterializationFits <../pysnt/snt_doc.html#requireMaterializationFits>`_ - Checks that a region can be materialized: that it overlaps the loaded data, and that its (trimmed) size fits in the...
 * `SNTService.requireVersion <../pysnt/sntservice_doc.html#requireVersion>`_ - Ensures the running SNT version meets a minimum requirement. This is analogous to IJ's `requires()` macro function.
+* `SeedManager.requirementProblem <../pysnt/seedmanager_doc.html#requirementProblem>`_ - Checks whether a detector can run in the current state of the session, without any prompts
 * `BookmarkManager.reset <../pysnt/bookmarkmanager_doc.html#reset>`_ - Clears all bookmarks.
 * `DelineationsManager.reset <../pysnt/delineationsmanager_doc.html#reset>`_ - Deletes all delineations.
 * `ImageParser2D.reset <../pysnt/analysis/imageparser2d_doc.html#reset>`_ - No description available
@@ -2274,10 +2351,13 @@ R
 * `Bdv.resetView <../pysnt/viewer/bdv_doc.html#resetView>`_ - Description copied from class: `AbstractBigViewer`
 * `Bvv.resetView <../pysnt/viewer/bvv_doc.html#resetView>`_ - Resets the viewer to a fit-to-viewport transform, centering the loaded volume in the canvas. Equivalent to the Reset...
 * `Viewer3D.resetView <../pysnt/viewer/viewer3d_doc.html#resetView>`_ - Resets the view to its default position and orientation. This method restores the camera to its initial position,...
+* `BigDataUtils.resolveN5Selection <../pysnt/util/bigdatautils_doc.html#resolveN5Selection>`_ - Builds `BigDataUtils.N5Sources` from a user-made `DataSelection` (e.g. from an interactive `DatasetSelectorDialog`),...
+* `BigDataUtils.resolvePathToSource <../pysnt/util/bigdatautils_doc.html#resolvePathToSource>`_ - Resolves a file path to an `AbstractSpimData` (for `.ims` and `.xml` files), an `BigDataUtils.N5Sources` (for...
 * `ImgUtils.resolveSpacing <../pysnt/util/imgutils_doc.html#resolveSpacing>`_ - Resolves pixel spacing for a `RandomAccessibleInterval`. If explicit spacing is provided and has enough dimensions, it...
 * `SNT.resolveVoxelBounds <../pysnt/snt_doc.html#resolveVoxelBounds>`_ - As `resolveVoxelBounds(BoundingBox, Calibration)`, but resolving against either this session's main streamed source or...
 * `TracerCanvas.restoreDefaultCursor <../pysnt/tracercanvas_doc.html#restoreDefaultCursor>`_ - No description available
 * `TreeUtils.restoreNodeValues <../pysnt/util/treeutils_doc.html#restoreNodeValues>`_ - Restores per-path node values captured by `snapshotNodeValues(Tree)`.
+* `BigDataUtils.restoreUrlScheme <../pysnt/util/bigdatautils_doc.html#restoreUrlScheme>`_ - Restores a URL's "://" scheme separator if `File`'s path normalization collapsed it to a single slash (see...
 * `NormalizedProfileStats.restrictRegToPercentile <../pysnt/analysis/normalizedprofilestats_doc.html#restrictRegToPercentile>`_ - No description available
 * `NormalizedProfileStats.restrictRegToRange <../pysnt/analysis/normalizedprofilestats_doc.html#restrictRegToRange>`_ - No description available
 * `MultiTreeStatistics.restrictToSWCType <../pysnt/analysis/multitreestatistics_doc.html#restrictToSWCType>`_ - Description copied from class: `TreeStatistics`
@@ -2307,12 +2387,14 @@ R
 * `PathProfiler.run <../pysnt/analysis/pathprofiler_doc.html#run>`_ - No description available
 * `PathStatistics.run <../pysnt/analysis/pathstatistics_doc.html#run>`_ - No description available
 * `SearchThread.run <../pysnt/tracing/searchthread_doc.html#run>`_ - No description available
+* `SeedManager.run <../pysnt/seedmanager_doc.html#run>`_ - Runs a detector, after notifying the user of unmet requirements (see `requirementProblem(Detector)`). Detectors that...
 * `SpectralSimilarity.run <../pysnt/filter/spectralsimilarity_doc.html#run>`_ - No description available
 * `TracerThread.run <../pysnt/tracing/tracerthread_doc.html#run>`_ - No description available
 * `TreeStatistics.run <../pysnt/analysis/treestatistics_doc.html#run>`_ - Generates detailed summaries in which measurements are grouped by SWC-type flags
 * `Tubeness.run <../pysnt/filter/tubeness_doc.html#run>`_ - No description available
 * `WekaModelLoader.run <../pysnt/io/wekamodelloader_doc.html#run>`_ - No description available
-* `SNTUI.runAutotracingWizard <../pysnt/sntui_doc.html#runAutotracingWizard>`_ - Launches the autotracing wizard for the active image. The tracer implementation is selected based on image type: -...
+* `SNTUI.runAutotracingWithConfig <../pysnt/sntui_doc.html#runAutotracingWithConfig>`_ - Opens the prompt of the (intensity) auto-tracer pre-populated with a learned configuration, replacing any such prompt...
+* `SNTUI.runAutotracingWizard <../pysnt/sntui_doc.html#runAutotracingWizard>`_ - Same as `runAutotracingWizard()`
 * `PathManagerUI.runCommand <../pysnt/pathmanagerui_doc.html#runCommand>`_ - Runs a menu command with options.
 * `SNTUI.runCommand <../pysnt/sntui_doc.html#runCommand>`_ - Runs a Scijava command associated with SNT.
 * `Viewer3D.runCommand <../pysnt/viewer/viewer3d_doc.html#runCommand>`_ - No description available
@@ -2362,7 +2444,8 @@ S
 * `Tree.saveAsSWC <../pysnt/tree_doc.html#saveAsSWC>`_ - Saves this Tree to an SWC file.
 * `Viewer3D.saveScene <../pysnt/viewer/viewer3d_doc.html#saveScene>`_ - Saves the contents of the scene to a directory: reconstructions as `.traces` files and meshes as `.obj` files (with a...
 * `ShollTable.saveSilently <../pysnt/analysis/sholltable_doc.html#saveSilently>`_ - No description available
-* `Bvv.saveSnapshot <../pysnt/viewer/bvv_doc.html#saveSnapshot>`_ - Saves a snapshot of current scene as a PNG image to the specified path.
+* `Bdv.saveSnapshot <../pysnt/viewer/bdv_doc.html#saveSnapshot>`_ - No description available
+* `Bvv.saveSnapshot <../pysnt/viewer/bvv_doc.html#saveSnapshot>`_ - No description available
 * `Viewer3D.saveSnapshot <../pysnt/viewer/viewer3d_doc.html#saveSnapshot>`_ - No description available
 * `BoundingBox.scale <../pysnt/util/boundingbox_doc.html#scale>`_ - No description available
 * `DirectedWeightedGraph.scale <../pysnt/analysis/directedweightedgraph_doc.html#scale>`_ - No description available
@@ -2387,6 +2470,7 @@ S
 * `ShollTable.set <../pysnt/analysis/sholltable_doc.html#set>`_ - No description available
 * `SNTPrefs.set2DDisplayCanvas <../pysnt/sntprefs_doc.html#set2DDisplayCanvas>`_ - Sets whether to force 2D display canvas.
 * `SNTColor.setAWTColor <../pysnt/util/sntcolor_doc.html#setAWTColor>`_ - Re-assigns an AWT color.
+* `SNTUI.setAbortHook <../pysnt/sntui_doc.html#setAbortHook>`_ - Registers (or clears, if null) an action to be run once when the user aborts the current operation (Cancel/Esc), e.g.,...
 * `GrowthAnalyzer.setAbsoluteWindowSize <../pysnt/analysis/growthanalyzer_doc.html#setAbsoluteWindowSize>`_ - No description available
 * `BvvMultiSource.setActive <../pysnt/viewer/bvvmultisource_doc.html#setActive>`_ - Sets the active/visible state for all sources in the group.
 * `ImageParser2D.setAggressiveSpikeSuppression <../pysnt/analysis/imageparser2d_doc.html#setAggressiveSpikeSuppression>`_ - No description available
@@ -2494,6 +2578,7 @@ S
 * `MultiSpectralRefiner.setConvergenceThreshold <../pysnt/analysis/multispectralrefiner_doc.html#setConvergenceThreshold>`_ - Sets the convergence threshold for the refinement loop. The loop stops when the relative improvement per iteration...
 * `MultiSpectralRefiner.setCosSimilarityThreshold <../pysnt/analysis/multispectralrefiner_doc.html#setCosSimilarityThreshold>`_ - Sets the cosine similarity threshold below which a voxel is considered spectrally dissimilar to the reference color.
 * `SNT.setCostType <../pysnt/snt_doc.html#setCostType>`_ - No description available
+* `ImpUtils.setCropMetadata <../pysnt/util/imputils_doc.html#setCropMetadata>`_ - Stores where a materialized crop comes from as image properties (see `ImagePlus.setProp(String, String)`), so that the...
 * `PathFitter.setCrossSectionRadius <../pysnt/pathfitter_doc.html#setCrossSectionRadius>`_ - Sets the radius of cross-sectional planes sampled around each node. At each node, PathFitter samples a square...
 * `TracerCanvas.setCrosshairs <../pysnt/tracercanvas_doc.html#setCrosshairs>`_ - No description available
 * `SNT.setCurrentPath <../pysnt/snt_doc.html#setCurrentPath>`_ - No description available
@@ -2630,6 +2715,8 @@ S
 * `Viewer3D.setLookAndFeel <../pysnt/viewer/viewer3d_doc.html#setLookAndFeel>`_ - No description available
 * `PlausibilityCalibrator.setLowerPercentile <../pysnt/analysis/plausibilitycalibrator_doc.html#setLowerPercentile>`_ - No description available
 * `ImpUtils.setLut <../pysnt/util/imputils_doc.html#setLut>`_ - No description available
+* `Bdv.setMarkMode <../pysnt/viewer/bdv_doc.html#setMarkMode>`_ - No description available
+* `Bvv.setMarkMode <../pysnt/viewer/bvv_doc.html#setMarkMode>`_ - No description available
 * `BinaryTracer.setMaxConnectDist <../pysnt/tracing/binarytracer_doc.html#setMaxConnectDist>`_ - No description available
 * `LinearProfileStats.setMaxEvaluations <../pysnt/analysis/linearprofilestats_doc.html#setMaxEvaluations>`_ - No description available
 * `DiskBackedGWDTTracer.setMaxGapVoxels <../pysnt/tracing/diskbackedgwdttracer_doc.html#setMaxGapVoxels>`_ - No description available
@@ -2847,6 +2934,7 @@ S
 * `Annotation3D.setSize <../pysnt/viewer/annotation3d_doc.html#setSize>`_ - Sets the annotation width.
 * `ImageParser3D.setSkipSingleVoxels <../pysnt/analysis/imageparser3d_doc.html#setSkipSingleVoxels>`_ - No description available
 * `TreeParser.setSkipSomaticSegments <../pysnt/analysis/treeparser_doc.html#setSkipSomaticSegments>`_ - No description available
+* `Bvv.setSlab <../pysnt/viewer/bvv_doc.html#setSlab>`_ - Restricts rendering to a slab of the specified thickness centered on a position along the current viewing axis. The...
 * `ImpUtils.setSliceLabels <../pysnt/util/imputils_doc.html#setSliceLabels>`_ - No description available
 * `DiskBackedGWDTTracer.setSmoothWindowSize <../pysnt/tracing/diskbackedgwdttracer_doc.html#setSmoothWindowSize>`_ - No description available
 * `GWDTTracer.setSmoothWindowSize <../pysnt/tracing/gwdttracer_doc.html#setSmoothWindowSize>`_ - No description available
@@ -2952,6 +3040,7 @@ S
 * `DiskBackedGWDTTracer.setVerbose <../pysnt/tracing/diskbackedgwdttracer_doc.html#setVerbose>`_ - No description available
 * `GWDTTracer.setVerbose <../pysnt/tracing/gwdttracer_doc.html#setVerbose>`_ - No description available
 * `SparseGWDTTracer.setVerbose <../pysnt/tracing/sparsegwdttracer_doc.html#setVerbose>`_ - No description available
+* `NeuroMorphoLoader.setVersion <../pysnt/io/neuromorpholoader_doc.html#setVersion>`_ - Sets the version of the SWC files to be retrieved
 * `AnnotationGraph.setVertexColor <../pysnt/analysis/annotationgraph_doc.html#setVertexColor>`_ - No description available
 * `DirectedWeightedGraph.setVertexColor <../pysnt/analysis/directedweightedgraph_doc.html#setVertexColor>`_ - No description available
 * `SNTGraph.setVertexColor <../pysnt/analysis/sntgraph_doc.html#setVertexColor>`_ - No description available
@@ -3009,7 +3098,7 @@ S
 * `CurationManager.severityColor <../pysnt/curationmanager_doc.html#severityColor>`_ - No description available
 * `SNTChart.shadeXRegion <../pysnt/analysis/sntchart_doc.html#shadeXRegion>`_ - Shades a region of the domain (X) axis as a background band.
 * `BoundingBox.shift <../pysnt/util/boundingbox_doc.html#shift>`_ - No description available
-* `Bdv.show <../pysnt/viewer/bdv_doc.html#show>`_ - Opens sources loaded from an N5 or OME-Zarr container (see `SpimDataUtils.resolvePathToSource(String)`). Unlike...
+* `Bdv.show <../pysnt/viewer/bdv_doc.html#show>`_ - Opens sources loaded from an N5 or OME-Zarr container (see `BigDataUtils.resolvePathToSource(String)`). Unlike...
 * `Bvv.show <../pysnt/viewer/bvv_doc.html#show>`_ - Displays the BVV viewer with the specified image.
 * `DirectedWeightedGraph.show <../pysnt/analysis/directedweightedgraph_doc.html#show>`_ - No description available
 * `DirectedWeightedSubgraph.show <../pysnt/analysis/directedweightedsubgraph_doc.html#show>`_ - No description available
@@ -3026,6 +3115,7 @@ S
 * `Tree.show3D <../pysnt/tree_doc.html#show3D>`_ - Displays this Tree in Viewer3D.
 * `Bdv.showCalibrationDialog <../pysnt/viewer/bdv_doc.html#showCalibrationDialog>`_ - No description available
 * `Bvv.showCalibrationDialog <../pysnt/viewer/bvv_doc.html#showCalibrationDialog>`_ - No description available
+* `SeedManager.showDiscoveryHint <../pysnt/seedmanager_doc.html#showDiscoveryHint>`_ - Shows a tip anchored to the "+" button, which lists the (probabilistic) seed detectors
 * `SNTChart.showHeatmap <../pysnt/analysis/sntchart_doc.html#showHeatmap>`_ - Shows a two-dimensional heatmap from a two-dimensional data matrix, with rows/columns labeled categorically (e.g....
 * `SNTChart.showHistogram3D <../pysnt/analysis/sntchart_doc.html#showHistogram3D>`_ - Shows a bivariate histogram (two-dimensional histogram) from two DescriptiveStatistics objects. The number of bins is...
 * `Bdv.showLoadedData <../pysnt/viewer/bdv_doc.html#showLoadedData>`_ - Displays the main tracing data from the associated SNT instance. This method is only available for BDV instances that...
@@ -3042,6 +3132,8 @@ S
 * `Bvv.showViewerBanner <../pysnt/viewer/bvv_doc.html#showViewerBanner>`_ - No description available
 * `Bdv.showViewerMessage <../pysnt/viewer/bdv_doc.html#showViewerMessage>`_ - Description copied from class: `AbstractBigViewer`
 * `Bvv.showViewerMessage <../pysnt/viewer/bvv_doc.html#showViewerMessage>`_ - Description copied from class: `AbstractBigViewer`
+* `BigDataUtils.similar <../pysnt/util/bigdatautils_doc.html#similar>`_ - Compares two calibration values.
+* `FigureUtils.singleScene <../pysnt/viewer/figureutils_doc.html#singleScene>`_ - Renders trees in a single scene. Trees are used as is, i.e., no transformations are applied (see `render(Collection,...
 * `BvvMultiSource.size <../pysnt/viewer/bvvmultisource_doc.html#size>`_ - No description available
 * `ConvexHull2D.size <../pysnt/analysis/convexhull2d_doc.html#size>`_ - Description copied from class: `AbstractConvexHull`
 * `ConvexHull3D.size <../pysnt/analysis/convexhull3d_doc.html#size>`_ - Description copied from class: `AbstractConvexHull`
@@ -3054,11 +3146,14 @@ S
 * `BinaryTracer.skeletonize <../pysnt/tracing/binarytracer_doc.html#skeletonize>`_ - No description available
 * `Tree.skeletonize <../pysnt/tree_doc.html#skeletonize>`_ - Skeletonizes (rasterizes) this tree on the specified image using Bresenham’s Algorithm (3D).
 * `BinaryTracer.skeletonizeTimeLapse <../pysnt/tracing/binarytracer_doc.html#skeletonizeTimeLapse>`_ - No description available
+* `Bdv.snapshot <../pysnt/viewer/bdv_doc.html#snapshot>`_ - Retrieves the current scene as an image.
 * `Bvv.snapshot <../pysnt/viewer/bvv_doc.html#snapshot>`_ - Retrieves the specified scene view as an image. **Must be called from a non-EDT thread** (e.g. a script or...
+* `ImpUtils.snapshot <../pysnt/util/imputils_doc.html#snapshot>`_ - Renders the canvas of an image as currently displayed (zoom, overlays and custom painting included) into a new RGB...
 * `Viewer3D.snapshot <../pysnt/viewer/viewer3d_doc.html#snapshot>`_ - Retrieves the specified scene view as an image.
 * `TreeUtils.snapshotNodeValues <../pysnt/util/treeutils_doc.html#snapshotNodeValues>`_ - Snapshots the per-node values (`node.v`) for each path in a Tree so they can be restored later.
 * `SNT.snapshotSearchSettings <../pysnt/snt_doc.html#snapshotSearchSettings>`_ - Captures the search settings currently configured on this instance, for use by long-running batch callers that need to...
 * `Viewer3D.snapshotWYSIWYG <../pysnt/viewer/viewer3d_doc.html#snapshotWYSIWYG>`_ - Retrieves the current scene as an image using a screen capture that matches the on-screen rendering exactly (WYSIWYG)....
+* `IOUtils.sniffZip <../pysnt/util/ioutils_doc.html#sniffZip>`_ - Sniffs a zip archive: only the names of its first `maxEntries` entries are examined (the archive's central directory is...
 * `MultiTreeColorMapper.sortedMappedTrees <../pysnt/analysis/multitreecolormapper_doc.html#sortedMappedTrees>`_ - No description available
 * `Profile.source <../pysnt/analysis/profile_doc.html#source>`_ - No description available
 * `Profile.spatialCalibration <../pysnt/analysis/profile_doc.html#spatialCalibration>`_ - No description available
@@ -3076,6 +3171,8 @@ S
 * `Bdv.stopPlayback <../pysnt/viewer/bdv_doc.html#stopPlayback>`_ - No description available
 * `Bvv.stopPlayback <../pysnt/viewer/bvv_doc.html#stopPlayback>`_ - No description available
 * `PathStraightener.straighten <../pysnt/analysis/pathstraightener_doc.html#straighten>`_ - No description available
+* `Tree.streamFromDir <../pysnt/tree_doc.html#streamFromDir>`_ - Lazily reads the reconstruction files of a folder, one file at a time, see `streamFromFile(String)`....
+* `Tree.streamFromFile <../pysnt/tree_doc.html#streamFromFile>`_ - Lazily reads the reconstructions of a file, a folder, a zip archive (local or remote) or a remote file, one file at a...
 * `SNTUtils.stripExtension <../pysnt/sntutils_doc.html#stripExtension>`_ - No description available
 * `ImgUtils.subInterval <../pysnt/util/imgutils_doc.html#subInterval>`_ - Get an N-D sub-interval of an N-D image, given two corner points and specified padding. Works in native dimension order...
 * `Tree.subTree <../pysnt/tree_doc.html#subTree>`_ - Extracts the subset of paths matching the specified criteria.
@@ -3097,6 +3194,9 @@ S
 * `TreeStatistics.summarize <../pysnt/analysis/treestatistics_doc.html#summarize>`_ - Outputs a summary of the current analysis to the measurements table.
 * `ConvexHullAnalyzer.supportedMetrics <../pysnt/analysis/convexhullanalyzer_doc.html#supportedMetrics>`_ - Gets the list of metrics supported by ConvexHullAnalyzer.
 * `RootAngleAnalyzer.supportedMetrics <../pysnt/analysis/rootangleanalyzer_doc.html#supportedMetrics>`_ - No description available
+* `SNT.suppressMaterializedCropNotice <../pysnt/snt_doc.html#suppressMaterializedCropNotice>`_ - Suppresses, once and for a few seconds, the notice that a command runs on the materialized crop only (see...
+* `Bdv.suspendTracing <../pysnt/viewer/bdv_doc.html#suspendTracing>`_ - No description available
+* `Bvv.suspendTracing <../pysnt/viewer/bvv_doc.html#suspendTracing>`_ - No description available
 * `ImgUtils.swapAxes <../pysnt/util/imgutils_doc.html#swapAxes>`_ *has examples* - Returns a new `ImgPlus` with two axes swapped. The underlying data is a lazy permuted view (no pixel data is copied)....
 * `Tree.swapAxes <../pysnt/tree_doc.html#swapAxes>`_ - Swaps the coordinates of two axes in this Tree.
 * `TreeUtils.syncCanvasOffset <../pysnt/util/treeutils_doc.html#syncCanvasOffset>`_ - Applies the parent's canvas offset to the child path and all its descendants. This ensures paths are in the same...
@@ -3107,6 +3207,7 @@ S
 * `Viewer3D.syncPathManagerList <../pysnt/viewer/viewer3d_doc.html#syncPathManagerList>`_ - (Re)loads the current list of Paths in the Path Manager list.
 * `BvvUtils.syncQueuesWithViewer <../pysnt/viewer/bvvutils_doc.html#syncQueuesWithViewer>`_ - Registers all tracked fetch queues with the cache controls of `handle`, so that BVV advances them on every new frame...
 * `BvvMultiSource.syncTransforms <../pysnt/viewer/bvvmultisource_doc.html#syncTransforms>`_ - Forces a repaint. With field-sharing active, followers already hold the same transform objects as the leader: this call...
+* `SNT.syncWithActiveSource <../pysnt/snt_doc.html#syncWithActiveSource>`_ - In Stream mode, makes sure the channel/frame and pixel data held by this instance reflect the source currently active...
 * `BvvUtils.synthesizeMipmapPyramid <../pysnt/viewer/bvvutils_doc.html#synthesizeMipmapPyramid>`_ - Wraps a single-resolution `Source` in a synthetic mipmap pyramid. BVV's `VolumeRenderer` requires multiple resolution...
 
 T
@@ -3122,11 +3223,13 @@ T
 * `SNTChart.tileAll <../pysnt/analysis/sntchart_doc.html#tileAll>`_ - Tiles all open charts displaying them on a grid. Charts's windows are made visible if not displayed.
 * `BoundingBox.toBoundingBox3d <../pysnt/util/boundingbox_doc.html#toBoundingBox3d>`_ - No description available
 * `ImpUtils.toDataset <../pysnt/util/imputils_doc.html#toDataset>`_ - No description available
+* `ImgUtils.toFloatView <../pysnt/util/imgutils_doc.html#toFloatView>`_ - Lazy view of a `RandomAccessibleInterval` as 32-bit floats (no pixels are copied)
 * `ImgUtils.toImagePlus <../pysnt/util/imgutils_doc.html#toImagePlus>`_ - Convert an ImgPlus to an ImagePlus, cropping to a bounding box. Convenience overload without padding.
 * `ImpUtils.toImgPlus <../pysnt/util/imputils_doc.html#toImgPlus>`_ - Convert an ImagePlus to an ImgPlus with calibration and origin metadata. Creates an ImgPlus with proper axis types (X,...
 * `ImpUtils.toImgPlus3D <../pysnt/util/imputils_doc.html#toImgPlus3D>`_ - Convert an ImagePlus to a 3D (XYZ) ImgPlus, extracting a single channel/frame if needed. Useful for analysis that...
 * `OBJMesh.toMesh <../pysnt/viewer/objmesh_doc.html#toMesh>`_ - Returns a copy of this mesh as an imglib2-mesh `Mesh` (vertices and triangles only, in the coordinates of this mesh).
 * `BookmarkManager.toOverlay <../pysnt/bookmarkmanager_doc.html#toOverlay>`_ - Adds the bookmark ROIs to the specified overlay. If no bookmarks are selected, all bookmarks are added, otherwise only...
+* `BigDataUtils.toPathString <../pysnt/util/bigdatautils_doc.html#toPathString>`_ - Converts a (possibly user-typed) `File` back to the string form expected by this class's methods (e.g.,...
 * `SeedPoint.toPointInImage <../pysnt/seedpoint_doc.html#toPointInImage>`_ - No description available
 * `BookmarkManager.toRoiManager <../pysnt/bookmarkmanager_doc.html#toRoiManager>`_ - Adds the bookmarks to the ROI Manager. If no bookmarks are selected, all bookmarks are added, otherwise only the...
 * `SeedRois.toRois <../pysnt/seedrois_doc.html#toRois>`_ - No description available
@@ -3159,6 +3262,7 @@ T
 * `DiskBackedGWDTTracer.traceMultiSoma <../pysnt/tracing/diskbackedgwdttracer_doc.html#traceMultiSoma>`_ - No description available
 * `GWDTTracer.traceMultiSoma <../pysnt/tracing/gwdttracer_doc.html#traceMultiSoma>`_ - No description available
 * `SparseGWDTTracer.traceMultiSoma <../pysnt/tracing/sparsegwdttracer_doc.html#traceMultiSoma>`_ - No description available
+* `SNTUI.traceRegionInViewer <../pysnt/sntui_doc.html#traceRegionInViewer>`_ - Selects a region in the active BDV/BVV viewer, materializes it, and opens the prompt for automated tracing of the...
 * `DiskBackedGWDTTracer.traceToGraph <../pysnt/tracing/diskbackedgwdttracer_doc.html#traceToGraph>`_ - No description available
 * `GWDTTracer.traceToGraph <../pysnt/tracing/gwdttracer_doc.html#traceToGraph>`_ - No description available
 * `SparseGWDTTracer.traceToGraph <../pysnt/tracing/sparsegwdttracer_doc.html#traceToGraph>`_ - No description available
@@ -3167,13 +3271,14 @@ T
 * `DiskBackedGWDTTracer.traceTrees <../pysnt/tracing/diskbackedgwdttracer_doc.html#traceTrees>`_ - No description available
 * `GWDTTracer.traceTrees <../pysnt/tracing/gwdttracer_doc.html#traceTrees>`_ - No description available
 * `SparseGWDTTracer.traceTrees <../pysnt/tracing/sparsegwdttracer_doc.html#traceTrees>`_ - No description available
-* `BvvUtils.trackQueue <../pysnt/viewer/bvvutils_doc.html#trackQueue>`_ - Makes `syncQueuesWithViewer(bvv.vistools.BvvHandle)` aware of a fetch queue that feeds BVV
+* `BvvUtils.trackQueue <../pysnt/viewer/bvvutils_doc.html#trackQueue>`_ - Makes `syncQueuesWithViewer(BvvHandle)` aware of a fetch queue that feeds BVV
 * `AllenUtils.transferAnnotationIdsToNodeValues <../pysnt/annotation/allenutils_doc.html#transferAnnotationIdsToNodeValues>`_ - Transfers brain annotation IDs to node values for all paths in a Tree. This is useful for preserving annotation...
 * `Path.transform <../pysnt/path_doc.html#transform>`_ - No description available
 * `PointInImage.transform <../pysnt/util/pointinimage_doc.html#transform>`_ - No description available
 * `SWCPoint.transform <../pysnt/util/swcpoint_doc.html#transform>`_ - No description available
 * `Tree.transform <../pysnt/tree_doc.html#transform>`_ - Transforms a collection of trees using standardized flags.
 * `PathAndFillManager.transformPaths <../pysnt/pathandfillmanager_doc.html#transformPaths>`_ - No description available
+* `BigDataUtils.transformScale <../pysnt/util/bigdatautils_doc.html#transformScale>`_ - Scale of the transform of a resolution level of a source, per axis: the length of each column of the source-to-world...
 * `PathAndFillManager.transformationFinished <../pysnt/pathandfillmanager_doc.html#transformationFinished>`_ - No description available
 * `PathAndFillManager.transformationStarted <../pysnt/pathandfillmanager_doc.html#transformationStarted>`_ - No description available
 * `PathAndFillManager.transformationUpdated <../pysnt/pathandfillmanager_doc.html#transformationUpdated>`_ - No description available
@@ -3229,7 +3334,7 @@ V
 * `ShollStats.validFit <../pysnt/analysis/shollstats_doc.html#validFit>`_ - No description available
 * `Tree.validSoma <../pysnt/tree_doc.html#validSoma>`_ - Checks whether this Tree has a valid soma annotation, i.e., a single primary path tagged with `Path.SWC_SOMA`.
 * `Viewer3D.validate <../pysnt/viewer/viewer3d_doc.html#validate>`_ - Checks if all drawables in the 3D scene are being rendered properly, rebuilding the entire scene if not. Useful to...
-* `PathAndFillManager.validateImageDimensions <../pysnt/pathandfillmanager_doc.html#validateImageDimensions>`_ - Publicly triggers the same "does the loaded image accommodate these nodes" check that `load(java.io.InputStream)` and...
+* `PathAndFillManager.validateImageDimensions <../pysnt/pathandfillmanager_doc.html#validateImageDimensions>`_ - Publicly triggers the same "does the loaded image accommodate these nodes" check that `load(InputStream)` and...
 * `PathManagerUI.valueChanged <../pysnt/pathmanagerui_doc.html#valueChanged>`_ - No description available
 * `SNTColor.valueOf <../pysnt/util/sntcolor_doc.html#valueOf>`_ - Parses a color from the given string. The following formats are supported: Hex format [HTML color codes starting with...
 * `DirectedWeightedGraph.vertexSet <../pysnt/analysis/directedweightedgraph_doc.html#vertexSet>`_ - No description available
@@ -3240,13 +3345,15 @@ W
 ^
 
 * `SNTUtils.warn <../pysnt/sntutils_doc.html#warn>`_ - No description available
-* `BvvUtils.warnIfLikelyRemoteImgPlus <../pysnt/viewer/bvvutils_doc.html#warnIfLikelyRemoteImgPlus>`_ - Diagnostic-only warning for the plain `ImgPlus` fallback path (see `SpimDataUtils.resolvePathToSource(String)`). Unlike...
-* `BvvUtils.warnIfLikelySimpleStack <../pysnt/viewer/bvvutils_doc.html#warnIfLikelySimpleStack>`_ - Read-only counterpart to `preferMultiResolutionIfSafe(bdv.viewer.Source, int)` for `AbstractSpimData` sources...
+* `BvvUtils.warnIfLikelyRemoteImgPlus <../pysnt/viewer/bvvutils_doc.html#warnIfLikelyRemoteImgPlus>`_ - Diagnostic-only warning for the plain `ImgPlus` fallback path (see `BigDataUtils.resolvePathToSource(String)`). Unlike...
+* `BvvUtils.warnIfLikelySimpleStack <../pysnt/viewer/bvvutils_doc.html#warnIfLikelySimpleStack>`_ - Read-only counterpart to `preferMultiResolutionIfSafe(Source, int)` for `AbstractSpimData` sources (BDV-XML/HDF5, IMS):...
 * `CurationManager.warningsUpdated <../pysnt/curationmanager_doc.html#warningsUpdated>`_ - Description copied from interface: `PlausibilityMonitor.WarningListener`
 * `BoundingBox.width <../pysnt/util/boundingbox_doc.html#width>`_ - No description available
 * `SNTPrefs.workspaceIsValid <../pysnt/sntprefs_doc.html#workspaceIsValid>`_ - No description available
+* `ImgUtils.worldToVoxelBounds <../pysnt/util/imgutils_doc.html#worldToVoxelBounds>`_ - Converts a bounding box in calibrated (world) coordinates to voxel indices of a grid defined by its origin and spacing:...
 * `ImgUtils.wrapWithAxes <../pysnt/util/imgutils_doc.html#wrapWithAxes>`_ - Wrap a RandomAccessibleInterval with axis metadata from a source ImgPlus. Useful for wrapping op results with proper...
 * `ImgUtils.wrapWithSpacing <../pysnt/util/imgutils_doc.html#wrapWithSpacing>`_ - Wraps a RandomAccessibleInterval as an ImgPlus with calibrated axes (no unit).
+* `BigDataUtils.writeBdvN5Xml <../pysnt/util/bigdatautils_doc.html#writeBdvN5Xml>`_ - No description available
 * `Fill.writeNodesXML <../pysnt/fill_doc.html#writeNodesXML>`_ - No description available
 * `Fill.writeXML <../pysnt/fill_doc.html#writeXML>`_ - No description available
 

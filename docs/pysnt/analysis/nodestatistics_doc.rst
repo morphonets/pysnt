@@ -136,9 +136,24 @@ Other Methods
    Associates the nodes being analyzed to the branches of the specified tree
 
 
+.. py:method:: centroid(Collection)
+
+   
+
+
+.. py:method:: clusterByProximity(Collection, double, Function)
+
+   Groups points that lie within ``threshold`` of each other using agglomerative clustering with centroid linkage: the globally closest pair of clusters is merged first, and the process is repeated (with distances measured between cluster centroids) until no pair is closer than ``threshold``. Unlike a seed-based greedy approach, the outcome does not depend on the order of the input, and a single call suffices: clustering the centroids of the returned groups, together with the ungrouped points, is a no-op.
+
+
 .. py:method:: filter(String, double, double)
 
    Filters the current pool of nodes matching a measurement-based criterion.
+
+
+.. py:method:: matchAcrossPartitions(Collection, double, Function, Function, int)
+
+   Matches points across partitions (e.g., channels): the points of the first partition are the references, and each is grouped with the closest unmatched point of every other partition that lies within the threshold. A point is used at most once.
 
 
 See Also

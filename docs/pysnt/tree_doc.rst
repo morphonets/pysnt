@@ -323,6 +323,18 @@ I/O Operations Methods
    Saves this Tree to an SWC file.
 
 
+.. py:method:: streamFromDir(String, String, String[])
+
+   Lazily reads the reconstruction files of a folder, one file at a time, see ``streamFromFile(String)``. ``listFromDir(String, String, String...)`` returns the same trees, as a list. Files that cannot be read are skipped (see the Console).
+
+
+.. py:method:: streamFromFile(String)
+
+   Lazily reads the reconstructions of a file, a folder, a zip archive (local or remote) or a remote file, one file at a time: each file is parsed only when the iteration reaches it, so that a pipeline that processes a tree and discards it uses a constant amount of memory, whatever the size of the archive or folder. Zip archives are read in place, i.e., nothing is extracted to disk (remote archives are downloaded to a temporary file, which is deleted once the iteration ends). Files that cannot be read are skipped (see the Console). Folders are read as in ``streamFromDir(String, String, String...)``. ``listFromFile(String)`` returns the same trees, as a collection.
+
+   The iterator releases its resources when its last tree has been retrieved. If the iteration may be left early, close it, e.g., using try-with-resources.
+
+
 Other Methods
 ~~~~~~~~~~~~~
 
@@ -376,7 +388,7 @@ Other Methods
 
 .. py:method:: fitRadii(ImagePlus)
 
-   Fits radii to all paths in this Tree by fitting circular cross-sections to the image signal. Paths are fitted in parallel; results are applied sequentially. This is the scripting equivalent of the UI's "Fit Paths" action. Node positions are not modified; only radii and tangent vectors are computed.
+   Fits radii to all paths in this Tree by fitting circular cross-sections to the image signal. Paths are fitted in parallel; results are applied sequentially. This is the scripting equivalent of the UI's "Fit Path(s)" action. Node positions are not modified; only radii and tangent vectors are computed.
 
 
 .. py:method:: indexOf(Path)

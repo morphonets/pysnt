@@ -62,6 +62,15 @@ Methods
 -------
 
 
+Visualization Methods
+~~~~~~~~~~~~~~~~~~~~~
+
+
+.. py:method:: showDiscoveryHint()
+
+   Shows a tip anchored to the "+" button, which lists the (probabilistic) seed detectors
+
+
 Other Methods
 ~~~~~~~~~~~~~
 
@@ -71,6 +80,16 @@ Other Methods
    Unregisters the overlay listener and the table-model listener, and closes the detached-table dialog if it's open. Idempotent.
 
    Must be called when this panel is removed from its parent: ``overlay.addListener(overlayListener)`` pins this panel to the overlay's lifetime, so skipping ``dispose()`` leaks the panel and its table model until SNT shuts down.
+
+
+.. py:method:: requirementProblem(Detector)
+
+   Checks whether a detector can run in the current state of the session, without any prompts
+
+
+.. py:method:: run(Detector)
+
+   Runs a detector, after notifying the user of unmet requirements (see ``requirementProblem(Detector)``). Detectors that operate on traced paths scan the ones selected in the Path Manager or, if none is selected, all of them. Swellings and maxima are pre-set to be added as seeds, so that the harvester only prompts for the detection settings that matter here
 
 
 See Also

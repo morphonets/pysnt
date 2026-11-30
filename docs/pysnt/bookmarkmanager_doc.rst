@@ -176,6 +176,11 @@ Other Methods
    Adds multiple bookmarks from selected path nodes
 
 
+.. py:method:: deleteSelected()
+
+   Deletes the entries currently selected in the table (nothing is deleted if there is no selection)
+
+
 .. py:method:: dispose()
 
    Should be called when the panel is removed from the UI.

@@ -76,7 +76,7 @@ Utilities Methods
 
 .. py:method:: validateImageDimensions()
 
-   Publicly triggers the same "does the loaded image accommodate these nodes" check that ``load(java.io.InputStream)`` and ``addTrees(java.util.Collection<sc.fiji.snt.Tree>, java.lang.String)`` perform automatically. Useful for callers (e.g. stream-mode importers) that add `Tree`s one at a time via ``addTree(Tree, String)``, which intentionally skips this check since it assumes a currently-traced image is large enough to contain the tree
+   Publicly triggers the same "does the loaded image accommodate these nodes" check that ``load(InputStream)`` and ``addTrees(Collection, String)`` perform automatically. Useful for callers (e.g. stream-mode importers) that add `Tree`s one at a time via ``addTree(Tree, String)``, which intentionally skips this check since it assumes a currently-traced image is large enough to contain the tree
 
 
 Getters Methods
@@ -100,7 +100,7 @@ Getters Methods
 
 .. py:method:: getOrphanedFittedPaths()
 
-   Returns the "orphaned" fitted paths currently registered with this manager: fitted-version paths (``Path.isFittedVersionOfAnotherPath()``) whose un-fitted original was never registered here (see ``isDeFactoPath(Path)``). Their pre-fit geometry no longer exists in this session, and saving them (see ``writeXML(java.lang.String, boolean)``) writes a ``fittedversionof`` reference to a path ID that is not present in the saved file.
+   Returns the "orphaned" fitted paths currently registered with this manager: fitted-version paths (``Path.isFittedVersionOfAnotherPath()``) whose un-fitted original was never registered here (see ``isDeFactoPath(Path)``). Their pre-fit geometry no longer exists in this session, and saving them (see ``writeXML(String, boolean)``) writes a ``fittedversionof`` reference to a path ID that is not present in the saved file.
 
 
 .. py:method:: getPath(int)
@@ -265,7 +265,7 @@ I/O Operations Methods
 
 .. py:method:: importSWCs(Map, ColorRGB)
 
-   Imports a group of SWC files (Remote URLs supported).
+   Same as ``importSWCs(Map, ColorRGB)``, but reports progress. UI updates (Path Manager, bounding box) are suppressed while the batch is imported and applied once at the end.
 
 
 .. py:method:: load(String, int[])
@@ -300,6 +300,11 @@ Other Methods
 .. py:method:: addTrees(Collection)
 
    Adds a collection of `Tree`s.
+
+
+.. py:method:: addTreesTaggedByLabel(Collection)
+
+   Adds a collection of `Tree`s, tagging the paths of each tree with its label. Equivalent to calling ``addTree(Tree, String)`` for every tree, but the listeners (e.g., Path Manager) are notified only once
 
 
 .. py:method:: allPointsIterator()

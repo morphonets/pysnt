@@ -1,9 +1,9 @@
 {
   "class_name": "SNT",
   "package": "sc.fiji.snt",
-  "extracted_at": "2026-11-02T00:24:01.692034",
+  "extracted_at": "2026-11-29T22:33:20.309198",
   "extractor_version": "2.0.0",
-  "enhancement_timestamp": "2026-11-05T07:43:36.774734",
+  "enhancement_timestamp": "2026-11-29T22:39:43.086402",
   "enhancement_version": "1.0.0",
   "methods": [
     {
@@ -646,6 +646,36 @@
       "examples": []
     },
     {
+      "name": "consumeMaterializedCropNoticeSuppression",
+      "overloads": [
+        {
+          "signature": "consumeMaterializedCropNoticeSuppression(Class) -> boolean",
+          "params": [
+            {
+              "name": "command",
+              "type": "type",
+              "java_type": "Class",
+              "description": "- the command that is checking",
+              "javadoc_name": "command"
+            }
+          ],
+          "return_type": "bool",
+          "java_return_type": "boolean",
+          "return_description": "true if the notice is currently suppressed for the command, in which case it will not be anymore",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: consumeMaterializedCropNoticeSuppression",
+      "javadoc_description": "",
+      "category": "Utilities",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [
+        "suppressMaterializedCropNotice(Class)"
+      ],
+      "examples": []
+    },
+    {
       "name": "createCanvas",
       "overloads": [
         {
@@ -674,6 +704,36 @@
       ],
       "documentation": "Java method: createCanvas",
       "javadoc_description": "",
+      "category": "Utilities",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
+      "name": "cropFromImage",
+      "overloads": [
+        {
+          "signature": "cropFromImage(ImagePlus) -> MaterializedCrop",
+          "params": [
+            {
+              "name": "imp",
+              "type": "Any",
+              "java_type": "ImagePlus",
+              "description": "- the image (e.g., opened from a TIFF file)",
+              "javadoc_name": "imp"
+            }
+          ],
+          "return_type": "Any",
+          "java_return_type": "MaterializedCrop",
+          "return_description": "the crop, ready to be installed",
+          "throws": {
+            "IllegalStateException": "- if this session is not in Stream mode, or has no loaded pixel data"
+          }
+        }
+      ],
+      "documentation": "Java method: cropFromImage",
+      "javadoc_description": "Recognizes an image saved from a materialized crop (see `ImpUtils.getCropMetadata(ImagePlus)`) as a crop of this Stream-mode session's source. Nothing is installed: see `installMaterializedCrop(MaterializedCrop)`.",
       "category": "Utilities",
       "deprecated": false,
       "since_version": null,
@@ -1153,7 +1213,7 @@
           "params": [],
           "return_type": "List[int]",
           "java_return_type": "int[]",
-          "return_description": "`{channel, frame}` (1-based) the active batch re-trace is running against, or `null` if none is active. See `setBatchRetraceChannelFrame(java.lang.Integer, java.lang.Integer)`.",
+          "return_description": "`{channel, frame}` (1-based) the active batch re-trace is running against, or `null` if none is active. See `setBatchRetraceChannelFrame(Integer, Integer)`.",
           "throws": {}
         }
       ],
@@ -1234,6 +1294,26 @@
       "examples": []
     },
     {
+      "name": "getChannelCount",
+      "overloads": [
+        {
+          "signature": "getChannelCount() -> int",
+          "params": [],
+          "return_type": "int",
+          "java_return_type": "int",
+          "return_description": "the number of channels of the image data (Stream mode: number of sources of the active viewer)",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: getChannelCount",
+      "javadoc_description": "",
+      "category": "Getters",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
       "name": "getContext",
       "overloads": [
         {
@@ -1306,7 +1386,7 @@
         }
       ],
       "documentation": "Java method: getDataset",
-      "javadoc_description": "Gets the Image being traced as Dataset. If the loaded image has been closed, cached pixel data is returned as per `getLoadedDataAsImp()`. If no resident `ImagePlus` exists at all (e.g., data streamed from disk/network, backed only by `ctSlice3d`), a Dataset is instead built directly from `getLoadedDataAsImg(boolean)`, so Dataset-only commands. Null is returned if no image data exists at all.\n\nNB: in the streamed-data fallback, the returned Dataset only ever contains a single channel/ frame (whichever is currently active): `ctSlice3d` is a single C/T slice by construction. Commands that need every channel or frame simultaneously will still require a resident `ImagePlus`.\n\nNB2: a materialized crop (see `isMaterializedCrop()`) always has a resident `ImagePlus` (the crop itself), so it never takes the streamed-data fallback above, returning the crop's own Dataset as-is, matching whatever `buildMaterializedCrop(BoundingBox)` captured (see `getMaterializedCropChannel()`/`getMaterializedCropFrame()`).",
+      "javadoc_description": "Gets the Image being traced as Dataset. If the loaded image has been closed, cached pixel data is returned as per `getLoadedDataAsImp()`. If no resident `ImagePlus` exists at all (e.g., data streamed from disk/network, backed only by `ctSlice3d`), a Dataset is instead built directly from `getLoadedDataAsImg(boolean)`, so Dataset-only commands. Null is returned if no image data exists at all.\n\nNB: in Stream mode, the returned Dataset stacks every source of the active Bdv/Bvv as a (lazy) channel axis, and, only if paths exist on other frames than the current one, a time axis. If the sources cannot be stacked (e.g., mixed pixel types), it falls back to a single channel/frame (whichever is currently active): `ctSlice3d` is a single C/T slice by construction.\n\nNB2: a materialized crop (see `isMaterializedCrop()`) always has a resident `ImagePlus` (the crop itself), so it never takes the streamed-data fallback above, returning the crop's own Dataset as-is, matching whatever `buildMaterializedCrop(BoundingBox)` captured (see `getMaterializedCropChannel()`/`getMaterializedCropFrame()`).",
       "category": "Getters",
       "deprecated": false,
       "since_version": null,
@@ -1592,7 +1672,7 @@
         }
       ],
       "documentation": "Java method: getFullImageDimensions",
-      "javadoc_description": "Returns the dimensions of the full loaded image/dataset, even while a materialized crop (see `materializeDisplayCanvas(BoundingBox)`) is installed as this session's own canvas. Unlike `width`/`height`/`depth`, which temporarily reflect the crop's own (small) size for as long as it stays open (see `installMaterializedCrop(sc.fiji.snt.SNT.MaterializedCrop)`), this always resolves against `streamedSourceData` (the pristine, pre-crop source) when one is cached, falling back to width/height/depth otherwise (i.e. no crop is open, or this is a classic/non-streamed session where streamedSourceData is never populated).\n\nIntended for callers that need the true dataset extent regardless of any transient crop, e.g. `PathAndFillManager.writeXML(java.lang.String, boolean)` when writing the `<imagesize>` element of a .traces file.",
+      "javadoc_description": "Returns the dimensions of the full loaded image/dataset, even while a materialized crop (see `materializeDisplayCanvas(BoundingBox)`) is installed as this session's own canvas. Unlike `width`/`height`/`depth`, which temporarily reflect the crop's own (small) size for as long as it stays open (see `installMaterializedCrop(SNT.MaterializedCrop)`), this always resolves against `streamedSourceData` (the pristine, pre-crop source) when one is cached, falling back to width/height/depth otherwise (i.e. no crop is open, or this is a classic/non-streamed session where streamedSourceData is never populated).\n\nIntended for callers that need the true dataset extent regardless of any transient crop, e.g. `PathAndFillManager.writeXML(String, boolean)` when writing the `<imagesize>` element of a .traces file.",
       "category": "Getters",
       "deprecated": false,
       "since_version": null,
@@ -1607,12 +1687,28 @@
           "params": [],
           "return_type": "Any",
           "java_return_type": "RandomAccessibleInterval",
-          "return_description": "the same data as `getStreamedOrLoadedData()`",
+          "return_description": "",
+          "throws": {}
+        },
+        {
+          "signature": "getFullSourceData(int) -> RandomAccessibleInterval",
+          "params": [
+            {
+              "name": "channel",
+              "type": "int",
+              "java_type": "int",
+              "description": "- the channel (1-based)",
+              "javadoc_name": "channel"
+            }
+          ],
+          "return_type": "Any",
+          "java_return_type": "RandomAccessibleInterval",
+          "return_description": "the data, or null if unavailable (or if its dimensions differ from the ones of the active channel)",
           "throws": {}
         }
       ],
       "documentation": "Java method: getFullSourceData",
-      "javadoc_description": "Non-generic wrapper around `getStreamedOrLoadedData()`, for callers outside this class that need the full, crop-independent source data - e.g. BDV/BVV's own tracing/search (shared by both viewers, see `AbstractBigViewer`) or the Sigma preview palette, which must show data around the point actually clicked, not clamped to whatever (possibly smaller) crop happens to be materialized on the classic canvas at the same time. In classic (non-streamed) sessions this is simply `getLoadedData()`, since no crop can ever be materialized there. Pair with `getDefaultCanvasPixelOffset()` for converting a click into a pixel index into this data.",
+      "javadoc_description": "Crop-independent data of any channel, in the same grid as `getFullSourceData()`, at the current frame",
       "category": "Getters",
       "deprecated": false,
       "since_version": null,
@@ -1937,7 +2033,7 @@
           "params": [],
           "return_type": "BoundingBox",
           "java_return_type": "BoundingBox",
-          "return_description": "the world-space (calibrated) extent of the currently materialized crop (see `materializeDisplayCanvas(BoundingBox)`), or `null` if none is active. Useful for callers (e.g. `SkeletonizerCmd`) that want to restrict an operation to the region actually materialized, since BDV/BVV have no ROI equivalent. Derived from `getActiveCanvasPixelOffset()` and the live `width`/`height`/`depth` (the crop's own small dimensions while materialized - see `getFullImageDimensions()`): since \n```\nvoxelIndex =\n         world/spacing + canvasOffset\n```\n (see `defaultCanvasPixelOffset()`), the crop's local voxel 0 and voxel `width`/`height`/`depth` map back to world coordinates via \n```\nworld =\n         (voxelIndex - canvasOffset) * spacing\n```\n - `getWorldOriginOffset()` cancels out of that algebra, so it does not need to be looked up separately here.",
+          "return_description": "the world-space (calibrated) extent of the currently materialized crop (see `materializeDisplayCanvas(BoundingBox)`), or `null` if none is active. Useful for callers (e.g. `SkeletonizerCmd`) that want to restrict an operation to the region actually materialized, since BDV/BVV have no ROI equivalent. Derived from `getActiveCanvasPixelOffset()` and the live `width`/`height`/`depth` (the crop's own small dimensions while materialized - see `getFullImageDimensions()`): since \n```\nvoxelIndex =\n        world/spacing + canvasOffset\n```\n (see `defaultCanvasPixelOffset()`), the crop's local voxel 0 and voxel `width`/`height`/`depth` map back to world coordinates via \n```\nworld =\n        (voxelIndex - canvasOffset) * spacing\n```\n - `getWorldOriginOffset()` cancels out of that algebra, so it does not need to be looked up separately here.",
           "throws": {}
         }
       ],
@@ -2733,6 +2829,26 @@
       "examples": []
     },
     {
+      "name": "isPathInProgress",
+      "overloads": [
+        {
+          "signature": "isPathInProgress() -> boolean",
+          "params": [],
+          "return_type": "bool",
+          "java_return_type": "boolean",
+          "return_description": "whether a path is currently being created (started but not yet finished)",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: isPathInProgress",
+      "javadoc_description": "",
+      "category": "Getters",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
       "name": "isSecondaryDataAvailable",
       "overloads": [
         {
@@ -3496,8 +3612,8 @@
               "name": "channel",
               "type": "int",
               "java_type": "int",
-              "description": "",
-              "javadoc_name": "param_0"
+              "description": "- the channel to be traced (1-based)",
+              "javadoc_name": "channel"
             },
             {
               "name": "frame",
@@ -3510,11 +3626,13 @@
           "return_type": "None",
           "java_return_type": "void",
           "return_description": "",
-          "throws": {}
+          "throws": {
+            "IllegalArgumentException": "- if no image has been loaded, or if the position is invalid"
+          }
         }
       ],
       "documentation": "Java method: reloadImage",
-      "javadoc_description": "",
+      "javadoc_description": "(Re)loads the pixel data of the image associated with this instance for the specified position. Does not require display canvases, so it is safe to call in headless mode (e.g., to load the data of an instance created with `SNT(ImagePlus)`).",
       "category": "Utilities",
       "deprecated": false,
       "since_version": null,
@@ -3587,6 +3705,46 @@
       "deprecated": false,
       "since_version": null,
       "see_also": [],
+      "examples": []
+    },
+    {
+      "name": "requireMaterializationFits",
+      "overloads": [
+        {
+          "signature": "requireMaterializationFits(BoundingBox, boolean) -> long",
+          "params": [
+            {
+              "name": "worldBox",
+              "type": "BoundingBox",
+              "java_type": "BoundingBox",
+              "description": "- the region, in calibrated coordinates",
+              "javadoc_name": "worldBox"
+            },
+            {
+              "name": "secondaryLayer",
+              "type": "bool",
+              "java_type": "boolean",
+              "description": "",
+              "javadoc_name": "param_1"
+            }
+          ],
+          "return_type": "int",
+          "java_return_type": "long",
+          "return_description": "the estimated number of bytes the region occupies, or -1 if unknown",
+          "throws": {
+            "IllegalStateException": "- if there is no data to materialize from"
+          }
+        }
+      ],
+      "documentation": "Java method: requireMaterializationFits",
+      "javadoc_description": "Checks that a region can be materialized: that it overlaps the loaded data, and that its (trimmed) size fits in the memory available",
+      "category": "Utilities",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [
+        "estimateMaterializationBytes(long, long, long)",
+        "getMaterializationMemoryBudget()"
+      ],
       "examples": []
     },
     {
@@ -3694,7 +3852,7 @@
         }
       ],
       "documentation": "Java method: sameXYZDimensionsAsTracingData",
-      "javadoc_description": "RAI-based overload of `sameXYZDimensionsAsTracingData(ImagePlus)`, for candidate sources that never go through an `ImagePlus` at all (e.g. a big-data secondary layer resolved via `SpimDataUtils.resolvePathToSource(String)`). Compares XYZ dimensions directly against `getLoadedData()`, so unlike the `ImagePlus` overload this works the same regardless of whether `MultiDThreePanes.xy` exists.",
+      "javadoc_description": "RAI-based overload of `sameXYZDimensionsAsTracingData(ImagePlus)`, for candidate sources that never go through an `ImagePlus` at all (e.g. a big-data secondary layer resolved via `BigDataUtils.resolvePathToSource(String)`). Compares XYZ dimensions directly against `getLoadedData()`, so unlike the `ImagePlus` overload this works the same regardless of whether `MultiDThreePanes.xy` exists.",
       "category": "Utilities",
       "deprecated": false,
       "since_version": null,
@@ -3933,7 +4091,7 @@
         }
       ],
       "documentation": "Java method: setChannelAndFrame",
-      "javadoc_description": "Sets the channel/frame (1-based, IJ hyperstack convention) to be associated with subsequently traced paths (via `Path.setCTposition(int, int)`), and, for \n```\nmanualTrace(sc.fiji.snt.util.SNTPoint, sc.fiji.snt.util.SNTPoint, sc.fiji.snt.util.PointInImage)\n```\n, with the pixel data A* search reads (see `setImageData(net.imglib2.RandomAccessibleInterval<?>)`).\n\nUseful alongside `setImageData(net.imglib2.RandomAccessibleInterval<?>)`/`setImageMetadata(int, int, int, double, double, double, java.lang.String)` when pixel data comes from a source with no single, already-loaded multichannel/multi-timepoint array to index into (e.g. each channel of a BigDataViewer/SpimData or N5/Zarr source is its own separate object): callers are responsible for keeping the three in sync when the active channel/timepoint changes.",
+      "javadoc_description": "Sets the channel/frame (1-based, IJ hyperstack convention) to be associated with subsequently traced paths (via `Path.setCTposition(int, int)`), and, for `manualTrace(SNTPoint, SNTPoint, PointInImage)`, with the pixel data A* search reads (see `setImageData(RandomAccessibleInterval)`).\n\nUseful alongside `setImageData(RandomAccessibleInterval)`/`setImageMetadata(int, int, int, double, double, double, String)` when pixel data comes from a source with no single, already-loaded multichannel/multi-timepoint array to index into (e.g. each channel of a BigDataViewer/SpimData or N5/Zarr source is its own separate object): callers are responsible for keeping the three in sync when the active channel/timepoint changes.",
       "category": "Setters",
       "deprecated": false,
       "since_version": null,
@@ -4246,7 +4404,7 @@
               "name": "data",
               "type": "Any",
               "java_type": "RandomAccessibleInterval",
-              "description": "- the (possibly lazily-backed) image data, in the same pixel/voxel grid implied by the dimensions/calibration set via setImageMetadata(int, int, int, double, double, double, java.lang.String)",
+              "description": "- the (possibly lazily-backed) image data, in the same pixel/voxel grid implied by the dimensions/calibration set via setImageMetadata(int, int, int, double, double, double, String)",
               "javadoc_name": "data"
             }
           ],
@@ -4257,7 +4415,7 @@
         }
       ],
       "documentation": "Java method: setImageData",
-      "javadoc_description": "Directly sets the image data backing A* search, without requiring an `ImgPlus` wrapper. Useful when pixel data comes from a source whose `RandomAccessibleInterval` is already resolved elsewhere (e.g., a BigDataViewer/SpimData `ImgLoader`, or a BDV/BVV `Source`), and building/discarding a full `ImgPlus` just to satisfy `SNT(ImgPlus)` would be wasteful, or would not preserve lazy/chunked access the way the original object does.\n\nCallers remain responsible for also calling `setImageMetadata(int, int, int, double, double, double, java.lang.String)` (or equivalent) with matching dimensions/calibration; this method does not attempt to infer them from `data`.\n\n`data`'s pixel type must be a `RealType`; other types (e.g. `ARGBType`) will throw a `ClassCastException` later, e.g., the first time A* search accesses a pixel.",
+      "javadoc_description": "Directly sets the image data backing A* search, without requiring an `ImgPlus` wrapper. Useful when pixel data comes from a source whose `RandomAccessibleInterval` is already resolved elsewhere (e.g., a BigDataViewer/SpimData `ImgLoader`, or a BDV/BVV `Source`), and building/discarding a full `ImgPlus` just to satisfy `SNT(ImgPlus)` would be wasteful, or would not preserve lazy/chunked access the way the original object does.\n\nCallers remain responsible for also calling `setImageMetadata(int, int, int, double, double, double, String)` (or equivalent) with matching dimensions/calibration; this method does not attempt to infer them from `data`.\n\n`data`'s pixel type must be a `RealType`; other types (e.g. `ARGBType`) will throw a `ClassCastException` later, e.g., the first time A* search accesses a pixel.",
       "category": "Setters",
       "deprecated": false,
       "since_version": null,
@@ -4756,7 +4914,7 @@
         }
       ],
       "documentation": "Java method: setWorldOriginOffset",
-      "javadoc_description": "Sets a rigid world-space origin offset (in calibrated units) to be applied on top of the usual `voxelIndex * spacing` coordinate mapping. Not needed for a normally-loaded `ImgPlus` (its calibration/origin is assumed anchored at world (0,0,0)), but required when pixel data was wired in via `setImageData(net.imglib2.RandomAccessibleInterval<?>)`/`setImageMetadata(int, int, int, double, double, double, java.lang.String)` from a source whose own coordinate frame is *not* anchored at (0,0,0) - e.g. a BigDataViewer/N5 `Source` whose `sourceTransform` carries a translation (see `BigDataLoaderCmd#applyFallbackCalibration`).\n\nThis offset is not applied automatically to coordinates read elsewhere in this class (e.g. manual tracing, A* search); callers that produce `Tree`/`Path` results from such a source are responsible for applying it themselves, e.g. via `Tree.translate(double, double, double)`.\n\n**Not the same thing as `ij.measure.Calibration#xOrigin/yOrigin/zOrigin`** (nor a drop-in replacement for it), despite the similar name/purpose. The two use different conventions and are not numerically interchangeable:\n\n- This offset is applied in **world** space, after scaling: `world = voxelIndex * spacing + offset` .\n\n- `Calibration` 's origin is applied in **pixel** space, before scaling (see `Calibration#getRawX/Y/Z` , and `ShollPoint#rawZ` for the equivalent hand-written formula): `world = (voxelIndex - origin) * spacing` , i.e. `voxelIndex = world / spacing + origin` .\n\nConverting between the two requires the spacing too (`offset = -origin * spacing`); they are not the same number and must not be assigned to/read from each other directly. `getCalibration()` always returns spacing-only calibration objects with `xOrigin/yOrigin/zOrigin` left at their default of 0, regardless of this offset; callers needing pixel<->world conversions that account for this offset must use `getWorldOriginOffset()` directly (see `BookmarkManager#pixelToWorld`/ `#worldToPixel` for a worked example), not `getCalibration()` alone.",
+      "javadoc_description": "Sets a rigid world-space origin offset (in calibrated units) to be applied on top of the usual `voxelIndex * spacing` coordinate mapping. Not needed for a normally-loaded `ImgPlus` (its calibration/origin is assumed anchored at world (0,0,0)), but required when pixel data was wired in via `setImageData(RandomAccessibleInterval)`/`setImageMetadata(int, int, int, double, double, double, String)` from a source whose own coordinate frame is *not* anchored at (0,0,0) - e.g. a BigDataViewer/N5 `Source` whose `sourceTransform` carries a translation (see `BigDataLoaderCmd#applyFallbackCalibration`).\n\nThis offset is not applied automatically to coordinates read elsewhere in this class (e.g. manual tracing, A* search); callers that produce `Tree`/`Path` results from such a source are responsible for applying it themselves, e.g. via `Tree.translate(double, double, double)`.\n\n**Not the same thing as `ij.measure.Calibration#xOrigin/yOrigin/zOrigin`** (nor a drop-in replacement for it), despite the similar name/purpose. The two use different conventions and are not numerically interchangeable:\n\n- This offset is applied in **world** space, after scaling: `world = voxelIndex * spacing + offset` .\n\n- `Calibration` 's origin is applied in **pixel** space, before scaling (see `Calibration#getRawX/Y/Z` , and `ShollPoint#rawZ` for the equivalent hand-written formula): `world = (voxelIndex - origin) * spacing` , i.e. `voxelIndex = world / spacing + origin` .\n\nConverting between the two requires the spacing too (`offset = -origin * spacing`); they are not the same number and must not be assigned to/read from each other directly. `getCalibration()` always returns spacing-only calibration objects with `xOrigin/yOrigin/zOrigin` left at their default of 0, regardless of this offset; callers needing pixel<->world conversions that account for this offset must use `getWorldOriginOffset()` directly (see `BookmarkManager#pixelToWorld`/ `#worldToPixel` for a worked example), not `getCalibration()` alone.",
       "category": "Setters",
       "deprecated": false,
       "since_version": null,
@@ -4817,8 +4975,8 @@
               "name": "tracesFile",
               "type": "str",
               "java_type": "File",
-              "description": "",
-              "javadoc_name": "param_0"
+              "description": "- the file with the reconstruction to be compared against",
+              "javadoc_name": "tracesFile"
             },
             {
               "name": "c",
@@ -4842,7 +5000,7 @@
         }
       ],
       "documentation": "Java method: showCorrespondencesTo",
-      "javadoc_description": "",
+      "javadoc_description": "Displays, in the Legacy 3D Viewer, the correspondences between the current reconstruction and another one.",
       "category": "Visualization",
       "deprecated": true,
       "since_version": null,
@@ -5148,6 +5306,54 @@
       ],
       "documentation": "Java method: startUI",
       "javadoc_description": "",
+      "category": "Utilities",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
+      "name": "suppressMaterializedCropNotice",
+      "overloads": [
+        {
+          "signature": "suppressMaterializedCropNotice(Class) -> void",
+          "params": [
+            {
+              "name": "command",
+              "type": "type",
+              "java_type": "Class",
+              "description": "- the command that is about to run",
+              "javadoc_name": "command"
+            }
+          ],
+          "return_type": "None",
+          "java_return_type": "void",
+          "return_description": "",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: suppressMaterializedCropNotice",
+      "javadoc_description": "Suppresses, once and for a few seconds, the notice that a command runs on the materialized crop only (see `consumeMaterializedCropNoticeSuppression(Class)`), for workflows that materialize a crop for the very command they launch next, for which the notice would only confuse. Other commands are not affected",
+      "category": "Utilities",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
+      "name": "syncWithActiveSource",
+      "overloads": [
+        {
+          "signature": "syncWithActiveSource() -> void",
+          "params": [],
+          "return_type": "None",
+          "java_return_type": "void",
+          "return_description": "",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: syncWithActiveSource",
+      "javadoc_description": "In Stream mode, makes sure the channel/frame and pixel data held by this instance reflect the source currently active in the Bdv/Bvv viewer. Cheap if nothing changed since the last sync. No-op in other modes or if no viewer is active",
       "category": "Utilities",
       "deprecated": false,
       "since_version": null,
@@ -5463,39 +5669,42 @@
   "deprecated": true,
   "since_version": null,
   "see_also": [
-    "getSecondaryDataAsImp()",
-    "autoTrace(List, PointInImage)",
-    "loadSecondaryImage(ImagePlus)",
-    "HessianGenerationCallback",
-    "getMaterializedCropFrame()",
-    "isSecondaryDataAvailable()",
-    "SearchProgressCallback",
-    "getWorldOriginOffset()",
+    "Constant Field Values",
     "getMaterializedCropChannel()",
-    "isStreamMode()",
+    "suppressMaterializedCropNotice(Class)",
+    "getSecondaryDataAsImp()",
+    "SearchProgressCallback",
+    "getMaterializedCropFrame()",
     "showCanvasWarning(String, int)",
+    "getWorldOriginOffset()",
+    "PathManagerUI",
+    "estimateMaterializationBytes(long, long, long)",
+    "showCanvasError(String, int)",
+    "MeshUtils.fromFills(Collection, double[], double[], double)",
+    "loadSecondaryImage(ImagePlus)",
+    "showCanvasInfo(String, int)",
+    "HessianGenerationCallback",
+    "autoTrace(List, PointInImage)",
+    "getMaterializationMemoryBudget()",
     "invalidStatsError(boolean)",
     "rebuildDisplayCanvases()",
+    "isSecondaryDataAvailable()",
+    "isStreamMode()",
     "loadSecondaryImage(File)",
-    "Constant Field Values",
-    "MeshUtils.fromFills(Collection, double[], double[], double)",
-    "showCanvasError(String, int)",
-    "showCanvasInfo(String, int)",
-    "PathManagerUI",
     "MultiDThreePanes"
   ],
   "enhancement_metadata": {
     "matching_statistics": {
-      "total_javadoc_methods": 255,
-      "total_json_methods": 180,
-      "total_matches": 240,
-      "exact_matches": 185,
+      "total_javadoc_methods": 263,
+      "total_json_methods": 187,
+      "total_matches": 248,
+      "exact_matches": 193,
       "signature_matches": 55,
       "fuzzy_matches": 0,
       "name_only_matches": 0,
       "unmatched_javadoc": 15,
-      "unmatched_json": -60,
-      "match_percentage": 94.1
+      "unmatched_json": -61,
+      "match_percentage": 94.3
     },
     "unmatched_javadoc_methods": 15,
     "unmatched_json_methods": 18,

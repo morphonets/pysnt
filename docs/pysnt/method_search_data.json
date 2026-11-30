@@ -5769,6 +5769,66 @@
       "has_examples": false
     },
     {
+      "method_name": "centroid",
+      "class_name": "NodeStatistics",
+      "package": "sc.fiji.snt.analysis",
+      "full_class_name": "sc.fiji.snt.analysis.NodeStatistics",
+      "category": "Utilities",
+      "short_description": "No description available",
+      "signature": "centroid(Collection) -> double[]",
+      "return_type": "List[float]",
+      "java_return_type": "double[]",
+      "parameters": [
+        [
+          "points",
+          "List[Any]",
+          "- the points (at least one)"
+        ]
+      ],
+      "parameter_types": [
+        "List[Any]"
+      ],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
+      "method_name": "clusterByProximity",
+      "class_name": "NodeStatistics",
+      "package": "sc.fiji.snt.analysis",
+      "full_class_name": "sc.fiji.snt.analysis.NodeStatistics",
+      "category": "Utilities",
+      "short_description": "Groups points that lie within `threshold` of each other using agglomerative clustering with centroid linkage: the...",
+      "signature": "clusterByProximity(Collection, double, Function) -> List",
+      "return_type": "List[Any]",
+      "java_return_type": "List",
+      "parameters": [
+        [
+          "points",
+          "List[Any]",
+          "- the points to be clustered"
+        ],
+        [
+          "threshold",
+          "float",
+          ""
+        ],
+        [
+          "partitionKey",
+          "Any",
+          ""
+        ]
+      ],
+      "parameter_types": [
+        "List[Any]",
+        "float",
+        "Any"
+      ],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
       "method_name": "computeNearestNeighborDistances",
       "class_name": "NodeStatistics",
       "package": "sc.fiji.snt.analysis",
@@ -6026,6 +6086,54 @@
       "java_return_type": "List",
       "parameters": [],
       "parameter_types": [],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
+      "method_name": "matchAcrossPartitions",
+      "class_name": "NodeStatistics",
+      "package": "sc.fiji.snt.analysis",
+      "full_class_name": "sc.fiji.snt.analysis.NodeStatistics",
+      "category": "Utilities",
+      "short_description": "Matches points across partitions (e.g., channels): the points of the first partition are the references, and each is...",
+      "signature": "matchAcrossPartitions(Collection, double, Function, Function, int) -> List",
+      "return_type": "List[Any]",
+      "java_return_type": "List",
+      "parameters": [
+        [
+          "points",
+          "List[Any]",
+          "- the points"
+        ],
+        [
+          "threshold",
+          "float",
+          ""
+        ],
+        [
+          "partitionKey",
+          "Any",
+          ""
+        ],
+        [
+          "compatibilityKey",
+          "Any",
+          ""
+        ],
+        [
+          "minMembers",
+          "int",
+          ""
+        ]
+      ],
+      "parameter_types": [
+        "List[Any]",
+        "float",
+        "Any",
+        "Any",
+        "int"
+      ],
       "deprecated": false,
       "since_version": null,
       "has_examples": false
@@ -9595,30 +9703,6 @@
       "has_examples": false
     },
     {
-      "method_name": "enableSourceVersion",
-      "class_name": "NeuroMorphoLoader",
-      "package": "sc.fiji.snt.io",
-      "full_class_name": "sc.fiji.snt.io.NeuroMorphoLoader",
-      "category": "Setters",
-      "short_description": "Enables or disables the use of source version URLs.",
-      "signature": "enableSourceVersion(boolean) -> void",
-      "return_type": "None",
-      "java_return_type": "void",
-      "parameters": [
-        [
-          "enable",
-          "bool",
-          "- true to enable source version URLs, false otherwise"
-        ]
-      ],
-      "parameter_types": [
-        "bool"
-      ],
-      "deprecated": false,
-      "since_version": null,
-      "has_examples": false
-    },
-    {
       "method_name": "get",
       "class_name": "NeuroMorphoLoader",
       "package": "sc.fiji.snt.io",
@@ -9632,7 +9716,143 @@
         [
           "cellId",
           "str",
-          "- the ID of the cell to be retrieved (case-sensitive). It may be the neuron name or its qualified filename. E.g., \"cnic_002\" or \"cnic_002.swc\" or \"cnic_002.CNG.swc\". By default, the standardized (CNG) version is assumed. Examples:\n\n\"cnic_002\" -> CNG version of neuron cnic_002 is retrieved \"cnic_002.CNG.swc\" -> CNG version of neuron cnic_002 is retrieved \"cnic_002.swc\" -> Source version of neuron cnic_002 is retrieved"
+          "- the ID of the cell to be retrieved (case-sensitive). It may be the neuron name or its qualified filename. E.g., \"cnic_002\" or \"cnic_002.swc\" or \"cnic_002.CNG.swc\". Examples: \"cnic_002\" -> CCF version of neuron cnic_002 is retrieved (CNG if no CCF version exists) \"cnic_002.CNG.CCF.swc\" -> same as above \"cnic_002.CNG.swc\" -> CNG version of neuron cnic_002 is retrieved \"cnic_002.swc\" -> Source version of neuron cnic_002 is retrieved"
+        ]
+      ],
+      "parameter_types": [
+        "str"
+      ],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
+      "method_name": "getFieldValues",
+      "class_name": "NeuroMorphoLoader",
+      "package": "sc.fiji.snt.io",
+      "full_class_name": "sc.fiji.snt.io.NeuroMorphoLoader",
+      "category": "Getters",
+      "short_description": "Lists the values present in the database for a neuron field.",
+      "signature": "getFieldValues(String) -> List",
+      "return_type": "List[Any]",
+      "java_return_type": "List",
+      "parameters": [
+        [
+          "field",
+          "str",
+          "- a name returned by getFields()"
+        ]
+      ],
+      "parameter_types": [
+        "str"
+      ],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
+      "method_name": "getFields",
+      "class_name": "NeuroMorphoLoader",
+      "package": "sc.fiji.snt.io",
+      "full_class_name": "sc.fiji.snt.io.NeuroMorphoLoader",
+      "category": "Getters",
+      "short_description": "Lists the neuron fields that can be used in queries.",
+      "signature": "getFields() -> List",
+      "return_type": "List[Any]",
+      "java_return_type": "List",
+      "parameters": [],
+      "parameter_types": [],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
+      "method_name": "getMorphometry",
+      "class_name": "NeuroMorphoLoader",
+      "package": "sc.fiji.snt.io",
+      "full_class_name": "sc.fiji.snt.io.NeuroMorphoLoader",
+      "category": "Getters",
+      "short_description": "Gets the morphometry of a neuron as computed by NeuroMorpho.org.",
+      "signature": "getMorphometry(String) -> JSONObject",
+      "return_type": "Any",
+      "java_return_type": "JSONObject",
+      "parameters": [
+        [
+          "cellId",
+          "str",
+          "- the neuron name"
+        ]
+      ],
+      "parameter_types": [
+        "str"
+      ],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
+      "method_name": "getNeuronInfo",
+      "class_name": "NeuroMorphoLoader",
+      "package": "sc.fiji.snt.io",
+      "full_class_name": "sc.fiji.snt.io.NeuroMorphoLoader",
+      "category": "Getters",
+      "short_description": "Gets the metadata of a neuron.",
+      "signature": "getNeuronInfo(String) -> JSONObject",
+      "return_type": "Any",
+      "java_return_type": "JSONObject",
+      "parameters": [
+        [
+          "cellId",
+          "str",
+          "- the neuron name"
+        ]
+      ],
+      "parameter_types": [
+        "str"
+      ],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
+      "method_name": "getNeuronNames",
+      "class_name": "NeuroMorphoLoader",
+      "package": "sc.fiji.snt.io",
+      "full_class_name": "sc.fiji.snt.io.NeuroMorphoLoader",
+      "category": "Getters",
+      "short_description": "Same as `getNeuronNames(Map)`, but stops after retrieving the specified number of names.",
+      "signature": "getNeuronNames(Map) -> List",
+      "return_type": "List[Any]",
+      "java_return_type": "List",
+      "parameters": [
+        [
+          "criteria",
+          "Dict[str, Any]",
+          "- map of neuron field to accepted values"
+        ]
+      ],
+      "parameter_types": [
+        "Dict[str, Any]"
+      ],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
+      "method_name": "getPartition",
+      "class_name": "NeuroMorphoLoader",
+      "package": "sc.fiji.snt.io",
+      "full_class_name": "sc.fiji.snt.io.NeuroMorphoLoader",
+      "category": "Getters",
+      "short_description": "Counts neurons per value of a neuron field.",
+      "signature": "getPartition(String) -> Map",
+      "return_type": "Dict[str, Any]",
+      "java_return_type": "Map",
+      "parameters": [
+        [
+          "field",
+          "str",
+          "- a name returned by getFields()"
         ]
       ],
       "parameter_types": [
@@ -9648,7 +9868,7 @@
       "package": "sc.fiji.snt.io",
       "full_class_name": "sc.fiji.snt.io.NeuroMorphoLoader",
       "category": "Getters",
-      "short_description": "Gets the SWC data ('CNG version') associated with the specified cell ID as a reader",
+      "short_description": "Gets the SWC data associated with the specified cell ID as a reader",
       "signature": "getReader(String) -> BufferedReader",
       "return_type": "Any",
       "java_return_type": "BufferedReader",
@@ -9672,7 +9892,7 @@
       "package": "sc.fiji.snt.io",
       "full_class_name": "sc.fiji.snt.io.NeuroMorphoLoader",
       "category": "Getters",
-      "short_description": "Gets the URL of the SWC file ('CNG version') associated with the specified cell ID.",
+      "short_description": "Gets the URL of the SWC file associated with the specified cell ID. If the CCF version is requested but not available,...",
       "signature": "getReconstructionURL(String) -> String",
       "return_type": "str",
       "java_return_type": "String",
@@ -9715,6 +9935,46 @@
       "has_examples": false
     },
     {
+      "method_name": "getTrees",
+      "class_name": "NeuroMorphoLoader",
+      "package": "sc.fiji.snt.io",
+      "full_class_name": "sc.fiji.snt.io.NeuroMorphoLoader",
+      "category": "Getters",
+      "short_description": "Retrieves multiple neurons concurrently, see `RemoteRetriever`.",
+      "signature": "getTrees(Collection) -> List",
+      "return_type": "List[Any]",
+      "java_return_type": "List",
+      "parameters": [
+        [
+          "cellIds",
+          "List[Any]",
+          "- the neuron names, e.g., as returned by getNeuronNames(Map)"
+        ]
+      ],
+      "parameter_types": [
+        "List[Any]"
+      ],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
+      "method_name": "getVersion",
+      "class_name": "NeuroMorphoLoader",
+      "package": "sc.fiji.snt.io",
+      "full_class_name": "sc.fiji.snt.io.NeuroMorphoLoader",
+      "category": "Getters",
+      "short_description": "Gets the version of the SWC files to be retrieved",
+      "signature": "getVersion() -> Version",
+      "return_type": "Any",
+      "java_return_type": "Version",
+      "parameters": [],
+      "parameter_types": [],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
       "method_name": "isDatabaseAvailable",
       "class_name": "NeuroMorphoLoader",
       "package": "sc.fiji.snt.io",
@@ -9726,6 +9986,30 @@
       "java_return_type": "boolean",
       "parameters": [],
       "parameter_types": [],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
+      "method_name": "setVersion",
+      "class_name": "NeuroMorphoLoader",
+      "package": "sc.fiji.snt.io",
+      "full_class_name": "sc.fiji.snt.io.NeuroMorphoLoader",
+      "category": "Setters",
+      "short_description": "Sets the version of the SWC files to be retrieved",
+      "signature": "setVersion(Version) -> void",
+      "return_type": "None",
+      "java_return_type": "void",
+      "parameters": [
+        [
+          "version",
+          "Any",
+          "- the version. Null restores the default (NeuroMorphoLoader.Version.CCF)"
+        ]
+      ],
+      "parameter_types": [
+        "Any"
+      ],
       "deprecated": false,
       "since_version": null,
       "has_examples": false
@@ -10326,7 +10610,7 @@
       "package": "sc.fiji.snt",
       "full_class_name": "sc.fiji.snt.SNTPrefs",
       "category": "Utilities",
-      "short_description": "Gets a string preference value.",
+      "short_description": "Gets a persisted key as a `String`.",
       "signature": "get(String, String) -> String",
       "return_type": "str",
       "java_return_type": "String",
@@ -10334,7 +10618,7 @@
         [
           "key",
           "str",
-          "- the preference key"
+          "- The class with which the key is associated."
         ],
         [
           "defaultValue",
@@ -10436,7 +10720,7 @@
       "package": "sc.fiji.snt",
       "full_class_name": "sc.fiji.snt.SNTPrefs",
       "category": "Getters",
-      "short_description": "Gets a boolean preference value.",
+      "short_description": "Gets a persisted key as a `boolean`.",
       "signature": "getBoolean(String, boolean) -> boolean",
       "return_type": "bool",
       "java_return_type": "boolean",
@@ -10444,7 +10728,7 @@
         [
           "key",
           "str",
-          "- the preference key"
+          "- The class with which the key is associated."
         ],
         [
           "defaultValue",
@@ -10707,6 +10991,22 @@
       "has_examples": false
     },
     {
+      "method_name": "getTipDetectionDir",
+      "class_name": "SNTPrefs",
+      "package": "sc.fiji.snt",
+      "full_class_name": "sc.fiji.snt.SNTPrefs",
+      "category": "Getters",
+      "short_description": "Returns the directory of the saved tip detection parameters, or null if workspace doesn't exist.",
+      "signature": "getTipDetectionDir() -> File",
+      "return_type": "str",
+      "java_return_type": "File",
+      "parameters": [],
+      "parameter_types": [],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
       "method_name": "getUseNativeFileChooser",
       "class_name": "SNTPrefs",
       "package": "sc.fiji.snt",
@@ -10878,6 +11178,42 @@
       "java_return_type": "File",
       "parameters": [],
       "parameter_types": [],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
+      "method_name": "put",
+      "class_name": "SNTPrefs",
+      "package": "sc.fiji.snt",
+      "full_class_name": "sc.fiji.snt.SNTPrefs",
+      "category": "Utilities",
+      "short_description": "Saves a key/value pair in persistent storage.",
+      "signature": "put(Class, String, String) -> void",
+      "return_type": "None",
+      "java_return_type": "void",
+      "parameters": [
+        [
+          "c",
+          "type",
+          "- The class with which the key/value pair is associated."
+        ],
+        [
+          "key",
+          "str",
+          ""
+        ],
+        [
+          "value",
+          "str",
+          ""
+        ]
+      ],
+      "parameter_types": [
+        "type",
+        "str",
+        "str"
+      ],
       "deprecated": false,
       "since_version": null,
       "has_examples": false
@@ -14678,7 +15014,7 @@
         [
           "img",
           "Any",
-          "- image with X, Y, Z leading, an optional channel axis, and no time axis (see ImgUtils.normalizeToXYZ(net.imagej.ImgPlus<T>))"
+          "- image with X, Y, Z leading, an optional channel axis, and no time axis (see ImgUtils.normalizeToXYZ(ImgPlus))"
         ],
         [
           "nLevels",
@@ -14770,7 +15106,7 @@
       "package": "sc.fiji.snt.viewer",
       "full_class_name": "sc.fiji.snt.viewer.BvvUtils",
       "category": "Utilities",
-      "short_description": "Estimates the heap needed to copy level 0 of `source` into memory (see `synthesizeMipmapPyramid(bdv.viewer.Source, int,...",
+      "short_description": "Estimates the heap needed to copy level 0 of `source` into memory (see `synthesizeMipmapPyramid(Source, int, boolean)`)",
       "signature": "estimateLocalCopyBytes(Source) -> long",
       "return_type": "int",
       "java_return_type": "long",
@@ -14794,7 +15130,7 @@
       "package": "sc.fiji.snt.viewer",
       "full_class_name": "sc.fiji.snt.viewer.BvvUtils",
       "category": "Utilities",
-      "short_description": "Estimates the heap needed by `buildTiledPyramid(net.imagej.ImgPlus, int)`: the full XYZ volume of every channel, plus...",
+      "short_description": "Estimates the heap needed by `buildTiledPyramid(ImgPlus, int)`: the full XYZ volume of every channel, plus ~15% for the...",
       "signature": "estimateTiledPyramidBytes(ImgPlus) -> long",
       "return_type": "int",
       "java_return_type": "long",
@@ -15240,7 +15576,7 @@
       "package": "sc.fiji.snt.viewer",
       "full_class_name": "sc.fiji.snt.viewer.BvvUtils",
       "category": "Utilities",
-      "short_description": "Makes `syncQueuesWithViewer(bvv.vistools.BvvHandle)` aware of a fetch queue that feeds BVV",
+      "short_description": "Makes `syncQueuesWithViewer(BvvHandle)` aware of a fetch queue that feeds BVV",
       "signature": "trackQueue(CacheControl) -> void",
       "return_type": "None",
       "java_return_type": "void",
@@ -15264,7 +15600,7 @@
       "package": "sc.fiji.snt.viewer",
       "full_class_name": "sc.fiji.snt.viewer.BvvUtils",
       "category": "Utilities",
-      "short_description": "Diagnostic-only warning for the plain `ImgPlus` fallback path (see `SpimDataUtils.resolvePathToSource(String)`). Unlike...",
+      "short_description": "Diagnostic-only warning for the plain `ImgPlus` fallback path (see `BigDataUtils.resolvePathToSource(String)`). Unlike...",
       "signature": "warnIfLikelyRemoteImgPlus(ImgPlus, String) -> void",
       "return_type": "None",
       "java_return_type": "void",
@@ -15294,7 +15630,7 @@
       "package": "sc.fiji.snt.viewer",
       "full_class_name": "sc.fiji.snt.viewer.BvvUtils",
       "category": "Utilities",
-      "short_description": "Read-only counterpart to `preferMultiResolutionIfSafe(bdv.viewer.Source, int)` for `AbstractSpimData` sources...",
+      "short_description": "Read-only counterpart to `preferMultiResolutionIfSafe(Source, int)` for `AbstractSpimData` sources (BDV-XML/HDF5, IMS):...",
       "signature": "warnIfLikelySimpleStack(Source, int) -> void",
       "return_type": "None",
       "java_return_type": "void",
@@ -17697,6 +18033,22 @@
       "has_examples": false
     },
     {
+      "method_name": "deleteSelected",
+      "class_name": "BookmarkManager",
+      "package": "sc.fiji.snt",
+      "full_class_name": "sc.fiji.snt.BookmarkManager",
+      "category": "Utilities",
+      "short_description": "Deletes the entries currently selected in the table (nothing is deleted if there is no selection)",
+      "signature": "deleteSelected() -> int",
+      "return_type": "int",
+      "java_return_type": "int",
+      "parameters": [],
+      "parameter_types": [],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
       "method_name": "dispose",
       "class_name": "BookmarkManager",
       "package": "sc.fiji.snt",
@@ -19075,6 +19427,48 @@
       "has_examples": false
     },
     {
+      "method_name": "getTrees",
+      "class_name": "FlyCircuitLoader",
+      "package": "sc.fiji.snt.io",
+      "full_class_name": "sc.fiji.snt.io.FlyCircuitLoader",
+      "category": "Getters",
+      "short_description": "No description available",
+      "signature": "getTrees(Collection, int, ProgressListener, BooleanSupplier) -> List",
+      "return_type": "List[Any]",
+      "java_return_type": "List",
+      "parameters": [
+        [
+          "cellIds",
+          "List[Any]",
+          ""
+        ],
+        [
+          "nThreads",
+          "int",
+          ""
+        ],
+        [
+          "progress",
+          "Any",
+          ""
+        ],
+        [
+          "cancelled",
+          "Any",
+          ""
+        ]
+      ],
+      "parameter_types": [
+        "List[Any]",
+        "int",
+        "Any",
+        "Any"
+      ],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
       "method_name": "isDatabaseAvailable",
       "class_name": "FlyCircuitLoader",
       "package": "sc.fiji.snt.io",
@@ -19499,6 +19893,22 @@
       "has_examples": false
     },
     {
+      "method_name": "isBusy",
+      "class_name": "SNTUI",
+      "package": "sc.fiji.snt",
+      "full_class_name": "sc.fiji.snt.SNTUI",
+      "category": "Getters",
+      "short_description": "Assesses whether SNT is in the middle of an operation that importing data (e.g., through drag-and-drop) could corrupt:...",
+      "signature": "isBusy() -> boolean",
+      "return_type": "bool",
+      "java_return_type": "boolean",
+      "parameters": [],
+      "parameter_types": [],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
       "method_name": "isOtherBigViewerEditing",
       "class_name": "SNTUI",
       "package": "sc.fiji.snt",
@@ -19611,6 +20021,30 @@
       "has_examples": false
     },
     {
+      "method_name": "materializeRegionInViewer",
+      "class_name": "SNTUI",
+      "package": "sc.fiji.snt",
+      "full_class_name": "sc.fiji.snt.SNTUI",
+      "category": "Visualization",
+      "short_description": "Same as `materializeRegionInViewer(Runnable)`",
+      "signature": "materializeRegionInViewer(Runnable) -> void",
+      "return_type": "None",
+      "java_return_type": "void",
+      "parameters": [
+        [
+          "onMaterialized",
+          "Any",
+          "- called (on the EDT) once the region is available. May be null"
+        ]
+      ],
+      "parameter_types": [
+        "Any"
+      ],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
       "method_name": "pause",
       "class_name": "SNTUI",
       "package": "sc.fiji.snt",
@@ -19715,12 +20149,48 @@
       "has_examples": false
     },
     {
+      "method_name": "runAutotracingWithConfig",
+      "class_name": "SNTUI",
+      "package": "sc.fiji.snt",
+      "full_class_name": "sc.fiji.snt.SNTUI",
+      "category": "Utilities",
+      "short_description": "Opens the prompt of the (intensity) auto-tracer pre-populated with a learned configuration, replacing any such prompt...",
+      "signature": "runAutotracingWithConfig(boolean, AutoTraceConfig, boolean) -> void",
+      "return_type": "None",
+      "java_return_type": "void",
+      "parameters": [
+        [
+          "multiCell",
+          "bool",
+          "- whether the multi-cell tracer is to be used instead of the single-cell one"
+        ],
+        [
+          "learned",
+          "AutoTraceConfig",
+          ""
+        ],
+        [
+          "newCrop",
+          "bool",
+          ""
+        ]
+      ],
+      "parameter_types": [
+        "bool",
+        "AutoTraceConfig",
+        "bool"
+      ],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
       "method_name": "runAutotracingWizard",
       "class_name": "SNTUI",
       "package": "sc.fiji.snt",
       "full_class_name": "sc.fiji.snt.SNTUI",
       "category": "Utilities",
-      "short_description": "Launches the autotracing wizard for the active image. The tracer implementation is selected based on image type: -...",
+      "short_description": "Same as `runAutotracingWizard()`",
       "signature": "runAutotracingWizard() -> void",
       "return_type": "None",
       "java_return_type": "void",
@@ -19789,6 +20259,30 @@
       ],
       "parameter_types": [
         "str"
+      ],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
+      "method_name": "setAbortHook",
+      "class_name": "SNTUI",
+      "package": "sc.fiji.snt",
+      "full_class_name": "sc.fiji.snt.SNTUI",
+      "category": "Setters",
+      "short_description": "Registers (or clears, if null) an action to be run once when the user aborts the current operation (Cancel/Esc), e.g.,...",
+      "signature": "setAbortHook(Runnable) -> void",
+      "return_type": "None",
+      "java_return_type": "void",
+      "parameters": [
+        [
+          "hook",
+          "Any",
+          "- the action"
+        ]
+      ],
+      "parameter_types": [
+        "Any"
       ],
       "deprecated": false,
       "since_version": null,
@@ -20021,6 +20515,124 @@
         ]
       ],
       "parameter_types": [
+        "str",
+        "bool"
+      ],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
+      "method_name": "traceRegionInViewer",
+      "class_name": "SNTUI",
+      "package": "sc.fiji.snt",
+      "full_class_name": "sc.fiji.snt.SNTUI",
+      "category": "Visualization",
+      "short_description": "Selects a region in the active BDV/BVV viewer, materializes it, and opens the prompt for automated tracing of the...",
+      "signature": "traceRegionInViewer() -> void",
+      "return_type": "None",
+      "java_return_type": "void",
+      "parameters": [],
+      "parameter_types": [],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
+      "method_name": "montage",
+      "class_name": "FigureUtils",
+      "package": "sc.fiji.snt.viewer",
+      "full_class_name": "sc.fiji.snt.viewer.FigureUtils",
+      "category": "Utilities",
+      "short_description": "Renders trees in a multi-panel montage (1 cell/pane). Trees are used as is, i.e., no transformations are applied (see...",
+      "signature": "montage(Collection, String, boolean) -> Object",
+      "return_type": "Any",
+      "java_return_type": "Object",
+      "parameters": [
+        [
+          "renderingTrees",
+          "List[Any]",
+          "- the (already transformed) trees to be rendered"
+        ],
+        [
+          "renderOptions",
+          "str",
+          ""
+        ],
+        [
+          "display",
+          "bool",
+          ""
+        ]
+      ],
+      "parameter_types": [
+        "List[Any]",
+        "str",
+        "bool"
+      ],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
+      "method_name": "render",
+      "class_name": "FigureUtils",
+      "package": "sc.fiji.snt.viewer",
+      "full_class_name": "sc.fiji.snt.viewer.FigureUtils",
+      "category": "Utilities",
+      "short_description": "Convenience method to quickly display a collection of `Tree`s",
+      "signature": "render(Collection, String) -> Object",
+      "return_type": "Any",
+      "java_return_type": "Object",
+      "parameters": [
+        [
+          "trees",
+          "List[Any]",
+          "- the collection of trees to be rendered"
+        ],
+        [
+          "renderOptions",
+          "str",
+          ""
+        ]
+      ],
+      "parameter_types": [
+        "List[Any]",
+        "str"
+      ],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
+      "method_name": "singleScene",
+      "class_name": "FigureUtils",
+      "package": "sc.fiji.snt.viewer",
+      "full_class_name": "sc.fiji.snt.viewer.FigureUtils",
+      "category": "Utilities",
+      "short_description": "Renders trees in a single scene. Trees are used as is, i.e., no transformations are applied (see `render(Collection,...",
+      "signature": "singleScene(Collection, String, boolean) -> Object",
+      "return_type": "Any",
+      "java_return_type": "Object",
+      "parameters": [
+        [
+          "renderingTrees",
+          "List[Any]",
+          "- the (already transformed) trees to be rendered"
+        ],
+        [
+          "renderOptions",
+          "str",
+          ""
+        ],
+        [
+          "display",
+          "bool",
+          ""
+        ]
+      ],
+      "parameter_types": [
+        "List[Any]",
         "str",
         "bool"
       ],
@@ -22295,6 +22907,30 @@
       "has_examples": false
     },
     {
+      "method_name": "addTreesTaggedByLabel",
+      "class_name": "PathAndFillManager",
+      "package": "sc.fiji.snt",
+      "full_class_name": "sc.fiji.snt.PathAndFillManager",
+      "category": "Setters",
+      "short_description": "Adds a collection of `Tree`s, tagging the paths of each tree with its label. Equivalent to calling `addTree(Tree,...",
+      "signature": "addTreesTaggedByLabel(Collection) -> void",
+      "return_type": "None",
+      "java_return_type": "void",
+      "parameters": [
+        [
+          "trees",
+          "List[Any]",
+          "- the collection of trees to be added. Null and empty trees are skipped"
+        ]
+      ],
+      "parameter_types": [
+        "List[Any]"
+      ],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
       "method_name": "allPointsIterator",
       "class_name": "PathAndFillManager",
       "package": "sc.fiji.snt",
@@ -23120,7 +23756,7 @@
       "package": "sc.fiji.snt",
       "full_class_name": "sc.fiji.snt.PathAndFillManager",
       "category": "I/O Operations",
-      "short_description": "Imports a group of SWC files (Remote URLs supported).",
+      "short_description": "Same as `importSWCs(Map, ColorRGB)`, but reports progress. UI updates (Path Manager, bounding box) are suppressed while...",
       "signature": "importSWCs(Map, ColorRGB) -> List",
       "return_type": "List[Any]",
       "java_return_type": "List",
@@ -23128,7 +23764,7 @@
         [
           "swcs",
           "Dict[str, Any]",
-          "- the HashMap containing the absolute file paths (or URLs) of files to be imported as values and a file descriptor as keys."
+          "- the file descriptors (keys) and absolute file paths or URLs (values)"
         ],
         [
           "color",
@@ -23626,7 +24262,7 @@
       "package": "sc.fiji.snt",
       "full_class_name": "sc.fiji.snt.PathAndFillManager",
       "category": "Utilities",
-      "short_description": "Publicly triggers the same \"does the loaded image accommodate these nodes\" check that `load(java.io.InputStream)` and...",
+      "short_description": "Publicly triggers the same \"does the loaded image accommodate these nodes\" check that `load(InputStream)` and...",
       "signature": "validateImageDimensions() -> void",
       "return_type": "None",
       "java_return_type": "void",
@@ -23994,7 +24630,7 @@
       "package": "sc.fiji.snt",
       "full_class_name": "sc.fiji.snt.SNTService",
       "category": "Utilities",
-      "short_description": "Initializes SNT from an `ImgPlus` image. This is the imglib2 counterpart of `initialize(ImagePlus, boolean)`.",
+      "short_description": "Initializes SNT from an `ImgPlus` image. This is the imglib2 counterpart of `initialize(ImagePlus, boolean)`. Headless...",
       "signature": "initialize(boolean) -> SNT",
       "return_type": "SNT",
       "java_return_type": "SNT",
@@ -24136,6 +24772,22 @@
       "parameter_types": [
         "List[Any]"
       ],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
+      "method_name": "newMeasureUI",
+      "class_name": "SNTService",
+      "package": "sc.fiji.snt",
+      "full_class_name": "sc.fiji.snt.SNTService",
+      "category": "Analysis",
+      "short_description": "Instantiates a new Measurements dialog (not yet displayed) for the specified trees.",
+      "signature": "newMeasureUI() -> MeasureUI",
+      "return_type": "Any",
+      "java_return_type": "MeasureUI",
+      "parameters": [],
+      "parameter_types": [],
       "deprecated": false,
       "since_version": null,
       "has_examples": false
@@ -24340,6 +24992,70 @@
       "category": "Utilities",
       "short_description": "Unregisters the overlay listener and the table-model listener, and closes the detached-table dialog if it's open....",
       "signature": "dispose() -> void",
+      "return_type": "None",
+      "java_return_type": "void",
+      "parameters": [],
+      "parameter_types": [],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
+      "method_name": "requirementProblem",
+      "class_name": "SeedManager",
+      "package": "sc.fiji.snt",
+      "full_class_name": "sc.fiji.snt.SeedManager",
+      "category": "Utilities",
+      "short_description": "Checks whether a detector can run in the current state of the session, without any prompts",
+      "signature": "requirementProblem(Detector) -> String",
+      "return_type": "str",
+      "java_return_type": "String",
+      "parameters": [
+        [
+          "detector",
+          "Any",
+          "- the detector"
+        ]
+      ],
+      "parameter_types": [
+        "Any"
+      ],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
+      "method_name": "run",
+      "class_name": "SeedManager",
+      "package": "sc.fiji.snt",
+      "full_class_name": "sc.fiji.snt.SeedManager",
+      "category": "Utilities",
+      "short_description": "Runs a detector, after notifying the user of unmet requirements (see `requirementProblem(Detector)`). Detectors that...",
+      "signature": "run(Detector) -> void",
+      "return_type": "None",
+      "java_return_type": "void",
+      "parameters": [
+        [
+          "detector",
+          "Any",
+          "- the detector"
+        ]
+      ],
+      "parameter_types": [
+        "Any"
+      ],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
+      "method_name": "showDiscoveryHint",
+      "class_name": "SeedManager",
+      "package": "sc.fiji.snt",
+      "full_class_name": "sc.fiji.snt.SeedManager",
+      "category": "Visualization",
+      "short_description": "Shows a tip anchored to the \"+\" button, which lists the (probabilistic) seed detectors",
+      "signature": "showDiscoveryHint() -> void",
       "return_type": "None",
       "java_return_type": "void",
       "parameters": [],
@@ -30966,7 +31682,7 @@
       "package": "sc.fiji.snt.io",
       "full_class_name": "sc.fiji.snt.io.MouseLightLoader",
       "category": "Utilities",
-      "short_description": "No description available",
+      "short_description": "Extracts reconstruction(s) from a JSON file.",
       "signature": "extractNodes(File, String) -> Map",
       "return_type": "Dict[str, Any]",
       "java_return_type": "Map",
@@ -30974,7 +31690,7 @@
         [
           "jsonFile",
           "str",
-          ""
+          "- the JSON file to be parsed"
         ],
         [
           "compartment",
@@ -31192,6 +31908,36 @@
       "java_return_type": "Tree",
       "parameters": [],
       "parameter_types": [],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
+      "method_name": "getTrees",
+      "class_name": "MouseLightLoader",
+      "package": "sc.fiji.snt.io",
+      "full_class_name": "sc.fiji.snt.io.MouseLightLoader",
+      "category": "Getters",
+      "short_description": "Retrieves multiple neurons concurrently, reporting progress.",
+      "signature": "getTrees(Collection, String) -> List",
+      "return_type": "List[Any]",
+      "java_return_type": "List",
+      "parameters": [
+        [
+          "ids",
+          "List[Any]",
+          "- the neuron ids (e.g., \"AA0001\")"
+        ],
+        [
+          "compartment",
+          "str",
+          ""
+        ]
+      ],
+      "parameter_types": [
+        "List[Any]",
+        "str"
+      ],
       "deprecated": false,
       "since_version": null,
       "has_examples": false
@@ -31499,6 +32245,30 @@
       "has_examples": false
     },
     {
+      "method_name": "copyToMemory",
+      "class_name": "ImgUtils",
+      "package": "sc.fiji.snt.util",
+      "full_class_name": "sc.fiji.snt.util.ImgUtils",
+      "category": "Utilities",
+      "short_description": "Copies a `RandomAccessibleInterval` into memory (e.g., to detach it from a lazy or remote source)",
+      "signature": "copyToMemory(RandomAccessibleInterval) -> RandomAccessibleInterval",
+      "return_type": "Any",
+      "java_return_type": "RandomAccessibleInterval",
+      "parameters": [
+        [
+          "rai",
+          "Any",
+          "- the source rai"
+        ]
+      ],
+      "parameter_types": [
+        "Any"
+      ],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
       "method_name": "createIntervals",
       "class_name": "ImgUtils",
       "package": "sc.fiji.snt.util",
@@ -31535,7 +32305,7 @@
       "full_class_name": "sc.fiji.snt.util.ImgUtils",
       "category": "Utilities",
       "short_description": "Crop a region from a RandomAccessibleInterval using (x, y, z) pixel coordinates. For RAIs without axis metadata,...",
-      "signature": "crop(ImgPlus, long[], long[], boolean) -> ImgPlus",
+      "signature": "crop(ImgPlus, BoundingBox, double, boolean) -> ImgPlus",
       "return_type": "Any",
       "java_return_type": "ImgPlus",
       "parameters": [
@@ -31545,13 +32315,13 @@
           ""
         ],
         [
-          "bboxMin",
-          "List[int]",
+          "box",
+          "BoundingBox",
           ""
         ],
         [
-          "bboxMax",
-          "List[int]",
+          "padding",
+          "float",
           ""
         ],
         [
@@ -31562,8 +32332,8 @@
       ],
       "parameter_types": [
         "Any",
-        "List[int]",
-        "List[int]",
+        "BoundingBox",
+        "float",
         "bool"
       ],
       "deprecated": false,
@@ -32278,7 +33048,7 @@
       "package": "sc.fiji.snt.util",
       "full_class_name": "sc.fiji.snt.util.ImgUtils",
       "category": "Utilities",
-      "short_description": "Copies a (possibly lazy/remote) view into a local `CellImg`. Unlike...",
+      "short_description": "Copies a (possibly lazy/remote) view into a local `CellImg`. Unlike `materialize(RandomAccessibleInterval)`, the result...",
       "signature": "materializeTiled(RandomAccessibleInterval, int) -> Img",
       "return_type": "Any",
       "java_return_type": "Img",
@@ -32657,36 +33427,24 @@
       "full_class_name": "sc.fiji.snt.util.ImgUtils",
       "category": "I/O Operations",
       "short_description": "Writes an image as a multiscale OME-Zarr (OME-NGFF v0.5, Zarr v3) directory. Level 0 is streamed from `img` one slab of...",
-      "signature": "saveAsOmeZarr(ImgPlus, File, int, Consumer) -> void",
+      "signature": "saveAsOmeZarr(ImgPlus, File) -> void",
       "return_type": "None",
       "java_return_type": "void",
       "parameters": [
         [
           "img",
           "Any",
-          "- image with X, Y, Z leading, followed by an optional channel axis and an optional time axis (see normalizeToXYZ(net.imagej.ImgPlus<T>))"
+          "- image with X, Y, Z leading, followed by an optional channel axis and an optional time axis (see normalizeToXYZ(ImgPlus))"
         ],
         [
           "zarrDir",
           "str",
           ""
-        ],
-        [
-          "nThreads",
-          "int",
-          ""
-        ],
-        [
-          "progress",
-          "Any",
-          ""
         ]
       ],
       "parameter_types": [
         "Any",
-        "str",
-        "int",
-        "Any"
+        "str"
       ],
       "deprecated": false,
       "since_version": null,
@@ -32711,7 +33469,7 @@
         [
           "spacing",
           "List[float]",
-          ", see getLocalOmeZarrDir(java.lang.String))"
+          ", see getLocalOmeZarrDir(String))"
         ],
         [
           "unit",
@@ -32747,7 +33505,7 @@
         [
           "unit",
           "str",
-          ", see getLocalOmeZarrDir(java.lang.String))"
+          ", see getLocalOmeZarrDir(String))"
         ]
       ],
       "parameter_types": [
@@ -32957,6 +33715,30 @@
       "has_examples": true
     },
     {
+      "method_name": "toFloatView",
+      "class_name": "ImgUtils",
+      "package": "sc.fiji.snt.util",
+      "full_class_name": "sc.fiji.snt.util.ImgUtils",
+      "category": "Visualization",
+      "short_description": "Lazy view of a `RandomAccessibleInterval` as 32-bit floats (no pixels are copied)",
+      "signature": "toFloatView(RandomAccessibleInterval) -> RandomAccessibleInterval",
+      "return_type": "Any",
+      "java_return_type": "RandomAccessibleInterval",
+      "parameters": [
+        [
+          "rai",
+          "Any",
+          "- the source rai"
+        ]
+      ],
+      "parameter_types": [
+        "Any"
+      ],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
       "method_name": "toImagePlus",
       "class_name": "ImgUtils",
       "package": "sc.fiji.snt.util",
@@ -32999,6 +33781,42 @@
       ],
       "parameter_types": [
         "Any"
+      ],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
+      "method_name": "worldToVoxelBounds",
+      "class_name": "ImgUtils",
+      "package": "sc.fiji.snt.util",
+      "full_class_name": "sc.fiji.snt.util.ImgUtils",
+      "category": "Utilities",
+      "short_description": "Converts a bounding box in calibrated (world) coordinates to voxel indices of a grid defined by its origin and spacing:...",
+      "signature": "worldToVoxelBounds(BoundingBox, double[], double[]) -> long[][]",
+      "return_type": "List[List[int]]",
+      "java_return_type": "long[][]",
+      "parameters": [
+        [
+          "box",
+          "BoundingBox",
+          "- the box, in world coordinates"
+        ],
+        [
+          "origin",
+          "List[float]",
+          ""
+        ],
+        [
+          "spacing",
+          "List[float]",
+          ""
+        ]
+      ],
+      "parameter_types": [
+        "BoundingBox",
+        "List[float]",
+        "List[float]"
       ],
       "deprecated": false,
       "since_version": null,
@@ -33711,6 +34529,22 @@
       "has_examples": false
     },
     {
+      "method_name": "ensureActiveSourceSynced",
+      "class_name": "Bdv",
+      "package": "sc.fiji.snt.viewer",
+      "full_class_name": "sc.fiji.snt.viewer.Bdv",
+      "category": "Utilities",
+      "short_description": "No description available",
+      "signature": "ensureActiveSourceSynced() -> void",
+      "return_type": "None",
+      "java_return_type": "void",
+      "parameters": [],
+      "parameter_types": [],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
       "method_name": "flyTo",
       "class_name": "Bdv",
       "package": "sc.fiji.snt.viewer",
@@ -33957,6 +34791,30 @@
       "has_examples": false
     },
     {
+      "method_name": "getMarkMode",
+      "class_name": "Bdv",
+      "package": "sc.fiji.snt.viewer",
+      "full_class_name": "sc.fiji.snt.viewer.Bdv",
+      "category": "Getters",
+      "short_description": "No description available",
+      "signature": "getMarkMode(SNT) -> MarkMode",
+      "return_type": "Any",
+      "java_return_type": "MarkMode",
+      "parameters": [
+        [
+          "snt",
+          "SNT",
+          ""
+        ]
+      ],
+      "parameter_types": [
+        "SNT"
+      ],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
       "method_name": "getMarkerManager",
       "class_name": "Bdv",
       "package": "sc.fiji.snt.viewer",
@@ -34109,29 +34967,63 @@
       "has_examples": false
     },
     {
+      "method_name": "getSourceCount",
+      "class_name": "Bdv",
+      "package": "sc.fiji.snt.viewer",
+      "full_class_name": "sc.fiji.snt.viewer.Bdv",
+      "category": "Getters",
+      "short_description": "No description available",
+      "signature": "getSourceCount() -> int",
+      "return_type": "int",
+      "java_return_type": "int",
+      "parameters": [],
+      "parameter_types": [],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
       "method_name": "getSourceData",
       "class_name": "Bdv",
       "package": "sc.fiji.snt.viewer",
       "full_class_name": "sc.fiji.snt.viewer.Bdv",
       "category": "Getters",
       "short_description": "No description available",
-      "signature": "getSourceData(int, int) -> RandomAccessibleInterval",
+      "signature": "getSourceData(int) -> RandomAccessibleInterval",
       "return_type": "Any",
       "java_return_type": "RandomAccessibleInterval",
       "parameters": [
         [
-          "sourceIndex",
-          "int",
-          ""
-        ],
-        [
-          "level",
+          "index",
           "int",
           ""
         ]
       ],
       "parameter_types": [
-        "int",
+        "int"
+      ],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
+      "method_name": "getSourceLevels",
+      "class_name": "Bdv",
+      "package": "sc.fiji.snt.viewer",
+      "full_class_name": "sc.fiji.snt.viewer.Bdv",
+      "category": "Getters",
+      "short_description": "No description available",
+      "signature": "getSourceLevels(int) -> List",
+      "return_type": "List[Any]",
+      "java_return_type": "List",
+      "parameters": [
+        [
+          "index",
+          "int",
+          ""
+        ]
+      ],
+      "parameter_types": [
         "int"
       ],
       "deprecated": false,
@@ -34174,6 +35066,42 @@
       "java_return_type": "List",
       "parameters": [],
       "parameter_types": [],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
+      "method_name": "getSourcesAsImg",
+      "class_name": "Bdv",
+      "package": "sc.fiji.snt.viewer",
+      "full_class_name": "sc.fiji.snt.viewer.Bdv",
+      "category": "Getters",
+      "short_description": "No description available",
+      "signature": "getSourcesAsImg(boolean, double[], String) -> ImgPlus",
+      "return_type": "Any",
+      "java_return_type": "ImgPlus",
+      "parameters": [
+        [
+          "includeTime",
+          "bool",
+          ""
+        ],
+        [
+          "spacing",
+          "List[float]",
+          ""
+        ],
+        [
+          "unit",
+          "str",
+          ""
+        ]
+      ],
+      "parameter_types": [
+        "bool",
+        "List[float]",
+        "str"
+      ],
       "deprecated": false,
       "since_version": null,
       "has_examples": false
@@ -34387,6 +35315,30 @@
       "has_examples": false
     },
     {
+      "method_name": "notePicked",
+      "class_name": "Bdv",
+      "package": "sc.fiji.snt.viewer",
+      "full_class_name": "sc.fiji.snt.viewer.Bdv",
+      "category": "Utilities",
+      "short_description": "No description available",
+      "signature": "notePicked(boolean) -> void",
+      "return_type": "None",
+      "java_return_type": "void",
+      "parameters": [
+        [
+          "bookmark",
+          "bool",
+          ""
+        ]
+      ],
+      "parameter_types": [
+        "bool"
+      ],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
       "method_name": "onSntActiveNodeChanged",
       "class_name": "Bdv",
       "package": "sc.fiji.snt.viewer",
@@ -34500,7 +35452,7 @@
       "package": "sc.fiji.snt.viewer",
       "full_class_name": "sc.fiji.snt.viewer.Bdv",
       "category": "Utilities",
-      "short_description": "No description available",
+      "short_description": "Description copied from class: `AbstractBigViewer`",
       "signature": "playback(List) -> void",
       "return_type": "None",
       "java_return_type": "void",
@@ -34757,6 +35709,30 @@
       "has_examples": false
     },
     {
+      "method_name": "saveSnapshot",
+      "class_name": "Bdv",
+      "package": "sc.fiji.snt.viewer",
+      "full_class_name": "sc.fiji.snt.viewer.Bdv",
+      "category": "I/O Operations",
+      "short_description": "No description available",
+      "signature": "saveSnapshot(String) -> boolean",
+      "return_type": "bool",
+      "java_return_type": "boolean",
+      "parameters": [
+        [
+          "filePath",
+          "str",
+          ""
+        ]
+      ],
+      "parameter_types": [
+        "str"
+      ],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
       "method_name": "setCalibration",
       "class_name": "Bdv",
       "package": "sc.fiji.snt.viewer",
@@ -34829,6 +35805,36 @@
       ],
       "parameter_types": [
         "bool"
+      ],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
+      "method_name": "setMarkMode",
+      "class_name": "Bdv",
+      "package": "sc.fiji.snt.viewer",
+      "full_class_name": "sc.fiji.snt.viewer.Bdv",
+      "category": "Setters",
+      "short_description": "No description available",
+      "signature": "setMarkMode(SNT, MarkMode) -> void",
+      "return_type": "None",
+      "java_return_type": "void",
+      "parameters": [
+        [
+          "snt",
+          "SNT",
+          ""
+        ],
+        [
+          "mode",
+          "Any",
+          ""
+        ]
+      ],
+      "parameter_types": [
+        "SNT",
+        "Any"
       ],
       "deprecated": false,
       "since_version": null,
@@ -34954,7 +35960,7 @@
       "package": "sc.fiji.snt.viewer",
       "full_class_name": "sc.fiji.snt.viewer.Bdv",
       "category": "Utilities",
-      "short_description": "Opens sources loaded from an N5 or OME-Zarr container (see `SpimDataUtils.resolvePathToSource(String)`). Unlike...",
+      "short_description": "Opens sources loaded from an N5 or OME-Zarr container (see `BigDataUtils.resolvePathToSource(String)`). Unlike...",
       "signature": "show(AbstractSpimData) -> List",
       "return_type": "List[Any]",
       "java_return_type": "List",
@@ -35077,6 +36083,22 @@
       "has_examples": false
     },
     {
+      "method_name": "snapshot",
+      "class_name": "Bdv",
+      "package": "sc.fiji.snt.viewer",
+      "full_class_name": "sc.fiji.snt.viewer.Bdv",
+      "category": "Utilities",
+      "short_description": "Retrieves the current scene as an image.",
+      "signature": "snapshot() -> ImagePlus",
+      "return_type": "Any",
+      "java_return_type": "ImagePlus",
+      "parameters": [],
+      "parameter_types": [],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
       "method_name": "stopPlayback",
       "class_name": "Bdv",
       "package": "sc.fiji.snt.viewer",
@@ -35086,6 +36108,22 @@
       "signature": "stopPlayback() -> void",
       "return_type": "None",
       "java_return_type": "void",
+      "parameters": [],
+      "parameter_types": [],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
+      "method_name": "suspendTracing",
+      "class_name": "Bdv",
+      "package": "sc.fiji.snt.viewer",
+      "full_class_name": "sc.fiji.snt.viewer.Bdv",
+      "category": "Utilities",
+      "short_description": "No description available",
+      "signature": "suspendTracing() -> Runnable",
+      "return_type": "Any",
+      "java_return_type": "Runnable",
       "parameters": [],
       "parameter_types": [],
       "deprecated": false,
@@ -39791,6 +40829,22 @@
       "has_examples": false
     },
     {
+      "method_name": "doctorHint",
+      "class_name": "SNTUtils",
+      "package": "sc.fiji.snt",
+      "full_class_name": "sc.fiji.snt.SNTUtils",
+      "category": "Utilities",
+      "short_description": "Hint pointing at the SNT Doctor, adapted to how SNT is running",
+      "signature": "doctorHint() -> String",
+      "return_type": "str",
+      "java_return_type": "String",
+      "parameters": [],
+      "parameter_types": [],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
       "method_name": "downloadAndExtractZip",
       "class_name": "SNTUtils",
       "package": "sc.fiji.snt",
@@ -40137,6 +41191,22 @@
       "has_examples": false
     },
     {
+      "method_name": "getImageJVersion",
+      "class_name": "SNTUtils",
+      "package": "sc.fiji.snt",
+      "full_class_name": "sc.fiji.snt.SNTUtils",
+      "category": "Getters",
+      "short_description": "No description available",
+      "signature": "getImageJVersion() -> String",
+      "return_type": "str",
+      "java_return_type": "String",
+      "parameters": [],
+      "parameter_types": [],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
       "method_name": "getInstance",
       "class_name": "SNTUtils",
       "package": "sc.fiji.snt",
@@ -40373,30 +41443,6 @@
       "has_examples": false
     },
     {
-      "method_name": "isReconstructionFile",
-      "class_name": "SNTUtils",
-      "package": "sc.fiji.snt",
-      "full_class_name": "sc.fiji.snt.SNTUtils",
-      "category": "Getters",
-      "short_description": "Checks if a file is a reconstruction file, optionally inspecting the header of .xml files (Neurolucida).",
-      "signature": "isReconstructionFile(File) -> boolean",
-      "return_type": "bool",
-      "java_return_type": "boolean",
-      "parameters": [
-        [
-          "file",
-          "str",
-          "- the file to be tested"
-        ]
-      ],
-      "parameter_types": [
-        "str"
-      ],
-      "deprecated": false,
-      "since_version": null,
-      "has_examples": false
-    },
-    {
       "method_name": "isStandaloneContext",
       "class_name": "SNTUtils",
       "package": "sc.fiji.snt",
@@ -40511,6 +41557,42 @@
       ],
       "parameter_types": [
         "Viewer3D"
+      ],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
+      "method_name": "reportOutOfMemory",
+      "class_name": "SNTUtils",
+      "package": "sc.fiji.snt",
+      "full_class_name": "sc.fiji.snt.SNTUtils",
+      "category": "Utilities",
+      "short_description": "Logs an out-of-memory failure (including the heap state) and builds the message to be displayed to the user. Meant to...",
+      "signature": "reportOutOfMemory(String, String, Throwable) -> String",
+      "return_type": "str",
+      "java_return_type": "String",
+      "parameters": [
+        [
+          "task",
+          "str",
+          "- what was being done when memory ran out, e.g., \"searching for a path\""
+        ],
+        [
+          "advice",
+          "str",
+          ""
+        ],
+        [
+          "t",
+          "Any",
+          ""
+        ]
+      ],
+      "parameter_types": [
+        "str",
+        "str",
+        "Any"
       ],
       "deprecated": false,
       "since_version": null,
@@ -42311,6 +43393,30 @@
       "has_examples": false
     },
     {
+      "method_name": "consumeMaterializedCropNoticeSuppression",
+      "class_name": "SNT",
+      "package": "sc.fiji.snt",
+      "full_class_name": "sc.fiji.snt.SNT",
+      "category": "Utilities",
+      "short_description": "No description available",
+      "signature": "consumeMaterializedCropNoticeSuppression(Class) -> boolean",
+      "return_type": "bool",
+      "java_return_type": "boolean",
+      "parameters": [
+        [
+          "command",
+          "type",
+          "- the command that is checking"
+        ]
+      ],
+      "parameter_types": [
+        "type"
+      ],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
       "method_name": "createCanvas",
       "class_name": "SNT",
       "package": "sc.fiji.snt",
@@ -42335,6 +43441,30 @@
       "parameter_types": [
         "Any",
         "int"
+      ],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
+      "method_name": "cropFromImage",
+      "class_name": "SNT",
+      "package": "sc.fiji.snt",
+      "full_class_name": "sc.fiji.snt.SNT",
+      "category": "Utilities",
+      "short_description": "Recognizes an image saved from a materialized crop (see `ImpUtils.getCropMetadata(ImagePlus)`) as a crop of this...",
+      "signature": "cropFromImage(ImagePlus) -> MaterializedCrop",
+      "return_type": "Any",
+      "java_return_type": "MaterializedCrop",
+      "parameters": [
+        [
+          "imp",
+          "Any",
+          "- the image (e.g., opened from a TIFF file)"
+        ]
+      ],
+      "parameter_types": [
+        "Any"
       ],
       "deprecated": false,
       "since_version": null,
@@ -42803,6 +43933,22 @@
       "has_examples": false
     },
     {
+      "method_name": "getChannelCount",
+      "class_name": "SNT",
+      "package": "sc.fiji.snt",
+      "full_class_name": "sc.fiji.snt.SNT",
+      "category": "Getters",
+      "short_description": "No description available",
+      "signature": "getChannelCount() -> int",
+      "return_type": "int",
+      "java_return_type": "int",
+      "parameters": [],
+      "parameter_types": [],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
       "method_name": "getContext",
       "class_name": "SNT",
       "package": "sc.fiji.snt",
@@ -43088,7 +44234,7 @@
       "package": "sc.fiji.snt",
       "full_class_name": "sc.fiji.snt.SNT",
       "category": "Getters",
-      "short_description": "Non-generic wrapper around `getStreamedOrLoadedData()`, for callers outside this class that need the full,...",
+      "short_description": "Crop-independent data of any channel, in the same grid as `getFullSourceData()`, at the current frame",
       "signature": "getFullSourceData() -> RandomAccessibleInterval",
       "return_type": "Any",
       "java_return_type": "RandomAccessibleInterval",
@@ -43903,6 +45049,22 @@
       "has_examples": false
     },
     {
+      "method_name": "isPathInProgress",
+      "class_name": "SNT",
+      "package": "sc.fiji.snt",
+      "full_class_name": "sc.fiji.snt.SNT",
+      "category": "Getters",
+      "short_description": "No description available",
+      "signature": "isPathInProgress() -> boolean",
+      "return_type": "bool",
+      "java_return_type": "boolean",
+      "parameters": [],
+      "parameter_types": [],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
       "method_name": "isSecondaryDataAvailable",
       "class_name": "SNT",
       "package": "sc.fiji.snt",
@@ -44448,7 +45610,7 @@
       "package": "sc.fiji.snt",
       "full_class_name": "sc.fiji.snt.SNT",
       "category": "Utilities",
-      "short_description": "No description available",
+      "short_description": "(Re)loads the pixel data of the image associated with this instance for the specified position. Does not require...",
       "signature": "reloadImage(int, int) -> void",
       "return_type": "None",
       "java_return_type": "void",
@@ -44456,7 +45618,7 @@
         [
           "channel",
           "int",
-          ""
+          "- the channel to be traced (1-based)"
         ],
         [
           "frame",
@@ -44524,6 +45686,36 @@
       "java_return_type": "void",
       "parameters": [],
       "parameter_types": [],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
+      "method_name": "requireMaterializationFits",
+      "class_name": "SNT",
+      "package": "sc.fiji.snt",
+      "full_class_name": "sc.fiji.snt.SNT",
+      "category": "Utilities",
+      "short_description": "Checks that a region can be materialized: that it overlaps the loaded data, and that its (trimmed) size fits in the...",
+      "signature": "requireMaterializationFits(BoundingBox, boolean) -> long",
+      "return_type": "int",
+      "java_return_type": "long",
+      "parameters": [
+        [
+          "worldBox",
+          "BoundingBox",
+          "- the region, in calibrated coordinates"
+        ],
+        [
+          "secondaryLayer",
+          "bool",
+          ""
+        ]
+      ],
+      "parameter_types": [
+        "BoundingBox",
+        "bool"
+      ],
       "deprecated": false,
       "since_version": null,
       "has_examples": false
@@ -45050,7 +46242,7 @@
         [
           "data",
           "Any",
-          "- the (possibly lazily-backed) image data, in the same pixel/voxel grid implied by the dimensions/calibration set via setImageMetadata(int, int, int, double, double, double, java.lang.String)"
+          "- the (possibly lazily-backed) image data, in the same pixel/voxel grid implied by the dimensions/calibration set via setImageMetadata(int, int, int, double, double, double, String)"
         ]
       ],
       "parameter_types": [
@@ -45672,6 +46864,46 @@
       "category": "Utilities",
       "short_description": "No description available",
       "signature": "startUI() -> void",
+      "return_type": "None",
+      "java_return_type": "void",
+      "parameters": [],
+      "parameter_types": [],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
+      "method_name": "suppressMaterializedCropNotice",
+      "class_name": "SNT",
+      "package": "sc.fiji.snt",
+      "full_class_name": "sc.fiji.snt.SNT",
+      "category": "Utilities",
+      "short_description": "Suppresses, once and for a few seconds, the notice that a command runs on the materialized crop only (see...",
+      "signature": "suppressMaterializedCropNotice(Class) -> void",
+      "return_type": "None",
+      "java_return_type": "void",
+      "parameters": [
+        [
+          "command",
+          "type",
+          "- the command that is about to run"
+        ]
+      ],
+      "parameter_types": [
+        "type"
+      ],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
+      "method_name": "syncWithActiveSource",
+      "class_name": "SNT",
+      "package": "sc.fiji.snt",
+      "full_class_name": "sc.fiji.snt.SNT",
+      "category": "Utilities",
+      "short_description": "In Stream mode, makes sure the channel/frame and pixel data held by this instance reflect the source currently active...",
+      "signature": "syncWithActiveSource() -> void",
       "return_type": "None",
       "java_return_type": "void",
       "parameters": [],
@@ -53111,36 +54343,6 @@
       "has_examples": false
     },
     {
-      "method_name": "download",
-      "class_name": "RemoteSWCLoader",
-      "package": "sc.fiji.snt.io",
-      "full_class_name": "sc.fiji.snt.io.RemoteSWCLoader",
-      "category": "Utilities",
-      "short_description": "No description available",
-      "signature": "download(String, File) -> boolean",
-      "return_type": "bool",
-      "java_return_type": "boolean",
-      "parameters": [
-        [
-          "urlString",
-          "str",
-          ""
-        ],
-        [
-          "destinationFile",
-          "str",
-          ""
-        ]
-      ],
-      "parameter_types": [
-        "str",
-        "str"
-      ],
-      "deprecated": false,
-      "since_version": null,
-      "has_examples": false
-    },
-    {
       "method_name": "getReader",
       "class_name": "RemoteSWCLoader",
       "package": "sc.fiji.snt.io",
@@ -53213,6 +54415,48 @@
       "has_examples": false
     },
     {
+      "method_name": "getTrees",
+      "class_name": "RemoteSWCLoader",
+      "package": "sc.fiji.snt.io",
+      "full_class_name": "sc.fiji.snt.io.RemoteSWCLoader",
+      "category": "Getters",
+      "short_description": "Retrieves multiple reconstructions concurrently, see `RemoteRetriever`.",
+      "signature": "getTrees(Collection, int, ProgressListener, BooleanSupplier) -> List",
+      "return_type": "List[Any]",
+      "java_return_type": "List",
+      "parameters": [
+        [
+          "cellIds",
+          "List[Any]",
+          "- the ids of the cells to be retrieved"
+        ],
+        [
+          "nThreads",
+          "int",
+          ""
+        ],
+        [
+          "progress",
+          "Any",
+          ""
+        ],
+        [
+          "cancelled",
+          "Any",
+          ""
+        ]
+      ],
+      "parameter_types": [
+        "List[Any]",
+        "int",
+        "Any",
+        "Any"
+      ],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
       "method_name": "isDatabaseAvailable",
       "class_name": "RemoteSWCLoader",
       "package": "sc.fiji.snt.io",
@@ -53224,6 +54468,30 @@
       "java_return_type": "boolean",
       "parameters": [],
       "parameter_types": [],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
+      "method_name": "openReader",
+      "class_name": "RemoteSWCLoader",
+      "package": "sc.fiji.snt.io",
+      "full_class_name": "sc.fiji.snt.io.RemoteSWCLoader",
+      "category": "Utilities",
+      "short_description": "Opens a character stream to a remote text resource using the shared HTTP client. Transient failures (HTTP 429 and 5xx)...",
+      "signature": "openReader(String) -> BufferedReader",
+      "return_type": "Any",
+      "java_return_type": "BufferedReader",
+      "parameters": [
+        [
+          "url",
+          "str",
+          "- the resource URL"
+        ]
+      ],
+      "parameter_types": [
+        "str"
+      ],
       "deprecated": false,
       "since_version": null,
       "has_examples": false
@@ -54298,7 +55566,7 @@
         [
           "orderedPaths",
           "List[Any]",
-          "- list of paths previously ordered by orderByEndpointProximity(java.util.Collection<sc.fiji.snt.Path>)"
+          "- list of paths previously ordered by orderByEndpointProximity(Collection)"
         ]
       ],
       "parameter_types": [
@@ -61775,6 +63043,536 @@
       "has_examples": false
     },
     {
+      "method_name": "countSources",
+      "class_name": "BigDataUtils",
+      "package": "sc.fiji.snt.util",
+      "full_class_name": "sc.fiji.snt.util.BigDataUtils",
+      "category": "Utilities",
+      "short_description": "No description available",
+      "signature": "countSources(Object) -> int",
+      "return_type": "int",
+      "java_return_type": "int",
+      "parameters": [
+        [
+          "source",
+          "Any",
+          "- an"
+        ]
+      ],
+      "parameter_types": [
+        "Any"
+      ],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
+      "method_name": "describe",
+      "class_name": "BigDataUtils",
+      "package": "sc.fiji.snt.util",
+      "full_class_name": "sc.fiji.snt.util.BigDataUtils",
+      "category": "Utilities",
+      "short_description": "Describes a dataset without reading its pixels: channels, timepoints, chunking and the dimensions and voxel size of...",
+      "signature": "describe(String) -> DatasetInfo",
+      "return_type": "Any",
+      "java_return_type": "DatasetInfo",
+      "parameters": [
+        [
+          "path",
+          "str",
+          "- path or URL of the dataset"
+        ]
+      ],
+      "parameter_types": [
+        "str"
+      ],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
+      "method_name": "geometryOf",
+      "class_name": "BigDataUtils",
+      "package": "sc.fiji.snt.util",
+      "full_class_name": "sc.fiji.snt.util.BigDataUtils",
+      "category": "Utilities",
+      "short_description": "No description available",
+      "signature": "geometryOf(Object) -> Geometry",
+      "return_type": "Any",
+      "java_return_type": "Geometry",
+      "parameters": [
+        [
+          "source",
+          "Any",
+          "- an"
+        ]
+      ],
+      "parameter_types": [
+        "Any"
+      ],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
+      "method_name": "hdf5LockingCommand",
+      "class_name": "BigDataUtils",
+      "package": "sc.fiji.snt.util",
+      "full_class_name": "sc.fiji.snt.util.BigDataUtils",
+      "category": "Utilities",
+      "short_description": "Returns the single-line command that disables HDF5 file locking on the current platform (to be run in a terminal,...",
+      "signature": "hdf5LockingCommand() -> String",
+      "return_type": "str",
+      "java_return_type": "String",
+      "parameters": [],
+      "parameter_types": [],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
+      "method_name": "hdf5LockingInstructions",
+      "class_name": "BigDataUtils",
+      "package": "sc.fiji.snt.util",
+      "full_class_name": "sc.fiji.snt.util.BigDataUtils",
+      "category": "Utilities",
+      "short_description": "Describes where `hdf5LockingCommand()` should be run",
+      "signature": "hdf5LockingInstructions() -> String",
+      "return_type": "str",
+      "java_return_type": "String",
+      "parameters": [],
+      "parameter_types": [],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
+      "method_name": "isHdf5LockingFailure",
+      "class_name": "BigDataUtils",
+      "package": "sc.fiji.snt.util",
+      "full_class_name": "sc.fiji.snt.util.BigDataUtils",
+      "category": "Getters",
+      "short_description": "Checks if `t`, or any of its causes, is a `BigDataUtils.Hdf5LockingException`",
+      "signature": "isHdf5LockingFailure(Throwable) -> boolean",
+      "return_type": "bool",
+      "java_return_type": "boolean",
+      "parameters": [
+        [
+          "t",
+          "Any",
+          "- the exception to inspect"
+        ]
+      ],
+      "parameter_types": [
+        "Any"
+      ],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
+      "method_name": "isRemoteUrl",
+      "class_name": "BigDataUtils",
+      "package": "sc.fiji.snt.util",
+      "full_class_name": "sc.fiji.snt.util.BigDataUtils",
+      "category": "Getters",
+      "short_description": "Whether `path` is a remote URL (e.g. `https://.../dataset.ome.zarr`, `s3://bucket/key`, `gs://bucket/key`) rather than...",
+      "signature": "isRemoteUrl(String) -> boolean",
+      "return_type": "bool",
+      "java_return_type": "boolean",
+      "parameters": [
+        [
+          "path",
+          "str",
+          ""
+        ]
+      ],
+      "parameter_types": [
+        "str"
+      ],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
+      "method_name": "isSpimDataXml",
+      "class_name": "BigDataUtils",
+      "package": "sc.fiji.snt.util",
+      "full_class_name": "sc.fiji.snt.util.BigDataUtils",
+      "category": "Getters",
+      "short_description": "Checks whether a file is a BigDataViewer dataset descriptor (i.e., its root element is `SpimData`). Only the first few...",
+      "signature": "isSpimDataXml(File) -> boolean",
+      "return_type": "bool",
+      "java_return_type": "boolean",
+      "parameters": [
+        [
+          "file",
+          "str",
+          "- the file to be checked"
+        ]
+      ],
+      "parameter_types": [
+        "str"
+      ],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
+      "method_name": "levelOrigin",
+      "class_name": "BigDataUtils",
+      "package": "sc.fiji.snt.util",
+      "full_class_name": "sc.fiji.snt.util.BigDataUtils",
+      "category": "Utilities",
+      "short_description": "World position of voxel (0, 0, 0) of a resolution level of a source",
+      "signature": "levelOrigin(Source, int, int) -> double[]",
+      "return_type": "List[float]",
+      "java_return_type": "double[]",
+      "parameters": [
+        [
+          "src",
+          "Any",
+          ""
+        ],
+        [
+          "timepoint",
+          "int",
+          ""
+        ],
+        [
+          "level",
+          "int",
+          ""
+        ]
+      ],
+      "parameter_types": [
+        "Any",
+        "int",
+        "int"
+      ],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
+      "method_name": "lockImarisReads",
+      "class_name": "BigDataUtils",
+      "package": "sc.fiji.snt.util",
+      "full_class_name": "sc.fiji.snt.util.BigDataUtils",
+      "category": "Utilities",
+      "short_description": "Serializes all HDF5 reads of an Imaris-backed `spimData`. BDV's `HDF5AccessHack` only synchronizes its byte reads: the...",
+      "signature": "lockImarisReads(AbstractSpimData) -> AbstractSpimData",
+      "return_type": "Any",
+      "java_return_type": "AbstractSpimData",
+      "parameters": [
+        [
+          "spimData",
+          "Any",
+          "- the dataset (typically freshly opened)"
+        ]
+      ],
+      "parameter_types": [
+        "Any"
+      ],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
+      "method_name": "openChannel",
+      "class_name": "BigDataUtils",
+      "package": "sc.fiji.snt.util",
+      "full_class_name": "sc.fiji.snt.util.BigDataUtils",
+      "category": "Utilities",
+      "short_description": "Opens one channel of a dataset at the specified resolution level. See `openChannel(String, int, int)`.",
+      "signature": "openChannel(String, int, int) -> ChannelData",
+      "return_type": "Any",
+      "java_return_type": "ChannelData",
+      "parameters": [
+        [
+          "path",
+          "str",
+          "- path or URL of the dataset"
+        ],
+        [
+          "channelIdx",
+          "int",
+          ""
+        ],
+        [
+          "timepoint",
+          "int",
+          ""
+        ]
+      ],
+      "parameter_types": [
+        "str",
+        "int",
+        "int"
+      ],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
+      "method_name": "patchImsXml",
+      "class_name": "BigDataUtils",
+      "package": "sc.fiji.snt.util",
+      "full_class_name": "sc.fiji.snt.util.BigDataUtils",
+      "category": "Utilities",
+      "short_description": "Patches an IMS XML sidecar file, replacing all `\"(name not specified)\"` placeholders with sequential channel names...",
+      "signature": "patchImsXml(String, String) -> void",
+      "return_type": "None",
+      "java_return_type": "void",
+      "parameters": [
+        [
+          "xmlPath",
+          "str",
+          "- path to the XML sidecar"
+        ],
+        [
+          "base",
+          "str",
+          ""
+        ]
+      ],
+      "parameter_types": [
+        "str",
+        "str"
+      ],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
+      "method_name": "resolveN5Selection",
+      "class_name": "BigDataUtils",
+      "package": "sc.fiji.snt.util",
+      "full_class_name": "sc.fiji.snt.util.BigDataUtils",
+      "category": "Utilities",
+      "short_description": "Builds `BigDataUtils.N5Sources` from a user-made `DataSelection` (e.g. from an interactive `DatasetSelectorDialog`),...",
+      "signature": "resolveN5Selection(DataSelection, String) -> N5Sources",
+      "return_type": "Any",
+      "java_return_type": "N5Sources",
+      "parameters": [
+        [
+          "selection",
+          "Any",
+          "- the user's dataset selection"
+        ],
+        [
+          "name",
+          "str",
+          ""
+        ]
+      ],
+      "parameter_types": [
+        "Any",
+        "str"
+      ],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
+      "method_name": "resolvePathToSource",
+      "class_name": "BigDataUtils",
+      "package": "sc.fiji.snt.util",
+      "full_class_name": "sc.fiji.snt.util.BigDataUtils",
+      "category": "I/O Operations",
+      "short_description": "Resolves a file path to an `AbstractSpimData` (for `.ims` and `.xml` files), an `BigDataUtils.N5Sources` (for...",
+      "signature": "resolvePathToSource(String) -> Object",
+      "return_type": "Any",
+      "java_return_type": "Object",
+      "parameters": [
+        [
+          "filePathOrUrl",
+          "str",
+          "- path or URL to the image file"
+        ]
+      ],
+      "parameter_types": [
+        "str"
+      ],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
+      "method_name": "restoreUrlScheme",
+      "class_name": "BigDataUtils",
+      "package": "sc.fiji.snt.util",
+      "full_class_name": "sc.fiji.snt.util.BigDataUtils",
+      "category": "Utilities",
+      "short_description": "Restores a URL's \"://\" scheme separator if `File`'s path normalization collapsed it to a single slash (see...",
+      "signature": "restoreUrlScheme(String) -> String",
+      "return_type": "str",
+      "java_return_type": "String",
+      "parameters": [
+        [
+          "url",
+          "str",
+          ""
+        ]
+      ],
+      "parameter_types": [
+        "str"
+      ],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
+      "method_name": "similar",
+      "class_name": "BigDataUtils",
+      "package": "sc.fiji.snt.util",
+      "full_class_name": "sc.fiji.snt.util.BigDataUtils",
+      "category": "Utilities",
+      "short_description": "Compares two calibration values.",
+      "signature": "similar(double, double) -> boolean",
+      "return_type": "bool",
+      "java_return_type": "boolean",
+      "parameters": [
+        [
+          "a",
+          "float",
+          ""
+        ],
+        [
+          "b",
+          "float",
+          ""
+        ]
+      ],
+      "parameter_types": [
+        "float",
+        "float"
+      ],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
+      "method_name": "toPathString",
+      "class_name": "BigDataUtils",
+      "package": "sc.fiji.snt.util",
+      "full_class_name": "sc.fiji.snt.util.BigDataUtils",
+      "category": "I/O Operations",
+      "short_description": "Converts a (possibly user-typed) `File` back to the string form expected by this class's methods (e.g.,...",
+      "signature": "toPathString(File) -> String",
+      "return_type": "str",
+      "java_return_type": "String",
+      "parameters": [
+        [
+          "f",
+          "str",
+          "- the file (local path or URL)"
+        ]
+      ],
+      "parameter_types": [
+        "str"
+      ],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
+      "method_name": "transformScale",
+      "class_name": "BigDataUtils",
+      "package": "sc.fiji.snt.util",
+      "full_class_name": "sc.fiji.snt.util.BigDataUtils",
+      "category": "Utilities",
+      "short_description": "Scale of the transform of a resolution level of a source, per axis: the length of each column of the source-to-world...",
+      "signature": "transformScale(Source, int, int) -> double[]",
+      "return_type": "List[float]",
+      "java_return_type": "double[]",
+      "parameters": [
+        [
+          "src",
+          "Any",
+          "- the source"
+        ],
+        [
+          "timepoint",
+          "int",
+          ""
+        ],
+        [
+          "level",
+          "int",
+          ""
+        ]
+      ],
+      "parameter_types": [
+        "Any",
+        "int",
+        "int"
+      ],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
+      "method_name": "writeBdvN5Xml",
+      "class_name": "BigDataUtils",
+      "package": "sc.fiji.snt.util",
+      "full_class_name": "sc.fiji.snt.util.BigDataUtils",
+      "category": "I/O Operations",
+      "short_description": "No description available",
+      "signature": "writeBdvN5Xml(File, String, long[][], double[], String, int, String) -> void",
+      "return_type": "None",
+      "java_return_type": "void",
+      "parameters": [
+        [
+          "xmlFile",
+          "str",
+          ""
+        ],
+        [
+          "n5DirName",
+          "str",
+          ""
+        ],
+        [
+          "levelDims",
+          "List[List[int]]",
+          ""
+        ],
+        [
+          "voxelSize",
+          "List[float]",
+          ""
+        ],
+        [
+          "unit",
+          "str",
+          ""
+        ],
+        [
+          "nTimepoints",
+          "int",
+          ""
+        ],
+        [
+          "setupName",
+          "str",
+          ""
+        ]
+      ],
+      "parameter_types": [
+        "str",
+        "str",
+        "List[List[int]]",
+        "List[float]",
+        "str",
+        "int",
+        "str"
+      ],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
       "method_name": "getDataMode",
       "class_name": "ShollStats",
       "package": "sc.fiji.snt.analysis.sholl.math",
@@ -62919,6 +64717,22 @@
       "has_examples": false
     },
     {
+      "method_name": "clearSlab",
+      "class_name": "Bvv",
+      "package": "sc.fiji.snt.viewer",
+      "full_class_name": "sc.fiji.snt.viewer.Bvv",
+      "category": "Setters",
+      "short_description": "Removes the slab set by `setSlab(double)` (restoring the camera clipping in place before the slab was set). Must be...",
+      "signature": "clearSlab() -> void",
+      "return_type": "None",
+      "java_return_type": "void",
+      "parameters": [],
+      "parameter_types": [],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
       "method_name": "dispose",
       "class_name": "Bvv",
       "package": "sc.fiji.snt.viewer",
@@ -62954,6 +64768,22 @@
       "parameter_types": [
         "bool"
       ],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
+      "method_name": "ensureActiveSourceSynced",
+      "class_name": "Bvv",
+      "package": "sc.fiji.snt.viewer",
+      "full_class_name": "sc.fiji.snt.viewer.Bvv",
+      "category": "Utilities",
+      "short_description": "No description available",
+      "signature": "ensureActiveSourceSynced() -> void",
+      "return_type": "None",
+      "java_return_type": "void",
+      "parameters": [],
+      "parameter_types": [],
       "deprecated": false,
       "since_version": null,
       "has_examples": false
@@ -63253,6 +65083,30 @@
       "has_examples": false
     },
     {
+      "method_name": "getMarkMode",
+      "class_name": "Bvv",
+      "package": "sc.fiji.snt.viewer",
+      "full_class_name": "sc.fiji.snt.viewer.Bvv",
+      "category": "Getters",
+      "short_description": "No description available",
+      "signature": "getMarkMode(SNT) -> MarkMode",
+      "return_type": "Any",
+      "java_return_type": "MarkMode",
+      "parameters": [
+        [
+          "snt",
+          "SNT",
+          ""
+        ]
+      ],
+      "parameter_types": [
+        "SNT"
+      ],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
       "method_name": "getMarkerManager",
       "class_name": "Bvv",
       "package": "sc.fiji.snt.viewer",
@@ -63437,29 +65291,95 @@
       "has_examples": false
     },
     {
+      "method_name": "getSlab",
+      "class_name": "Bvv",
+      "package": "sc.fiji.snt.viewer",
+      "full_class_name": "sc.fiji.snt.viewer.Bvv",
+      "category": "Getters",
+      "short_description": "Gets the slab set by `setSlab(double)`.",
+      "signature": "getSlab() -> double[]",
+      "return_type": "List[float]",
+      "java_return_type": "double[]",
+      "parameters": [],
+      "parameter_types": [],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
+      "method_name": "getSlabAxis",
+      "class_name": "Bvv",
+      "package": "sc.fiji.snt.viewer",
+      "full_class_name": "sc.fiji.snt.viewer.Bvv",
+      "category": "Getters",
+      "short_description": "Gets the world axis currently aligned with the viewing (depth) direction, i.e., the axis along which `getSlab()` bounds...",
+      "signature": "getSlabAxis() -> int",
+      "return_type": "int",
+      "java_return_type": "int",
+      "parameters": [],
+      "parameter_types": [],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
+      "method_name": "getSourceCount",
+      "class_name": "Bvv",
+      "package": "sc.fiji.snt.viewer",
+      "full_class_name": "sc.fiji.snt.viewer.Bvv",
+      "category": "Getters",
+      "short_description": "No description available",
+      "signature": "getSourceCount() -> int",
+      "return_type": "int",
+      "java_return_type": "int",
+      "parameters": [],
+      "parameter_types": [],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
       "method_name": "getSourceData",
       "class_name": "Bvv",
       "package": "sc.fiji.snt.viewer",
       "full_class_name": "sc.fiji.snt.viewer.Bvv",
       "category": "Getters",
       "short_description": "No description available",
-      "signature": "getSourceData(int, int) -> RandomAccessibleInterval",
+      "signature": "getSourceData(int) -> RandomAccessibleInterval",
       "return_type": "Any",
       "java_return_type": "RandomAccessibleInterval",
       "parameters": [
         [
-          "sourceIndex",
-          "int",
-          ""
-        ],
-        [
-          "level",
+          "index",
           "int",
           ""
         ]
       ],
       "parameter_types": [
-        "int",
+        "int"
+      ],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
+      "method_name": "getSourceLevels",
+      "class_name": "Bvv",
+      "package": "sc.fiji.snt.viewer",
+      "full_class_name": "sc.fiji.snt.viewer.Bvv",
+      "category": "Getters",
+      "short_description": "No description available",
+      "signature": "getSourceLevels(int) -> List",
+      "return_type": "List[Any]",
+      "java_return_type": "List",
+      "parameters": [
+        [
+          "index",
+          "int",
+          ""
+        ]
+      ],
+      "parameter_types": [
         "int"
       ],
       "deprecated": false,
@@ -63502,6 +65422,42 @@
       "java_return_type": "List",
       "parameters": [],
       "parameter_types": [],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
+      "method_name": "getSourcesAsImg",
+      "class_name": "Bvv",
+      "package": "sc.fiji.snt.viewer",
+      "full_class_name": "sc.fiji.snt.viewer.Bvv",
+      "category": "Getters",
+      "short_description": "No description available",
+      "signature": "getSourcesAsImg(boolean, double[], String) -> ImgPlus",
+      "return_type": "Any",
+      "java_return_type": "ImgPlus",
+      "parameters": [
+        [
+          "includeTime",
+          "bool",
+          ""
+        ],
+        [
+          "spacing",
+          "List[float]",
+          ""
+        ],
+        [
+          "unit",
+          "str",
+          ""
+        ]
+      ],
+      "parameter_types": [
+        "bool",
+        "List[float]",
+        "str"
+      ],
       "deprecated": false,
       "since_version": null,
       "has_examples": false
@@ -63731,6 +65687,30 @@
       "has_examples": false
     },
     {
+      "method_name": "notePicked",
+      "class_name": "Bvv",
+      "package": "sc.fiji.snt.viewer",
+      "full_class_name": "sc.fiji.snt.viewer.Bvv",
+      "category": "Utilities",
+      "short_description": "No description available",
+      "signature": "notePicked(boolean) -> void",
+      "return_type": "None",
+      "java_return_type": "void",
+      "parameters": [
+        [
+          "bookmark",
+          "bool",
+          ""
+        ]
+      ],
+      "parameter_types": [
+        "bool"
+      ],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
       "method_name": "onSntActiveNodeChanged",
       "class_name": "Bvv",
       "package": "sc.fiji.snt.viewer",
@@ -63868,7 +65848,7 @@
       "package": "sc.fiji.snt.viewer",
       "full_class_name": "sc.fiji.snt.viewer.Bvv",
       "category": "Utilities",
-      "short_description": "No description available",
+      "short_description": "Description copied from class: `AbstractBigViewer`",
       "signature": "playback(List) -> void",
       "return_type": "None",
       "java_return_type": "void",
@@ -64130,7 +66110,7 @@
       "package": "sc.fiji.snt.viewer",
       "full_class_name": "sc.fiji.snt.viewer.Bvv",
       "category": "I/O Operations",
-      "short_description": "Saves a snapshot of current scene as a PNG image to the specified path.",
+      "short_description": "No description available",
       "signature": "saveSnapshot(String) -> boolean",
       "return_type": "bool",
       "java_return_type": "boolean",
@@ -64138,7 +66118,7 @@
         [
           "filePath",
           "str",
-          "- the absolute path of the destination file"
+          ""
         ]
       ],
       "parameter_types": [
@@ -64287,6 +66267,36 @@
       "has_examples": false
     },
     {
+      "method_name": "setMarkMode",
+      "class_name": "Bvv",
+      "package": "sc.fiji.snt.viewer",
+      "full_class_name": "sc.fiji.snt.viewer.Bvv",
+      "category": "Setters",
+      "short_description": "No description available",
+      "signature": "setMarkMode(SNT, MarkMode) -> void",
+      "return_type": "None",
+      "java_return_type": "void",
+      "parameters": [
+        [
+          "snt",
+          "SNT",
+          ""
+        ],
+        [
+          "mode",
+          "Any",
+          ""
+        ]
+      ],
+      "parameter_types": [
+        "SNT",
+        "Any"
+      ],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
       "method_name": "setPathOverlayOffset",
       "class_name": "Bvv",
       "package": "sc.fiji.snt.viewer",
@@ -64341,6 +66351,30 @@
       ],
       "parameter_types": [
         "int"
+      ],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
+      "method_name": "setSlab",
+      "class_name": "Bvv",
+      "package": "sc.fiji.snt.viewer",
+      "full_class_name": "sc.fiji.snt.viewer.Bvv",
+      "category": "Setters",
+      "short_description": "Restricts rendering to a slab of the specified thickness centered on a position along the current viewing axis. The...",
+      "signature": "setSlab(double) -> void",
+      "return_type": "None",
+      "java_return_type": "void",
+      "parameters": [
+        [
+          "thickness",
+          "float",
+          "- slab center along the viewing axis, in calibrated units. NaN keeps the plane currently in focus"
+        ]
+      ],
+      "parameter_types": [
+        "float"
       ],
       "deprecated": false,
       "since_version": null,
@@ -64554,6 +66588,22 @@
       "signature": "stopPlayback() -> void",
       "return_type": "None",
       "java_return_type": "void",
+      "parameters": [],
+      "parameter_types": [],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
+      "method_name": "suspendTracing",
+      "class_name": "Bvv",
+      "package": "sc.fiji.snt.viewer",
+      "full_class_name": "sc.fiji.snt.viewer.Bvv",
+      "category": "Utilities",
+      "short_description": "No description available",
+      "signature": "suspendTracing() -> Runnable",
+      "return_type": "Any",
+      "java_return_type": "Runnable",
       "parameters": [],
       "parameter_types": [],
       "deprecated": false,
@@ -67568,9 +69618,9 @@
       "java_return_type": "Collection",
       "parameters": [
         [
-          "tracesOrJsonFile",
+          "tracesOrJsonOrZipFile",
           "str",
-          "- the file containing the reconstructions (typically a .traces or .json extension). A directory is also supported, as is a remote URL: a single reconstruction file (SWC/.traces/.json/.ndf/Neurolucida) is streamed directly, while a"
+          "- the file containing the reconstructions (typically a .traces or .json extension). A directory is also supported, as is a local"
         ]
       ],
       "parameter_types": [
@@ -68021,6 +70071,66 @@
       "has_examples": false
     },
     {
+      "method_name": "streamFromDir",
+      "class_name": "Tree",
+      "package": "sc.fiji.snt",
+      "full_class_name": "sc.fiji.snt.Tree",
+      "category": "Utilities",
+      "short_description": "Lazily reads the reconstruction files of a folder, one file at a time, see `streamFromFile(String)`....",
+      "signature": "streamFromDir(String, String, String[]) -> CloseableIterator",
+      "return_type": "Any",
+      "java_return_type": "CloseableIterator",
+      "parameters": [
+        [
+          "dir",
+          "str",
+          "- the directory containing the reconstruction files (.(e)swc, .traces, .json extension)"
+        ],
+        [
+          "pattern",
+          "str",
+          ""
+        ],
+        [
+          "swcTypes",
+          "List[str]",
+          ""
+        ]
+      ],
+      "parameter_types": [
+        "str",
+        "str",
+        "List[str]"
+      ],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
+      "method_name": "streamFromFile",
+      "class_name": "Tree",
+      "package": "sc.fiji.snt",
+      "full_class_name": "sc.fiji.snt.Tree",
+      "category": "I/O Operations",
+      "short_description": "Lazily reads the reconstructions of a file, a folder, a zip archive (local or remote) or a remote file, one file at a...",
+      "signature": "streamFromFile(String) -> CloseableIterator",
+      "return_type": "Any",
+      "java_return_type": "CloseableIterator",
+      "parameters": [
+        [
+          "path",
+          "str",
+          "- the path or URL of a reconstruction file, of a folder of reconstruction files, or of a zip archive of reconstruction files"
+        ]
+      ],
+      "parameter_types": [
+        "str"
+      ],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
       "method_name": "subTree",
       "class_name": "Tree",
       "package": "sc.fiji.snt",
@@ -68199,6 +70309,54 @@
       "has_examples": false
     },
     {
+      "method_name": "countReconstructionEntries",
+      "class_name": "IOUtils",
+      "package": "sc.fiji.snt.util",
+      "full_class_name": "sc.fiji.snt.util.IOUtils",
+      "category": "Utilities",
+      "short_description": "Counts the entries of a zip archive that may be reconstruction files, see `isReconstructionEntry(String)`. May block on...",
+      "signature": "countReconstructionEntries(File) -> int",
+      "return_type": "int",
+      "java_return_type": "int",
+      "parameters": [
+        [
+          "zip",
+          "str",
+          "- the archive"
+        ]
+      ],
+      "parameter_types": [
+        "str"
+      ],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
+      "method_name": "deleteRecursively",
+      "class_name": "IOUtils",
+      "package": "sc.fiji.snt.util",
+      "full_class_name": "sc.fiji.snt.util.IOUtils",
+      "category": "Utilities",
+      "short_description": "Deletes a file or folder, including its contents. Failures are ignored (best effort)",
+      "signature": "deleteRecursively(File) -> void",
+      "return_type": "None",
+      "java_return_type": "void",
+      "parameters": [
+        [
+          "file",
+          "str",
+          "- the file or folder to be deleted. Null allowed"
+        ]
+      ],
+      "parameter_types": [
+        "str"
+      ],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
       "method_name": "detectFormat",
       "class_name": "IOUtils",
       "package": "sc.fiji.snt.util",
@@ -68223,17 +70381,167 @@
       "has_examples": false
     },
     {
+      "method_name": "disposeHttpClient",
+      "class_name": "IOUtils",
+      "package": "sc.fiji.snt.util",
+      "full_class_name": "sc.fiji.snt.util.IOUtils",
+      "category": "Utilities",
+      "short_description": "Releases the resources (idle connections and their threads) of the client returned by `httpClient()`. It is safe to...",
+      "signature": "disposeHttpClient() -> void",
+      "return_type": "None",
+      "java_return_type": "void",
+      "parameters": [],
+      "parameter_types": [],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
+      "method_name": "extractZip",
+      "class_name": "IOUtils",
+      "package": "sc.fiji.snt.util",
+      "full_class_name": "sc.fiji.snt.util.IOUtils",
+      "category": "Utilities",
+      "short_description": "Extracts the entries of a local zip archive accepted by a filter into a new temporary directory. Same safeguards as...",
+      "signature": "extractZip(File, Predicate) -> File",
+      "return_type": "str",
+      "java_return_type": "File",
+      "parameters": [
+        [
+          "zipFile",
+          "str",
+          "- the archive"
+        ],
+        [
+          "entryFilter",
+          "Any",
+          ""
+        ]
+      ],
+      "parameter_types": [
+        "str",
+        "Any"
+      ],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
+      "method_name": "getImageExtensions",
+      "class_name": "IOUtils",
+      "package": "sc.fiji.snt.util",
+      "full_class_name": "sc.fiji.snt.util.IOUtils",
+      "category": "Getters",
+      "short_description": "Returns the extensions (lower case, without the leading period) of the core image formats. See `IOUtils.FileType.IMAGE`",
+      "signature": "getImageExtensions() -> String[]",
+      "return_type": "List[str]",
+      "java_return_type": "String[]",
+      "parameters": [],
+      "parameter_types": [],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
       "method_name": "getReconstructionExtensions",
       "class_name": "IOUtils",
       "package": "sc.fiji.snt.util",
       "full_class_name": "sc.fiji.snt.util.IOUtils",
       "category": "Getters",
-      "short_description": "Returns the extensions (lower case, without the leading period) of the supported reconstruction formats that can be...",
+      "short_description": "Returns the extensions (lower case, without the leading period) of the supported reconstruction formats, optionally...",
       "signature": "getReconstructionExtensions() -> String[]",
       "return_type": "List[str]",
       "java_return_type": "String[]",
       "parameters": [],
       "parameter_types": [],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
+      "method_name": "getType",
+      "class_name": "IOUtils",
+      "package": "sc.fiji.snt.util",
+      "full_class_name": "sc.fiji.snt.util.IOUtils",
+      "category": "Getters",
+      "short_description": "Classifies a file from its name alone (case-insensitive). The file is not accessed",
+      "signature": "getType(File) -> FileType",
+      "return_type": "Any",
+      "java_return_type": "FileType",
+      "parameters": [
+        [
+          "file",
+          "str",
+          "- the file name or path (leading folders are ignored). Null allowed"
+        ]
+      ],
+      "parameter_types": [
+        "str"
+      ],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
+      "method_name": "httpClient",
+      "class_name": "IOUtils",
+      "package": "sc.fiji.snt.util",
+      "full_class_name": "sc.fiji.snt.util.IOUtils",
+      "category": "Utilities",
+      "short_description": "Gets the HTTP client shared by SNT's remote loaders (NeuroMorpho, MouseLight, etc.), creating it if needed. Sharing a...",
+      "signature": "httpClient() -> OkHttpClient",
+      "return_type": "Any",
+      "java_return_type": "OkHttpClient",
+      "parameters": [],
+      "parameter_types": [],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
+      "method_name": "isImageFile",
+      "class_name": "IOUtils",
+      "package": "sc.fiji.snt.util",
+      "full_class_name": "sc.fiji.snt.util.IOUtils",
+      "category": "Getters",
+      "short_description": "Checks if a file is a core image, based on its extension only. See `IOUtils.FileType.IMAGE`",
+      "signature": "isImageFile(File) -> boolean",
+      "return_type": "bool",
+      "java_return_type": "boolean",
+      "parameters": [
+        [
+          "file",
+          "str",
+          "- the file to be tested"
+        ]
+      ],
+      "parameter_types": [
+        "str"
+      ],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
+      "method_name": "isReconstructionEntry",
+      "class_name": "IOUtils",
+      "package": "sc.fiji.snt.util",
+      "full_class_name": "sc.fiji.snt.util.IOUtils",
+      "category": "Getters",
+      "short_description": "Whether a zip entry may be a reconstruction file: by name, and not hidden/macOS resource-fork debris",
+      "signature": "isReconstructionEntry(String) -> boolean",
+      "return_type": "bool",
+      "java_return_type": "boolean",
+      "parameters": [
+        [
+          "entryName",
+          "str",
+          ""
+        ]
+      ],
+      "parameter_types": [
+        "str"
+      ],
       "deprecated": false,
       "since_version": null,
       "has_examples": false
@@ -68263,6 +70571,54 @@
       "has_examples": false
     },
     {
+      "method_name": "isReconstructionZip",
+      "class_name": "IOUtils",
+      "package": "sc.fiji.snt.util",
+      "full_class_name": "sc.fiji.snt.util.IOUtils",
+      "category": "Getters",
+      "short_description": "Checks if a zip archive holds reconstruction files (and no ROIs). See `sniffZip(File, int)`",
+      "signature": "isReconstructionZip(File) -> boolean",
+      "return_type": "bool",
+      "java_return_type": "boolean",
+      "parameters": [
+        [
+          "zip",
+          "str",
+          "- the archive"
+        ]
+      ],
+      "parameter_types": [
+        "str"
+      ],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
+      "method_name": "isSWCEntry",
+      "class_name": "IOUtils",
+      "package": "sc.fiji.snt.util",
+      "full_class_name": "sc.fiji.snt.util.IOUtils",
+      "category": "Getters",
+      "short_description": "Whether a zip entry is a SWC file: by name, and not hidden/macOS resource-fork debris",
+      "signature": "isSWCEntry(String) -> boolean",
+      "return_type": "bool",
+      "java_return_type": "boolean",
+      "parameters": [
+        [
+          "entryName",
+          "str",
+          ""
+        ]
+      ],
+      "parameter_types": [
+        "str"
+      ],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
       "method_name": "isSWCFile",
       "class_name": "IOUtils",
       "package": "sc.fiji.snt.util",
@@ -68281,6 +70637,174 @@
       ],
       "parameter_types": [
         "str"
+      ],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
+      "method_name": "latestSession",
+      "class_name": "IOUtils",
+      "package": "sc.fiji.snt.util",
+      "full_class_name": "sc.fiji.snt.util.IOUtils",
+      "category": "Utilities",
+      "short_description": "Returns the most recent session folder in a folder of sessions",
+      "signature": "latestSession(File) -> File",
+      "return_type": "str",
+      "java_return_type": "File",
+      "parameters": [
+        [
+          "sessionsDir",
+          "str",
+          "- the folder holding \"SNT_Session_\" folders. Null allowed"
+        ]
+      ],
+      "parameter_types": [
+        "str"
+      ],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
+      "method_name": "listFiles",
+      "class_name": "IOUtils",
+      "package": "sc.fiji.snt.util",
+      "full_class_name": "sc.fiji.snt.util.IOUtils",
+      "category": "I/O Operations",
+      "short_description": "Flattens files and directories (searched recursively) into a list of files accepted by a filter. The search stops once...",
+      "signature": "listFiles(int, Predicate, File[]) -> List",
+      "return_type": "List[Any]",
+      "java_return_type": "List",
+      "parameters": [
+        [
+          "maxFiles",
+          "int",
+          "- the maximum number of files to return"
+        ],
+        [
+          "filter",
+          "Any",
+          ""
+        ],
+        [
+          "files",
+          "List[str]",
+          ""
+        ]
+      ],
+      "parameter_types": [
+        "int",
+        "Any",
+        "List[str]"
+      ],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
+      "method_name": "listReconstructionFiles",
+      "class_name": "IOUtils",
+      "package": "sc.fiji.snt.util",
+      "full_class_name": "sc.fiji.snt.util.IOUtils",
+      "category": "I/O Operations",
+      "short_description": "Flattens files and directories (searched recursively) into a list of reconstruction files, as defined by...",
+      "signature": "listReconstructionFiles(File[]) -> List",
+      "return_type": "List[Any]",
+      "java_return_type": "List",
+      "parameters": [
+        [
+          "files",
+          "List[str]",
+          "- the maximum number of files to return"
+        ]
+      ],
+      "parameter_types": [
+        "List[str]"
+      ],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
+      "method_name": "listReconstructionSources",
+      "class_name": "IOUtils",
+      "package": "sc.fiji.snt.util",
+      "full_class_name": "sc.fiji.snt.util.IOUtils",
+      "category": "Utilities",
+      "short_description": "Flattens files and directories (searched recursively) into a list of sources that `Tree.listFromFile(String)` can read:...",
+      "signature": "listReconstructionSources(File[]) -> List",
+      "return_type": "List[Any]",
+      "java_return_type": "List",
+      "parameters": [
+        [
+          "files",
+          "List[str]",
+          "- the files and/or directories to be flattened. Null allowed"
+        ]
+      ],
+      "parameter_types": [
+        "List[str]"
+      ],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
+      "method_name": "listTopLevelReconstructionFiles",
+      "class_name": "IOUtils",
+      "package": "sc.fiji.snt.util",
+      "full_class_name": "sc.fiji.snt.util.IOUtils",
+      "category": "I/O Operations",
+      "short_description": "Lists the reconstruction files at the top level of a folder (not recursive), as defined by `isReconstructionFile(File,...",
+      "signature": "listTopLevelReconstructionFiles(File, int) -> List",
+      "return_type": "List[Any]",
+      "java_return_type": "List",
+      "parameters": [
+        [
+          "dir",
+          "str",
+          "- the folder to be searched"
+        ],
+        [
+          "maxFiles",
+          "int",
+          ""
+        ]
+      ],
+      "parameter_types": [
+        "str",
+        "int"
+      ],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
+      "method_name": "sniffZip",
+      "class_name": "IOUtils",
+      "package": "sc.fiji.snt.util",
+      "full_class_name": "sc.fiji.snt.util.IOUtils",
+      "category": "Utilities",
+      "short_description": "Sniffs a zip archive: only the names of its first `maxEntries` entries are examined (the archive's central directory is...",
+      "signature": "sniffZip(File, int) -> ZipContents",
+      "return_type": "Any",
+      "java_return_type": "ZipContents",
+      "parameters": [
+        [
+          "zip",
+          "str",
+          "- the archive"
+        ],
+        [
+          "maxEntries",
+          "int",
+          ""
+        ]
+      ],
+      "parameter_types": [
+        "str",
+        "int"
       ],
       "deprecated": false,
       "since_version": null,
@@ -68929,6 +71453,36 @@
       "has_examples": false
     },
     {
+      "method_name": "fromComponent",
+      "class_name": "ImpUtils",
+      "package": "sc.fiji.snt.util",
+      "full_class_name": "sc.fiji.snt.util.ImpUtils",
+      "category": "Utilities",
+      "short_description": "Paints a Swing/AWT component into an `ImagePlus` (RGB). See `paintToBufferedImage(Component)`.",
+      "signature": "fromComponent(String, Component) -> ImagePlus",
+      "return_type": "Any",
+      "java_return_type": "ImagePlus",
+      "parameters": [
+        [
+          "title",
+          "str",
+          "- the title of the returned image"
+        ],
+        [
+          "component",
+          "Any",
+          ""
+        ]
+      ],
+      "parameter_types": [
+        "str",
+        "Any"
+      ],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
       "method_name": "getCT",
       "class_name": "ImpUtils",
       "package": "sc.fiji.snt.util",
@@ -69019,6 +71573,30 @@
       "parameter_types": [
         "Any",
         "int"
+      ],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
+      "method_name": "getCropMetadata",
+      "class_name": "ImpUtils",
+      "package": "sc.fiji.snt.util",
+      "full_class_name": "sc.fiji.snt.util.ImpUtils",
+      "category": "Getters",
+      "short_description": "Retrieves the metadata stored by `setCropMetadata(ImagePlus, long[], int, int)`.",
+      "signature": "getCropMetadata(ImagePlus) -> CropMetadata",
+      "return_type": "Any",
+      "java_return_type": "CropMetadata",
+      "parameters": [
+        [
+          "imp",
+          "Any",
+          "- the image"
+        ]
+      ],
+      "parameter_types": [
+        "Any"
       ],
       "deprecated": false,
       "since_version": null,
@@ -69529,6 +72107,30 @@
       "has_examples": false
     },
     {
+      "method_name": "paintToBufferedImage",
+      "class_name": "ImpUtils",
+      "package": "sc.fiji.snt.util",
+      "full_class_name": "sc.fiji.snt.util.ImpUtils",
+      "category": "Visualization",
+      "short_description": "Paints a Swing/AWT component into an image. The painting is performed on the Event Dispatch Thread.",
+      "signature": "paintToBufferedImage(Component) -> BufferedImage",
+      "return_type": "Any",
+      "java_return_type": "BufferedImage",
+      "parameters": [
+        [
+          "component",
+          "Any",
+          "- the component to be painted"
+        ]
+      ],
+      "parameter_types": [
+        "Any"
+      ],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
       "method_name": "previousZoomLevel",
       "class_name": "ImpUtils",
       "package": "sc.fiji.snt.util",
@@ -69757,6 +72359,48 @@
       "has_examples": false
     },
     {
+      "method_name": "setCropMetadata",
+      "class_name": "ImpUtils",
+      "package": "sc.fiji.snt.util",
+      "full_class_name": "sc.fiji.snt.util.ImpUtils",
+      "category": "Setters",
+      "short_description": "Stores where a materialized crop comes from as image properties (see `ImagePlus.setProp(String, String)`), so that the...",
+      "signature": "setCropMetadata(ImagePlus, long[], int, int) -> void",
+      "return_type": "None",
+      "java_return_type": "void",
+      "parameters": [
+        [
+          "imp",
+          "Any",
+          "- the crop"
+        ],
+        [
+          "voxelMin",
+          "List[int]",
+          ""
+        ],
+        [
+          "channel",
+          "int",
+          ""
+        ],
+        [
+          "frame",
+          "int",
+          ""
+        ]
+      ],
+      "parameter_types": [
+        "Any",
+        "List[int]",
+        "int",
+        "int"
+      ],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
       "method_name": "setIsDisplayCanvas",
       "class_name": "ImpUtils",
       "package": "sc.fiji.snt.util",
@@ -69859,6 +72503,30 @@
       "parameter_types": [
         "Any",
         "str"
+      ],
+      "deprecated": false,
+      "since_version": null,
+      "has_examples": false
+    },
+    {
+      "method_name": "snapshot",
+      "class_name": "ImpUtils",
+      "package": "sc.fiji.snt.util",
+      "full_class_name": "sc.fiji.snt.util.ImpUtils",
+      "category": "Utilities",
+      "short_description": "Renders the canvas of an image as currently displayed (zoom, overlays and custom painting included) into a new RGB...",
+      "signature": "snapshot(ImagePlus) -> ImagePlus",
+      "return_type": "Any",
+      "java_return_type": "ImagePlus",
+      "parameters": [
+        [
+          "imp",
+          "Any",
+          "- the displayed image"
+        ]
+      ],
+      "parameter_types": [
+        "Any"
       ],
       "deprecated": false,
       "since_version": null,
@@ -70074,6 +72742,7 @@
     "BiSearch",
     "BiSearchArtist",
     "BiSearchNode",
+    "BigDataUtils",
     "BinaryTracer",
     "BookmarkManager",
     "BoundingBox",
@@ -70100,6 +72769,7 @@
     "DiskBackedGWDTTracer",
     "DiskBackedStorageBackend",
     "Euclidean",
+    "FigureUtils",
     "Fill",
     "FillConverter",
     "FillManagerUI",
@@ -70310,7 +72980,7 @@
     "sc.fiji.snt.util",
     "sc.fiji.snt.viewer"
   ],
-  "generation_timestamp": "2026-11-05T07:43:37.198800",
-  "total_methods": 3172,
+  "generation_timestamp": "2026-11-29T22:39:43.480004",
+  "total_methods": 3279,
   "deprecated_methods": 0
 }

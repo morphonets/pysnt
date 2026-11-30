@@ -2,7 +2,7 @@ Filtered Method Index
 ====================
 
 Methods filtered by: category 'Analysis'
-Total matching methods: **36**
+Total matching methods: **37**
 
 Matching Methods
 ----------------
@@ -151,6 +151,10 @@ Matching Methods
      - :class:`PathStatistics`
      - ``None``
      - Measures specified metrics for each individual path and creates a detailed table. This method generates a comprehensive...
+   * - :meth:`SNTService.newMeasureUI`
+     - :class:`SNTService`
+     - ``Any``
+     - Instantiates a new Measurements dialog (not yet displayed) for the specified trees.
    * - :meth:`ConvexHullAnalyzer.supportedMetrics`
      - :class:`ConvexHullAnalyzer`
      - ``List[Any]``
@@ -162,4 +166,4 @@ Matching Methods
 
 ----
 
-*Filtered index generated on 2026-11-05 07:43:37*
+*Filtered index generated on 2026-11-29 22:39:43*

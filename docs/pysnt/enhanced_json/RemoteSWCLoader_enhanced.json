@@ -1,46 +1,11 @@
 {
   "class_name": "RemoteSWCLoader",
   "package": "sc.fiji.snt.io",
-  "extracted_at": "2026-11-02T00:24:01.690522",
+  "extracted_at": "2026-11-29T22:33:20.307566",
   "extractor_version": "2.0.0",
-  "enhancement_timestamp": "2026-11-05T07:43:36.806917",
+  "enhancement_timestamp": "2026-11-29T22:39:43.115041",
   "enhancement_version": "1.0.0",
   "methods": [
-    {
-      "name": "download",
-      "overloads": [
-        {
-          "signature": "download(String, File) -> boolean",
-          "params": [
-            {
-              "name": "urlString",
-              "type": "str",
-              "java_type": "String",
-              "description": "",
-              "javadoc_name": "param_0"
-            },
-            {
-              "name": "destinationFile",
-              "type": "str",
-              "java_type": "File",
-              "description": "",
-              "javadoc_name": "param_1"
-            }
-          ],
-          "return_type": "bool",
-          "java_return_type": "boolean",
-          "return_description": "",
-          "throws": {}
-        }
-      ],
-      "documentation": "Java method: download",
-      "javadoc_description": "",
-      "category": "Utilities",
-      "deprecated": false,
-      "since_version": null,
-      "see_also": [],
-      "examples": []
-    },
     {
       "name": "getReader",
       "overloads": [
@@ -126,6 +91,55 @@
       "examples": []
     },
     {
+      "name": "getTrees",
+      "overloads": [
+        {
+          "signature": "getTrees(Collection, int, ProgressListener, BooleanSupplier) -> List",
+          "params": [
+            {
+              "name": "cellIds",
+              "type": "List[Any]",
+              "java_type": "Collection",
+              "description": "- the ids of the cells to be retrieved",
+              "javadoc_name": "cellIds"
+            },
+            {
+              "name": "nThreads",
+              "type": "int",
+              "java_type": "int",
+              "description": "",
+              "javadoc_name": "param_1"
+            },
+            {
+              "name": "progress",
+              "type": "Any",
+              "java_type": "ProgressListener",
+              "description": "",
+              "javadoc_name": "param_2"
+            },
+            {
+              "name": "cancelled",
+              "type": "Any",
+              "java_type": "BooleanSupplier",
+              "description": "",
+              "javadoc_name": "param_3"
+            }
+          ],
+          "return_type": "List[Any]",
+          "java_return_type": "List",
+          "return_description": "the trees, in the order of `cellIds`. Cells that could not be retrieved are represented by an empty Tree",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: getTrees",
+      "javadoc_description": "Retrieves multiple reconstructions concurrently, see `RemoteRetriever`.",
+      "category": "Getters",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
       "name": "isDatabaseAvailable",
       "overloads": [
         {
@@ -140,6 +154,36 @@
       "documentation": "Java method: isDatabaseAvailable",
       "javadoc_description": "",
       "category": "Getters",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
+      "name": "openReader",
+      "overloads": [
+        {
+          "signature": "openReader(String) -> BufferedReader",
+          "params": [
+            {
+              "name": "url",
+              "type": "str",
+              "java_type": "String",
+              "description": "- the resource URL",
+              "javadoc_name": "url"
+            }
+          ],
+          "return_type": "Any",
+          "java_return_type": "BufferedReader",
+          "return_description": "the reader. The caller is responsible for closing it",
+          "throws": {
+            "IOException": "- if the URL is invalid, the resource could not be reached, or the server response was not successful"
+          }
+        }
+      ],
+      "documentation": "Java method: openReader",
+      "javadoc_description": "Opens a character stream to a remote text resource using the shared HTTP client. Transient failures (HTTP 429 and 5xx) are retried a couple of times with increasing delays. Closing the reader releases the connection",
+      "category": "Utilities",
       "deprecated": false,
       "since_version": null,
       "see_also": [],
@@ -159,10 +203,10 @@
   "see_also": [],
   "enhancement_metadata": {
     "matching_statistics": {
-      "total_javadoc_methods": 5,
-      "total_json_methods": 5,
-      "total_matches": 5,
-      "exact_matches": 5,
+      "total_javadoc_methods": 6,
+      "total_json_methods": 6,
+      "total_matches": 6,
+      "exact_matches": 6,
       "signature_matches": 0,
       "fuzzy_matches": 0,
       "name_only_matches": 0,

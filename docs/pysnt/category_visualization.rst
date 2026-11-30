@@ -3,7 +3,7 @@ Visualization Methods
 
 Methods that create visual representations, plots, or graphical displays.
 
-Total methods in this category: **62**
+Total methods in this category: **67**
 
 .. contents:: Classes in this Category
    :local:
@@ -321,6 +321,22 @@ FillerThreadArtist
    **Returns:** ``None``
 
 
+ImgUtils
+--------
+
+.. method:: toFloatView(rai)
+
+   Lazy view of a `RandomAccessibleInterval` as 32-bit floats (no pixels are copied)
+
+   **Signature:** ``toFloatView(RandomAccessibleInterval) -> RandomAccessibleInterval``
+
+   **Parameters:**
+
+   * **rai** (``Any``): - the source rai
+
+   **Returns:** (``Any``) the float view
+
+
 ImpUtils
 --------
 
@@ -334,6 +350,18 @@ ImpUtils
    * **cTable** (``Any``)
 
    **Returns:** ``None``
+
+.. method:: paintToBufferedImage(component)
+
+   Paints a Swing/AWT component into an image. The painting is performed on the Event Dispatch Thread.
+
+   **Signature:** ``paintToBufferedImage(Component) -> BufferedImage``
+
+   **Parameters:**
+
+   * **component** (``Any``): - the component to be painted
+
+   **Returns:** (``Any``) the painted image, or `null` if the component is null, has no size, or could not be painted
 
 
 InsectBrainCompartment
@@ -590,6 +618,18 @@ SNTUI
 
    **Returns:** ``None``
 
+.. method:: materializeRegionInViewer(onMaterialized)
+
+   Same as `materializeRegionInViewer(Runnable)`
+
+   **Signature:** ``materializeRegionInViewer(Runnable) -> void``
+
+   **Parameters:**
+
+   * **onMaterialized** (``Any``): - called (on the EDT) once the region is available. May be null
+
+   **Returns:** ``None``
+
 .. method:: showMessage(msg, title)
 
    **Signature:** ``showMessage(String, String) -> void``
@@ -614,6 +654,14 @@ SNTUI
 
    **Returns:** ``None``
 
+.. method:: traceRegionInViewer()
+
+   Selects a region in the active BDV/BVV viewer, materializes it, and opens the prompt for automated tracing of the resulting image (Stream mode only)
+
+   **Signature:** ``traceRegionInViewer() -> void``
+
+   **Returns:** ``None``
+
 
 SearchThreadArtist
 ------------------
@@ -628,6 +676,18 @@ SearchThreadArtist
    * **currentSliceInPlane** (``int``)
    * **canvas** (``TracerCanvas``)
    * **g** (``Any``)
+
+   **Returns:** ``None``
+
+
+SeedManager
+-----------
+
+.. method:: showDiscoveryHint()
+
+   Shows a tip anchored to the "+" button, which lists the (probabilistic) seed detectors
+
+   **Signature:** ``showDiscoveryHint() -> void``
 
    **Returns:** ``None``
 
@@ -792,4 +852,4 @@ This method restores the camera to its initial position, orientation, and zoom l
 
 ----
 
-*Category index generated on 2026-11-05 07:43:37*
+*Category index generated on 2026-11-29 22:39:43*

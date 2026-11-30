@@ -1,9 +1,9 @@
 {
   "class_name": "SNTPrefs",
   "package": "sc.fiji.snt",
-  "extracted_at": "2026-11-02T00:24:01.706372",
+  "extracted_at": "2026-11-29T22:33:20.326501",
   "extractor_version": "2.0.0",
-  "enhancement_timestamp": "2026-11-05T07:43:36.719276",
+  "enhancement_timestamp": "2026-11-29T22:39:43.038493",
   "enhancement_version": "1.0.0",
   "methods": [
     {
@@ -136,8 +136,8 @@
               "name": "key",
               "type": "str",
               "java_type": "String",
-              "description": "- the preference key",
-              "javadoc_name": "key"
+              "description": "- The class with which the key is associated.",
+              "javadoc_name": "c"
             },
             {
               "name": "defaultValue",
@@ -149,12 +149,42 @@
           ],
           "return_type": "str",
           "java_return_type": "String",
-          "return_description": "the string preference value",
+          "return_description": "The value of the key as a `String`.",
+          "throws": {}
+        },
+        {
+          "signature": "get(Class, String, String) -> String",
+          "params": [
+            {
+              "name": "c",
+              "type": "type",
+              "java_type": "Class",
+              "description": "",
+              "javadoc_name": null
+            },
+            {
+              "name": "key",
+              "type": "str",
+              "java_type": "String",
+              "description": "",
+              "javadoc_name": null
+            },
+            {
+              "name": "defaultValue",
+              "type": "str",
+              "java_type": "String",
+              "description": "",
+              "javadoc_name": null
+            }
+          ],
+          "return_type": "str",
+          "java_return_type": "String",
+          "return_description": "",
           "throws": {}
         }
       ],
       "documentation": "Java method: get",
-      "javadoc_description": "Gets a string preference value.",
+      "javadoc_description": "Gets a persisted key as a `String`.",
       "category": "Utilities",
       "deprecated": false,
       "since_version": null,
@@ -271,8 +301,8 @@
               "name": "key",
               "type": "str",
               "java_type": "String",
-              "description": "- the preference key",
-              "javadoc_name": "key"
+              "description": "- The class with which the key is associated.",
+              "javadoc_name": "c"
             },
             {
               "name": "defaultValue",
@@ -284,12 +314,42 @@
           ],
           "return_type": "bool",
           "java_return_type": "boolean",
-          "return_description": "the boolean preference value",
+          "return_description": "The value of the key as a `boolean`.",
+          "throws": {}
+        },
+        {
+          "signature": "getBoolean(Class, String, boolean) -> boolean",
+          "params": [
+            {
+              "name": "c",
+              "type": "type",
+              "java_type": "Class",
+              "description": "",
+              "javadoc_name": null
+            },
+            {
+              "name": "key",
+              "type": "str",
+              "java_type": "String",
+              "description": "",
+              "javadoc_name": null
+            },
+            {
+              "name": "defaultValue",
+              "type": "bool",
+              "java_type": "boolean",
+              "description": "",
+              "javadoc_name": null
+            }
+          ],
+          "return_type": "bool",
+          "java_return_type": "boolean",
+          "return_description": "",
           "throws": {}
         }
       ],
       "documentation": "Java method: getBoolean",
-      "javadoc_description": "Gets a boolean preference value.",
+      "javadoc_description": "Gets a persisted key as a `boolean`.",
       "category": "Getters",
       "deprecated": false,
       "since_version": null,
@@ -623,6 +683,26 @@
       "examples": []
     },
     {
+      "name": "getTipDetectionDir",
+      "overloads": [
+        {
+          "signature": "getTipDetectionDir() -> File",
+          "params": [],
+          "return_type": "str",
+          "java_return_type": "File",
+          "return_description": "",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: getTipDetectionDir",
+      "javadoc_description": "Returns the directory of the saved tip detection parameters, or null if workspace doesn't exist.",
+      "category": "Getters",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
       "name": "getUseNativeFileChooser",
       "overloads": [
         {
@@ -730,7 +810,7 @@
           "params": [],
           "return_type": "bool",
           "java_return_type": "boolean",
-          "return_description": "whether `SNT.buildMaterializedCrop(sc.fiji.snt.util.BoundingBox)` should attempt the faster, single-copy \n```\nImgUtils.raiToImpFast(net.imglib2.RandomAccessibleInterval<T>, java.lang.String)\n```\n path before falling back to `ImgUtils.raiToImp(net.imglib2.RandomAccessibleInterval<T>, java.lang.String)`+`ImagePlus.duplicate()`. Default: `true`.",
+          "return_description": "whether `SNT.buildMaterializedCrop(sc.fiji.snt.util.BoundingBox)` should attempt the faster, single-copy `ImgUtils.raiToImpFast(RandomAccessibleInterval, String)` path before falling back to `ImgUtils.raiToImp(RandomAccessibleInterval, String)`+`ImagePlus.duplicate()`. Default: `true`.",
           "throws": {}
         }
       ],
@@ -840,6 +920,80 @@
       "deprecated": false,
       "since_version": null,
       "see_also": [],
+      "examples": []
+    },
+    {
+      "name": "put",
+      "overloads": [
+        {
+          "signature": "put(Class, String, String) -> void",
+          "params": [
+            {
+              "name": "c",
+              "type": "type",
+              "java_type": "Class",
+              "description": "- The class with which the key/value pair is associated.",
+              "javadoc_name": "c"
+            },
+            {
+              "name": "key",
+              "type": "str",
+              "java_type": "String",
+              "description": "",
+              "javadoc_name": "param_1"
+            },
+            {
+              "name": "value",
+              "type": "str",
+              "java_type": "String",
+              "description": "",
+              "javadoc_name": "param_2"
+            }
+          ],
+          "return_type": "None",
+          "java_return_type": "void",
+          "return_description": "",
+          "throws": {}
+        },
+        {
+          "signature": "put(Class, String, boolean) -> void",
+          "params": [
+            {
+              "name": "c",
+              "type": "type",
+              "java_type": "Class",
+              "description": "",
+              "javadoc_name": null
+            },
+            {
+              "name": "key",
+              "type": "str",
+              "java_type": "String",
+              "description": "",
+              "javadoc_name": null
+            },
+            {
+              "name": "value",
+              "type": "bool",
+              "java_type": "boolean",
+              "description": "",
+              "javadoc_name": null
+            }
+          ],
+          "return_type": "None",
+          "java_return_type": "void",
+          "return_description": "",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: put",
+      "javadoc_description": "Saves a key/value pair in persistent storage.",
+      "category": "Utilities",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [
+        "getBoolean(Class, String, boolean)"
+      ],
       "examples": []
     },
     {
@@ -1781,25 +1935,27 @@
   "deprecated": true,
   "since_version": null,
   "see_also": [
-    "Constant Field Values",
-    "getNextImgExtensions()",
-    "getUseNativeFileChooser()",
     "setNextImgExtensions(List)",
+    "get(Class, String, String)",
+    "Constant Field Values",
     "Object",
-    "getAutoLoadToolbarButton()"
+    "getAutoLoadToolbarButton()",
+    "getUseNativeFileChooser()",
+    "getNextImgExtensions()",
+    "getBoolean(Class, String, boolean)"
   ],
   "enhancement_metadata": {
     "matching_statistics": {
-      "total_javadoc_methods": 82,
-      "total_json_methods": 68,
-      "total_matches": 72,
-      "exact_matches": 72,
+      "total_javadoc_methods": 87,
+      "total_json_methods": 70,
+      "total_matches": 77,
+      "exact_matches": 77,
       "signature_matches": 0,
       "fuzzy_matches": 0,
       "name_only_matches": 0,
       "unmatched_javadoc": 10,
-      "unmatched_json": -4,
-      "match_percentage": 87.8
+      "unmatched_json": -7,
+      "match_percentage": 88.5
     },
     "unmatched_javadoc_methods": 10,
     "unmatched_json_methods": 0,

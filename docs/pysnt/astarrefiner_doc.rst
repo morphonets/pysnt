@@ -65,15 +65,7 @@ Post-hoc A* re-tracing of a single, already-existing ``Path``: treats the path's
 
 Intended for manually-traced paths against data streamed from disk/network, where running A* interactively may be too slow to be practical. See ``PathManagerUI``'s "Refine" menu ("Re-trace with A*...").
 
-``call()`` is thread-safe for parallel execution across paths (it does not modify the original path, and calls 
-
-
-::
-
-    SNT.autoTraceSync(java.util.List<sc.fiji.snt.util.SNTPoint>, sc.fiji.snt.util.PointInImage)
-
-
- rather than the interactive tracing entry points, so concurrent workers do not serialize behind the single-threaded pool used by interactive tracing). ``apply()`` must be called sequentially afterward to commit the result via ``Path.replaceNodes(Path)``, which also reconciles this path's own branch point (if it has a parent) and any of its children's branch points against the new geometry.
+``call()`` is thread-safe for parallel execution across paths (it does not modify the original path, and calls ``SNT.autoTraceSync(List, PointInImage)`` rather than the interactive tracing entry points, so concurrent workers do not serialize behind the single-threaded pool used by interactive tracing). ``apply()`` must be called sequentially afterward to commit the result via ``Path.replaceNodes(Path)``, which also reconciles this path's own branch point (if it has a parent) and any of its children's branch points against the new geometry.
 
 
 Methods

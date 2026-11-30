@@ -139,12 +139,12 @@ Getters Methods
 
        List<Double> barcode = analyzer.getBarcode("geodesic");
 
-        // Find most significant branches
-        barcode.sort(Collections.reverseOrder());
-        System.out.println("Top 5 most persistent branches:");
-        for (int i = 0; i < Math.min(5, barcode.size()); i++) {
-            System.out.println("Branch " + (i+1) + ": " + barcode.get(i));
-        }
+       // Find most significant branches
+       barcode.sort(Collections.reverseOrder());
+       System.out.println("Top 5 most persistent branches:");
+       for (int i = 0; i < Math.min(5, barcode.size()); i++) {
+           System.out.println("Branch " + (i+1) + ": " + barcode.get(i));
+       }
 
 
 

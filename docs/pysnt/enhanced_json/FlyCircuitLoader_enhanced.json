@@ -1,9 +1,9 @@
 {
   "class_name": "FlyCircuitLoader",
   "package": "sc.fiji.snt.io",
-  "extracted_at": "2026-11-02T00:24:01.624811",
+  "extracted_at": "2026-11-29T22:33:20.212309",
   "extractor_version": "2.0.0",
-  "enhancement_timestamp": "2026-11-05T07:43:36.732717",
+  "enhancement_timestamp": "2026-11-29T22:39:43.049508",
   "enhancement_version": "1.0.0",
   "methods": [
     {
@@ -91,6 +91,55 @@
       "examples": []
     },
     {
+      "name": "getTrees",
+      "overloads": [
+        {
+          "signature": "getTrees(Collection, int, ProgressListener, BooleanSupplier) -> List",
+          "params": [
+            {
+              "name": "cellIds",
+              "type": "List[Any]",
+              "java_type": "Collection",
+              "description": "",
+              "javadoc_name": null
+            },
+            {
+              "name": "nThreads",
+              "type": "int",
+              "java_type": "int",
+              "description": "",
+              "javadoc_name": null
+            },
+            {
+              "name": "progress",
+              "type": "Any",
+              "java_type": "ProgressListener",
+              "description": "",
+              "javadoc_name": null
+            },
+            {
+              "name": "cancelled",
+              "type": "Any",
+              "java_type": "BooleanSupplier",
+              "description": "",
+              "javadoc_name": null
+            }
+          ],
+          "return_type": "List[Any]",
+          "java_return_type": "List",
+          "return_description": "",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: getTrees",
+      "javadoc_description": "",
+      "category": "Getters",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
       "name": "isDatabaseAvailable",
       "overloads": [
         {
@@ -146,18 +195,18 @@
   "enhancement_metadata": {
     "matching_statistics": {
       "total_javadoc_methods": 5,
-      "total_json_methods": 4,
+      "total_json_methods": 5,
       "total_matches": 4,
       "exact_matches": 4,
       "signature_matches": 0,
       "fuzzy_matches": 0,
       "name_only_matches": 0,
       "unmatched_javadoc": 1,
-      "unmatched_json": 0,
+      "unmatched_json": 1,
       "match_percentage": 80.0
     },
     "unmatched_javadoc_methods": 1,
-    "unmatched_json_methods": 0,
+    "unmatched_json_methods": 1,
     "enhancement_quality_score": 0.96
   }
 }

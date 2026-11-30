@@ -3,7 +3,7 @@ Setters Methods
 
 Methods that modify values or properties of objects.
 
-Total methods in this category: **696**
+Total methods in this category: **703**
 
 .. contents:: Classes in this Category
    :local:
@@ -320,6 +320,17 @@ Bdv
    **Parameters:**
 
    * **display** (``bool``): -
+
+   **Returns:** ``None``
+
+.. method:: setMarkMode(snt, mode)
+
+   **Signature:** ``setMarkMode(SNT, MarkMode) -> void``
+
+   **Parameters:**
+
+   * **snt** (``SNT``)
+   * **mode** (``Any``)
 
    **Returns:** ``None``
 
@@ -915,6 +926,16 @@ Bvv
 
    **Returns:** ``None``
 
+.. method:: clearSlab()
+
+   Removes the slab set by `setSlab(double)` (restoring the camera clipping in place before the slab was set).
+
+Must be called from the EDT (see `pysnt.run_on_edt()`).
+
+   **Signature:** ``clearSlab() -> void``
+
+   **Returns:** ``None``
+
 .. method:: enableTracing(manual)
 
    **Signature:** ``enableTracing(boolean) -> void``
@@ -957,7 +978,7 @@ To apply the same color pattern to every group independently, call `setChannelCo
 Typical script usage: 
 ```
 def bvv = Bvv.open(img)
-   bvv.setChannelColors(Color.RED, Color.GREEN, Color.BLUE)
+  bvv.setChannelColors(Color.RED, Color.GREEN, Color.BLUE)
 ```
 
 
@@ -974,7 +995,7 @@ def bvv = Bvv.open(img)
    .. code-block:: java
 
       def bvv = Bvv.open(img)
-         bvv.setChannelColors(Color.RED, Color.GREEN, Color.BLUE)
+        bvv.setChannelColors(Color.RED, Color.GREEN, Color.BLUE)
 
 .. method:: setCurrentTimepoint(timepoint)
 
@@ -1014,6 +1035,17 @@ def bvv = Bvv.open(img)
 
    **Returns:** ``None``
 
+.. method:: setMarkMode(snt, mode)
+
+   **Signature:** ``setMarkMode(SNT, MarkMode) -> void``
+
+   **Parameters:**
+
+   * **snt** (``SNT``)
+   * **mode** (``Any``)
+
+   **Returns:** ``None``
+
 .. method:: setPathOverlayOffset(offsetX, offsetY, offsetZ)
 
    Offsets all paths being rendered. This allows for 'dislodging' paths from their underlying signal without altering their coordinates.
@@ -1037,6 +1069,20 @@ Rendering-only: stored purely in `renderingOptions.pathOffset` and read directly
    **Parameters:**
 
    * **millis** (``int``)
+
+   **Returns:** ``None``
+
+.. method:: setSlab(thickness)
+
+   Restricts rendering to a slab of the specified thickness centered on a position along the current viewing axis. The view is moved so that the slab center is the plane in focus. The viewing axis is the one the view is currently aligned to (Z for the default XY view). Paths are clipped to the slab as well, unless *Slab Paths* was explicitly switched off in the controls. The thickness is clamped to the range allowed by the controls (one voxel to the full extent of the volume).
+
+Must be called from the EDT (see `pysnt.run_on_edt()`). For calibrated volumes this drives the *Slab View* controls, which stay in sync; the center is snapped to the voxel size along the viewing axis.
+
+   **Signature:** ``setSlab(double) -> void``
+
+   **Parameters:**
+
+   * **thickness** (``float``): - slab center along the viewing axis, in calibrated units. NaN keeps the plane currently in focus
 
    **Returns:** ``None``
 
@@ -2737,7 +2783,7 @@ ImgUtils
    **Parameters:**
 
    * **path** (``str``): - the container directory (or its
-   * **spacing** (``List[float]``): , see getLocalOmeZarrDir(java.lang.String))
+   * **spacing** (``List[float]``): , see getLocalOmeZarrDir(String))
    * **unit** (``str``)
 
    **Returns:** (``bool``) true if the metadata was updated
@@ -2751,7 +2797,7 @@ ImgUtils
    **Parameters:**
 
    * **path** (``str``): - the container directory (or its
-   * **unit** (``str``): , see getLocalOmeZarrDir(java.lang.String))
+   * **unit** (``str``): , see getLocalOmeZarrDir(String))
 
    **Returns:** (``bool``) true if the metadata was updated
 
@@ -2785,6 +2831,21 @@ ImpUtils
 
    * **stack** (``Any``)
    * **labels** (``List[Any]``)
+
+   **Returns:** ``None``
+
+.. method:: setCropMetadata(imp, voxelMin, channel, frame)
+
+   Stores where a materialized crop comes from as image properties (see `ImagePlus.setProp(String, String)`), so that the information is saved with the image (e.g., in TIFF files) and can be recovered by `getCropMetadata(ImagePlus)`.
+
+   **Signature:** ``setCropMetadata(ImagePlus, long[], int, int) -> void``
+
+   **Parameters:**
+
+   * **imp** (``Any``): - the crop
+   * **voxelMin** (``List[int]``)
+   * **channel** (``int``)
+   * **frame** (``int``)
 
    **Returns:** ``None``
 
@@ -3326,15 +3387,15 @@ MultiViewer3D
 NeuroMorphoLoader
 -----------------
 
-.. method:: enableSourceVersion(enable)
+.. method:: setVersion(version)
 
-   Enables or disables the use of source version URLs.
+   Sets the version of the SWC files to be retrieved
 
-   **Signature:** ``enableSourceVersion(boolean) -> void``
+   **Signature:** ``setVersion(Version) -> void``
 
    **Parameters:**
 
-   * **enable** (``bool``): - true to enable source version URLs, false otherwise
+   * **version** (``Any``): - the version. Null restores the default (NeuroMorphoLoader.Version.CCF)
 
    **Returns:** ``None``
 
@@ -3928,6 +3989,18 @@ PathAndFillManager
    **Parameters:**
 
    * **trees** (``List[Any]``): - the collection of trees to be added
+
+   **Returns:** ``None``
+
+.. method:: addTreesTaggedByLabel(trees)
+
+   Adds a collection of `Tree`s, tagging the paths of each tree with its label. Equivalent to calling `addTree(Tree, String)` for every tree, but the listeners (e.g., Path Manager) are notified only once
+
+   **Signature:** ``addTreesTaggedByLabel(Collection) -> void``
+
+   **Parameters:**
+
+   * **trees** (``List[Any]``): - the collection of trees to be added. Null and empty trees are skipped
 
    **Returns:** ``None``
 
@@ -4597,13 +4670,9 @@ SNT
 
 .. method:: setChannelAndFrame(channel, frame)
 
-   Sets the channel/frame (1-based, IJ hyperstack convention) to be associated with subsequently traced paths (via `Path.setCTposition(int, int)`), and, for 
-```
-manualTrace(sc.fiji.snt.util.SNTPoint, sc.fiji.snt.util.SNTPoint, sc.fiji.snt.util.PointInImage)
-```
-, with the pixel data A* search reads (see `setImageData(net.imglib2.RandomAccessibleInterval<?>)`).
+   Sets the channel/frame (1-based, IJ hyperstack convention) to be associated with subsequently traced paths (via `Path.setCTposition(int, int)`), and, for `manualTrace(SNTPoint, SNTPoint, PointInImage)`, with the pixel data A* search reads (see `setImageData(RandomAccessibleInterval)`).
 
-Useful alongside `setImageData(net.imglib2.RandomAccessibleInterval<?>)`/`setImageMetadata(int, int, int, double, double, double, java.lang.String)` when pixel data comes from a source with no single, already-loaded multichannel/multi-timepoint array to index into (e.g. each channel of a BigDataViewer/SpimData or N5/Zarr source is its own separate object): callers are responsible for keeping the three in sync when the active channel/timepoint changes.
+Useful alongside `setImageData(RandomAccessibleInterval)`/`setImageMetadata(int, int, int, double, double, double, String)` when pixel data comes from a source with no single, already-loaded multichannel/multi-timepoint array to index into (e.g. each channel of a BigDataViewer/SpimData or N5/Zarr source is its own separate object): callers are responsible for keeping the three in sync when the active channel/timepoint changes.
 
    **Signature:** ``setChannelAndFrame(int, int) -> void``
 
@@ -4722,7 +4791,7 @@ Useful alongside `setImageData(net.imglib2.RandomAccessibleInterval<?>)`/`setIma
 
    Directly sets the image data backing A* search, without requiring an `ImgPlus` wrapper. Useful when pixel data comes from a source whose `RandomAccessibleInterval` is already resolved elsewhere (e.g., a BigDataViewer/SpimData `ImgLoader`, or a BDV/BVV `Source`), and building/discarding a full `ImgPlus` just to satisfy `SNT(ImgPlus)` would be wasteful, or would not preserve lazy/chunked access the way the original object does.
 
-Callers remain responsible for also calling `setImageMetadata(int, int, int, double, double, double, java.lang.String)` (or equivalent) with matching dimensions/calibration; this method does not attempt to infer them from `data`.
+Callers remain responsible for also calling `setImageMetadata(int, int, int, double, double, double, String)` (or equivalent) with matching dimensions/calibration; this method does not attempt to infer them from `data`.
 
 `data`'s pixel type must be a `RealType`; other types (e.g. `ARGBType`) will throw a `ClassCastException` later, e.g., the first time A* search accesses a pixel.
 
@@ -4730,7 +4799,7 @@ Callers remain responsible for also calling `setImageMetadata(int, int, int, dou
 
    **Parameters:**
 
-   * **data** (``Any``): - the (possibly lazily-backed) image data, in the same pixel/voxel grid implied by the dimensions/calibration set via setImageMetadata(int, int, int, double, double, double, java.lang.String)
+   * **data** (``Any``): - the (possibly lazily-backed) image data, in the same pixel/voxel grid implied by the dimensions/calibration set via setImageMetadata(int, int, int, double, double, double, String)
 
    **Returns:** ``None``
 
@@ -4891,7 +4960,7 @@ Callers remain responsible for also calling `setImageMetadata(int, int, int, dou
 
 .. method:: setWorldOriginOffset(xOffset, yOffset, zOffset)
 
-   Sets a rigid world-space origin offset (in calibrated units) to be applied on top of the usual `voxelIndex * spacing` coordinate mapping. Not needed for a normally-loaded `ImgPlus` (its calibration/origin is assumed anchored at world (0,0,0)), but required when pixel data was wired in via `setImageData(net.imglib2.RandomAccessibleInterval<?>)`/`setImageMetadata(int, int, int, double, double, double, java.lang.String)` from a source whose own coordinate frame is *not* anchored at (0,0,0) - e.g. a BigDataViewer/N5 `Source` whose `sourceTransform` carries a translation (see `BigDataLoaderCmd#applyFallbackCalibration`).
+   Sets a rigid world-space origin offset (in calibrated units) to be applied on top of the usual `voxelIndex * spacing` coordinate mapping. Not needed for a normally-loaded `ImgPlus` (its calibration/origin is assumed anchored at world (0,0,0)), but required when pixel data was wired in via `setImageData(RandomAccessibleInterval)`/`setImageMetadata(int, int, int, double, double, double, String)` from a source whose own coordinate frame is *not* anchored at (0,0,0) - e.g. a BigDataViewer/N5 `Source` whose `sourceTransform` carries a translation (see `BigDataLoaderCmd#applyFallbackCalibration`).
 
 This offset is not applied automatically to coordinates read elsewhere in this class (e.g. manual tracing, A* search); callers that produce `Tree`/`Path` results from such a source are responsible for applying it themselves, e.g. via `Tree.translate(double, double, double)`.
 
@@ -5570,6 +5639,18 @@ If the table contains summary statistics, this method removes the summary rows t
 
 SNTUI
 -----
+
+.. method:: setAbortHook(hook)
+
+   Registers (or clears, if null) an action to be run once when the user aborts the current operation (Cancel/Esc), e.g., to stop a long-running computation that is not handled by a `SwingWorker`
+
+   **Signature:** ``setAbortHook(Runnable) -> void``
+
+   **Parameters:**
+
+   * **hook** (``Any``): - the action
+
+   **Returns:** ``None``
 
 .. method:: setBdv(bdv)
 
@@ -7968,4 +8049,4 @@ Viewer3D
 
 ----
 
-*Category index generated on 2026-11-05 07:43:37*
+*Category index generated on 2026-11-29 22:39:43*

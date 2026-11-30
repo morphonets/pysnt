@@ -2,7 +2,7 @@ Filtered Method Index
 ====================
 
 Methods filtered by: category 'I/O Operations'
-Total matching methods: **92**
+Total matching methods: **100**
 
 Matching Methods
 ----------------
@@ -130,7 +130,7 @@ Matching Methods
    * - :meth:`PathAndFillManager.importSWCs`
      - :class:`PathAndFillManager`
      - ``List[Any]``
-     - Imports a group of SWC files (Remote URLs supported).
+     - Same as `importSWCs(Map, ColorRGB)`, but reports progress. UI updates (Path Manager, bounding box) are suppressed while...
    * - :meth:`SNT.initPathsToFill`
      - :class:`SNT`
      - ``None``
@@ -139,6 +139,10 @@ Matching Methods
      - :class:`PlausibilityCalibrator`
      - ``List[str]``
      - No description available
+   * - :meth:`IOUtils.listFiles`
+     - :class:`IOUtils`
+     - ``List[Any]``
+     - Flattens files and directories (searched recursively) into a list of files accepted by a filter. The search stops once...
    * - :meth:`Tree.listFromFile`
      - :class:`Tree`
      - ``List[Any]``
@@ -147,6 +151,14 @@ Matching Methods
      - :class:`ShollTable`
      - ``None``
      - No description available
+   * - :meth:`IOUtils.listReconstructionFiles`
+     - :class:`IOUtils`
+     - ``List[Any]``
+     - Flattens files and directories (searched recursively) into a list of reconstruction files, as defined by...
+   * - :meth:`IOUtils.listTopLevelReconstructionFiles`
+     - :class:`IOUtils`
+     - ``List[Any]``
+     - Lists the reconstruction files at the top level of a folder (not recursive), as defined by `isReconstructionFile(File,...
    * - :meth:`PlausibilityCalibrator.loadBuiltIn`
      - :class:`PlausibilityCalibrator`
      - ``None``
@@ -287,6 +299,10 @@ Matching Methods
      - :class:`PathAndFillManager`
      - ``int``
      - Repairs the paths returned by `getPhantomFittedPaths()` into ordinary, standalone paths: assigns each a fresh, valid...
+   * - :meth:`BigDataUtils.resolvePathToSource`
+     - :class:`BigDataUtils`
+     - ``Any``
+     - Resolves a file path to an `AbstractSpimData` (for `.ims` and `.xml` files), an `BigDataUtils.N5Sources` (for...
    * - :meth:`SomaUtils.roiToSomaPath`
      - :class:`SomaUtils`
      - ``Path``
@@ -339,10 +355,14 @@ Matching Methods
      - :class:`ShollTable`
      - ``bool``
      - No description available
+   * - :meth:`Bdv.saveSnapshot`
+     - :class:`Bdv`
+     - ``bool``
+     - No description available
    * - :meth:`Bvv.saveSnapshot`
      - :class:`Bvv`
      - ``bool``
-     - Saves a snapshot of current scene as a PNG image to the specified path.
+     - No description available
    * - :meth:`Viewer3D.saveSnapshot`
      - :class:`Viewer3D`
      - ``bool``
@@ -359,6 +379,10 @@ Matching Methods
      - :class:`TreeUtils`
      - ``List[Any]``
      - Splits a tree with multiple primary paths into separate trees, one rooted at each primary path.
+   * - :meth:`Tree.streamFromFile`
+     - :class:`Tree`
+     - ``Any``
+     - Lazily reads the reconstructions of a file, a folder, a zip archive (local or remote) or a remote file, one file at a...
    * - :meth:`Bdv.syncPathManagerList`
      - :class:`Bdv`
      - ``bool``
@@ -371,9 +395,17 @@ Matching Methods
      - :class:`Viewer3D`
      - ``bool``
      - (Re)loads the current list of Paths in the Path Manager list.
+   * - :meth:`BigDataUtils.toPathString`
+     - :class:`BigDataUtils`
+     - ``str``
+     - Converts a (possibly user-typed) `File` back to the string form expected by this class's methods (e.g.,...
    * - :meth:`PathAndFillManager.transformPaths`
      - :class:`PathAndFillManager`
      - ``PathAndFillManager``
+     - No description available
+   * - :meth:`BigDataUtils.writeBdvN5Xml`
+     - :class:`BigDataUtils`
+     - ``None``
      - No description available
    * - :meth:`Fill.writeNodesXML`
      - :class:`Fill`
@@ -386,4 +418,4 @@ Matching Methods
 
 ----
 
-*Filtered index generated on 2026-11-05 07:43:37*
+*Filtered index generated on 2026-11-29 22:39:43*

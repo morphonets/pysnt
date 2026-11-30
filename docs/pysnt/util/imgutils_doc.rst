@@ -60,6 +60,15 @@ Methods
 -------
 
 
+Utilities Methods
+~~~~~~~~~~~~~~~~~
+
+
+.. py:method:: copyToMemory(RandomAccessibleInterval)
+
+   Copies a ``RandomAccessibleInterval`` into memory (e.g., to detach it from a lazy or remote source)
+
+
 Getters Methods
 ~~~~~~~~~~~~~~~
 
@@ -181,6 +190,15 @@ Analysis Methods
    Computes an approximate percentile by random sampling.
 
 
+Visualization Methods
+~~~~~~~~~~~~~~~~~~~~~
+
+
+.. py:method:: toFloatView(RandomAccessibleInterval)
+
+   Lazy view of a ``RandomAccessibleInterval`` as 32-bit floats (no pixels are copied)
+
+
 I/O Operations Methods
 ~~~~~~~~~~~~~~~~~~~~~~
 
@@ -204,7 +222,7 @@ I/O Operations Methods
 
 
 
-.. py:method:: saveAsOmeZarr(ImgPlus, File, int, Consumer)
+.. py:method:: saveAsOmeZarr(ImgPlus, File)
 
    Writes an image as a multiscale OME-Zarr (OME-NGFF v0.5, Zarr v3) directory. Level 0 is streamed from ``img`` one slab of Z planes at a time (so every plane is read once), and each coarser level is computed from the previous one, one block at a time, by averaging 2x2x2 neighborhoods. Peak memory is therefore a single slab plus the blocks in flight, regardless of image size. Chunks are zstd-compressed and, for larger levels, grouped into shards (one file per shard)
 
@@ -225,7 +243,7 @@ Other Methods
    Partition the source dimensions into a list of `Interval`s with given dimensions. If the block dimensions are not multiples of the image dimensions, some blocks will have slightly different dimensions.
 
 
-.. py:method:: crop(ImgPlus, long[], long[], boolean)
+.. py:method:: crop(ImgPlus, BoundingBox, double, boolean)
 
    Crop a region from a RandomAccessibleInterval using (x, y, z) pixel coordinates.
 
@@ -293,7 +311,7 @@ Other Methods
 
 .. py:method:: materializeTiled(RandomAccessibleInterval, int)
 
-   Copies a (possibly lazy/remote) view into a local ``CellImg``. Unlike ``materialize(net.imglib2.RandomAccessibleInterval<T>)``, the result is an ``AbstractCellImg``, which is what BVV requires to stream tiles through its GPU cache instead of uploading the whole volume as a single 3D texture. It also avoids the 2^31 elements limit of ``ArrayImg``
+   Copies a (possibly lazy/remote) view into a local ``CellImg``. Unlike ``materialize(RandomAccessibleInterval)``, the result is an ``AbstractCellImg``, which is what BVV requires to stream tiles through its GPU cache instead of uploading the whole volume as a single 3D texture. It also avoids the 2^31 elements limit of ``ArrayImg``
 
 
 .. py:method:: maxDimension(long[])
@@ -415,6 +433,11 @@ Other Methods
 .. py:method:: toUnsignedShortIfFloat(RandomAccessibleInterval)
 
    Returns a 16-bit view of the given RAI if its pixel type is ``FloatType``, normalizing to the given min/max range.
+
+
+.. py:method:: worldToVoxelBounds(BoundingBox, double[], double[])
+
+   Converts a bounding box in calibrated (world) coordinates to voxel indices of a grid defined by its origin and spacing: ``voxel = (world - origin) / spacing``. The lower corner is floored and the upper corner ceiled, so the returned interval always contains the box. The result is not clamped to any image extent.
 
 
 .. py:method:: wrapWithAxes(RandomAccessibleInterval, ImgPlus, String)

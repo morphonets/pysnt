@@ -1,0 +1,788 @@
+{
+  "class_name": "BigDataUtils",
+  "package": "sc.fiji.snt.util",
+  "extracted_at": "2026-11-29T22:33:20.168163",
+  "extractor_version": "2.0.0",
+  "enhancement_timestamp": "2026-11-29T22:39:43.123124",
+  "enhancement_version": "1.0.0",
+  "methods": [
+    {
+      "name": "countSources",
+      "overloads": [
+        {
+          "signature": "countSources(Object) -> int",
+          "params": [
+            {
+              "name": "source",
+              "type": "Any",
+              "java_type": "Object",
+              "description": "- an",
+              "javadoc_name": "source"
+            }
+          ],
+          "return_type": "int",
+          "java_return_type": "int",
+          "return_description": "the number of sources (channels/setups) that displaying it would add, or 0 if unsupported",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: countSources",
+      "javadoc_description": "",
+      "category": "Utilities",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
+      "name": "describe",
+      "overloads": [
+        {
+          "signature": "describe(String) -> DatasetInfo",
+          "params": [
+            {
+              "name": "path",
+              "type": "str",
+              "java_type": "String",
+              "description": "- path or URL of the dataset",
+              "javadoc_name": "path"
+            }
+          ],
+          "return_type": "Any",
+          "java_return_type": "DatasetInfo",
+          "return_description": "the dataset summary",
+          "throws": {
+            "IllegalArgumentException": "- if the dataset cannot be opened or its format is not supported"
+          }
+        }
+      ],
+      "documentation": "Java method: describe",
+      "javadoc_description": "Describes a dataset without reading its pixels: channels, timepoints, chunking and the dimensions and voxel size of each resolution level. Supports N5/OME-Zarr containers (local or remote), Imaris (.ims) and BDV XML datasets, and single-level images (reported as one level).",
+      "category": "Utilities",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
+      "name": "geometryOf",
+      "overloads": [
+        {
+          "signature": "geometryOf(Object) -> Geometry",
+          "params": [
+            {
+              "name": "source",
+              "type": "Any",
+              "java_type": "Object",
+              "description": "- an",
+              "javadoc_name": "source"
+            }
+          ],
+          "return_type": "Any",
+          "java_return_type": "Geometry",
+          "return_description": "the geometry of its first source, or null if it could not be determined",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: geometryOf",
+      "javadoc_description": "",
+      "category": "Utilities",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
+      "name": "hdf5LockingCommand",
+      "overloads": [
+        {
+          "signature": "hdf5LockingCommand() -> String",
+          "params": [],
+          "return_type": "str",
+          "java_return_type": "String",
+          "return_description": "the command",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: hdf5LockingCommand",
+      "javadoc_description": "Returns the single-line command that disables HDF5 file locking on the current platform (to be run in a terminal, before restarting Fiji). Plain ASCII and without quotes, so that it can be pasted in any shell (zsh, bash, Command Prompt) as is",
+      "category": "Utilities",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
+      "name": "hdf5LockingInstructions",
+      "overloads": [
+        {
+          "signature": "hdf5LockingInstructions() -> String",
+          "params": [],
+          "return_type": "str",
+          "java_return_type": "String",
+          "return_description": "a short, platform-specific instruction",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: hdf5LockingInstructions",
+      "javadoc_description": "Describes where `hdf5LockingCommand()` should be run",
+      "category": "Utilities",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
+      "name": "isHdf5LockingFailure",
+      "overloads": [
+        {
+          "signature": "isHdf5LockingFailure(Throwable) -> boolean",
+          "params": [
+            {
+              "name": "t",
+              "type": "Any",
+              "java_type": "Throwable",
+              "description": "- the exception to inspect",
+              "javadoc_name": "t"
+            }
+          ],
+          "return_type": "bool",
+          "java_return_type": "boolean",
+          "return_description": "true if file locking is the reason for the failure",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: isHdf5LockingFailure",
+      "javadoc_description": "Checks if `t`, or any of its causes, is a `BigDataUtils.Hdf5LockingException`",
+      "category": "Getters",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
+      "name": "isRemoteUrl",
+      "overloads": [
+        {
+          "signature": "isRemoteUrl(String) -> boolean",
+          "params": [
+            {
+              "name": "path",
+              "type": "str",
+              "java_type": "String",
+              "description": "",
+              "javadoc_name": "param_0"
+            }
+          ],
+          "return_type": "bool",
+          "java_return_type": "boolean",
+          "return_description": "",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: isRemoteUrl",
+      "javadoc_description": "Whether `path` is a remote URL (e.g. `https://.../dataset.ome.zarr`, `s3://bucket/key`, `gs://bucket/key`) rather than a local filesystem path. Also recognizes the same URLs after their scheme separator has been collapsed from \"://\" to \":/\" by `File`'s own path normalization (see `restoreUrlScheme(String)`) -- this happens whenever a URL is round-tripped through a `File`-typed SciJava parameter, e.g. a user typing a URL into `BigDataLoaderCmd`'s \"Main volume\" field. Neither Windows drive letters (`C:\\...`) nor UNC paths (`\\\\server\\share`) match either form, so local paths are never misidentified",
+      "category": "Getters",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
+      "name": "isSpimDataXml",
+      "overloads": [
+        {
+          "signature": "isSpimDataXml(File) -> boolean",
+          "params": [
+            {
+              "name": "file",
+              "type": "str",
+              "java_type": "File",
+              "description": "- the file to be checked",
+              "javadoc_name": "file"
+            }
+          ],
+          "return_type": "bool",
+          "java_return_type": "boolean",
+          "return_description": "true if the file looks like a BDV XML dataset",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: isSpimDataXml",
+      "javadoc_description": "Checks whether a file is a BigDataViewer dataset descriptor (i.e., its root element is `SpimData`). Only the first few KB of the file are read, so this is safe to call on large files. Does not validate the dataset",
+      "category": "Getters",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
+      "name": "levelOrigin",
+      "overloads": [
+        {
+          "signature": "levelOrigin(Source, int, int) -> double[]",
+          "params": [
+            {
+              "name": "src",
+              "type": "Any",
+              "java_type": "Source",
+              "description": "",
+              "javadoc_name": "param_0"
+            },
+            {
+              "name": "timepoint",
+              "type": "int",
+              "java_type": "int",
+              "description": "",
+              "javadoc_name": "param_1"
+            },
+            {
+              "name": "level",
+              "type": "int",
+              "java_type": "int",
+              "description": "",
+              "javadoc_name": "param_2"
+            }
+          ],
+          "return_type": "List[float]",
+          "java_return_type": "double[]",
+          "return_description": "",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: levelOrigin",
+      "javadoc_description": "World position of voxel (0, 0, 0) of a resolution level of a source",
+      "category": "Utilities",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
+      "name": "lockImarisReads",
+      "overloads": [
+        {
+          "signature": "lockImarisReads(AbstractSpimData) -> AbstractSpimData",
+          "params": [
+            {
+              "name": "spimData",
+              "type": "Any",
+              "java_type": "AbstractSpimData",
+              "description": "- the dataset (typically freshly opened)",
+              "javadoc_name": "spimData"
+            }
+          ],
+          "return_type": "Any",
+          "java_return_type": "AbstractSpimData",
+          "return_description": "`spimData`, for chaining",
+          "throws": {
+            "IllegalArgumentException": "- if the image loader of",
+            "spimData": "cannot open its data"
+          }
+        }
+      ],
+      "documentation": "Java method: lockImarisReads",
+      "javadoc_description": "Serializes all HDF5 reads of an Imaris-backed `spimData`. BDV's `HDF5AccessHack` only synchronizes its byte reads: the short and float reads share a mutable hyperslab selection, so concurrent cell loads (e.g., a parallel crop copy plus viewer fetcher threads) can return cells holding data from the wrong chunk. The loader opens lazily and captures its array loader when an image is first requested, so this must be called before any image is obtained from `spimData`. Does nothing for other loaders, and leaves `spimData` untouched if reflection fails",
+      "category": "Utilities",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
+      "name": "openChannel",
+      "overloads": [
+        {
+          "signature": "openChannel(String, int, int) -> ChannelData",
+          "params": [
+            {
+              "name": "path",
+              "type": "str",
+              "java_type": "String",
+              "description": "- path or URL of the dataset",
+              "javadoc_name": "path"
+            },
+            {
+              "name": "channelIdx",
+              "type": "int",
+              "java_type": "int",
+              "description": "",
+              "javadoc_name": "param_1"
+            },
+            {
+              "name": "timepoint",
+              "type": "int",
+              "java_type": "int",
+              "description": "",
+              "javadoc_name": "param_2"
+            }
+          ],
+          "return_type": "Any",
+          "java_return_type": "ChannelData",
+          "return_description": "the channel, with the voxel size of the requested level",
+          "throws": {
+            "IOException": "- if the dataset cannot be opened"
+          }
+        },
+        {
+          "signature": "openChannel(String, int, int, int) -> ChannelData",
+          "params": [
+            {
+              "name": "path",
+              "type": "str",
+              "java_type": "String",
+              "description": "",
+              "javadoc_name": null
+            },
+            {
+              "name": "channelIdx",
+              "type": "int",
+              "java_type": "int",
+              "description": "",
+              "javadoc_name": null
+            },
+            {
+              "name": "timepoint",
+              "type": "int",
+              "java_type": "int",
+              "description": "",
+              "javadoc_name": null
+            },
+            {
+              "name": "level",
+              "type": "int",
+              "java_type": "int",
+              "description": "",
+              "javadoc_name": null
+            }
+          ],
+          "return_type": "Any",
+          "java_return_type": "ChannelData",
+          "return_description": "",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: openChannel",
+      "javadoc_description": "Opens one channel of a dataset at the specified resolution level. See `openChannel(String, int, int)`.",
+      "category": "Utilities",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
+      "name": "patchImsXml",
+      "overloads": [
+        {
+          "signature": "patchImsXml(String, String) -> void",
+          "params": [
+            {
+              "name": "xmlPath",
+              "type": "str",
+              "java_type": "String",
+              "description": "- path to the XML sidecar",
+              "javadoc_name": "xmlPath"
+            },
+            {
+              "name": "base",
+              "type": "str",
+              "java_type": "String",
+              "description": "",
+              "javadoc_name": "param_1"
+            }
+          ],
+          "return_type": "None",
+          "java_return_type": "void",
+          "return_description": "",
+          "throws": {
+            "IOException": "- if the file cannot be read or written"
+          }
+        }
+      ],
+      "documentation": "Java method: patchImsXml",
+      "javadoc_description": "Patches an IMS XML sidecar file, replacing all `\"(name not specified)\"` placeholders with sequential channel names derived from the base name.",
+      "category": "Utilities",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
+      "name": "resolveN5Selection",
+      "overloads": [
+        {
+          "signature": "resolveN5Selection(DataSelection, String) -> N5Sources",
+          "params": [
+            {
+              "name": "selection",
+              "type": "Any",
+              "java_type": "DataSelection",
+              "description": "- the user's dataset selection",
+              "javadoc_name": "selection"
+            },
+            {
+              "name": "name",
+              "type": "str",
+              "java_type": "String",
+              "description": "",
+              "javadoc_name": "param_1"
+            }
+          ],
+          "return_type": "Any",
+          "java_return_type": "N5Sources",
+          "return_description": "the resolved sources",
+          "throws": {
+            "IllegalArgumentException": "- if no displayable sources are found"
+          }
+        }
+      ],
+      "documentation": "Java method: resolveN5Selection",
+      "javadoc_description": "Builds `BigDataUtils.N5Sources` from a user-made `DataSelection` (e.g. from an interactive `DatasetSelectorDialog`), reusing the same source-building logic as the automatic discovery in `resolvePathToSource(String)`. Intended as a fallback UI for containers whose structure `resolvePathToSource(String)` could not resolve on its own.",
+      "category": "Utilities",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
+      "name": "resolvePathToSource",
+      "overloads": [
+        {
+          "signature": "resolvePathToSource(String) -> Object",
+          "params": [
+            {
+              "name": "filePathOrUrl",
+              "type": "str",
+              "java_type": "String",
+              "description": "- path or URL to the image file",
+              "javadoc_name": "filePathOrUrl"
+            }
+          ],
+          "return_type": "Any",
+          "java_return_type": "Object",
+          "return_description": "an `AbstractSpimData`, `BigDataUtils.N5Sources`, or `ImgPlus`",
+          "throws": {
+            "IllegalArgumentException": "- if the file cannot be opened"
+          }
+        }
+      ],
+      "documentation": "Java method: resolvePathToSource",
+      "javadoc_description": "Resolves a file path to an `AbstractSpimData` (for `.ims` and `.xml` files), an `BigDataUtils.N5Sources` (for `.n5`/`.zarr` containers), or an `ImgPlus` (fallback).",
+      "category": "I/O Operations",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
+      "name": "restoreUrlScheme",
+      "overloads": [
+        {
+          "signature": "restoreUrlScheme(String) -> String",
+          "params": [
+            {
+              "name": "url",
+              "type": "str",
+              "java_type": "String",
+              "description": "",
+              "javadoc_name": "param_0"
+            }
+          ],
+          "return_type": "str",
+          "java_return_type": "String",
+          "return_description": "",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: restoreUrlScheme",
+      "javadoc_description": "Restores a URL's \"://\" scheme separator if `File`'s path normalization collapsed it to a single slash (see `isRemoteUrl(String)`). A no-op if the separator is already intact.",
+      "category": "Utilities",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
+      "name": "similar",
+      "overloads": [
+        {
+          "signature": "similar(double, double) -> boolean",
+          "params": [
+            {
+              "name": "a",
+              "type": "float",
+              "java_type": "double",
+              "description": "",
+              "javadoc_name": "param_0"
+            },
+            {
+              "name": "b",
+              "type": "float",
+              "java_type": "double",
+              "description": "",
+              "javadoc_name": "param_1"
+            }
+          ],
+          "return_type": "bool",
+          "java_return_type": "boolean",
+          "return_description": "true if the values differ by no more than 0.1% of the largest one",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: similar",
+      "javadoc_description": "Compares two calibration values.",
+      "category": "Utilities",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
+      "name": "toPathString",
+      "overloads": [
+        {
+          "signature": "toPathString(File) -> String",
+          "params": [
+            {
+              "name": "f",
+              "type": "str",
+              "java_type": "File",
+              "description": "- the file (local path or URL)",
+              "javadoc_name": "f"
+            }
+          ],
+          "return_type": "str",
+          "java_return_type": "String",
+          "return_description": "the absolute path of a local file, or the (repaired) URL of a remote one. Null if `f` is null",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: toPathString",
+      "javadoc_description": "Converts a (possibly user-typed) `File` back to the string form expected by this class's methods (e.g., `describe(String)`, `openChannel(String, int, int)` and `resolvePathToSource(String)`). Intended for SciJava `File` parameters (e.g., `#@File(style=\"both\", persist=false)`) that accept both local paths and remote URLs. `File#getAbsolutePath()` mangles remote URLs (e.g., `https://.../dataset.ome.zarr`) by prepending the current working directory, since a URL scheme is not a recognized absolute-path prefix. Even `File#getPath()` is not a clean escape hatch: by the time the typed text becomes a `File`, its constructor has already collapsed the \"://\" of the URL to \":/\" (consecutive slashes are merged), which is repaired by `restoreUrlScheme(String)`.",
+      "category": "I/O Operations",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
+      "name": "transformScale",
+      "overloads": [
+        {
+          "signature": "transformScale(Source, int, int) -> double[]",
+          "params": [
+            {
+              "name": "src",
+              "type": "Any",
+              "java_type": "Source",
+              "description": "- the source",
+              "javadoc_name": "src"
+            },
+            {
+              "name": "timepoint",
+              "type": "int",
+              "java_type": "int",
+              "description": "",
+              "javadoc_name": "param_1"
+            },
+            {
+              "name": "level",
+              "type": "int",
+              "java_type": "int",
+              "description": "",
+              "javadoc_name": "param_2"
+            }
+          ],
+          "return_type": "List[float]",
+          "java_return_type": "double[]",
+          "return_description": "the scale of {x, y, z}, in world units per voxel",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: transformScale",
+      "javadoc_description": "Scale of the transform of a resolution level of a source, per axis: the length of each column of the source-to-world matrix (rotation/shear independent).",
+      "category": "Utilities",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
+      "name": "writeBdvN5Xml",
+      "overloads": [
+        {
+          "signature": "writeBdvN5Xml(File, String, long[][], double[], String, int, String) -> void",
+          "params": [
+            {
+              "name": "xmlFile",
+              "type": "str",
+              "java_type": "File",
+              "description": "",
+              "javadoc_name": "param_0"
+            },
+            {
+              "name": "n5DirName",
+              "type": "str",
+              "java_type": "String",
+              "description": "",
+              "javadoc_name": "param_1"
+            },
+            {
+              "name": "levelDims",
+              "type": "List[List[int]]",
+              "java_type": "long[][]",
+              "description": "",
+              "javadoc_name": "param_2"
+            },
+            {
+              "name": "voxelSize",
+              "type": "List[float]",
+              "java_type": "double[]",
+              "description": "",
+              "javadoc_name": "param_3"
+            },
+            {
+              "name": "unit",
+              "type": "str",
+              "java_type": "String",
+              "description": "",
+              "javadoc_name": "param_4"
+            },
+            {
+              "name": "nTimepoints",
+              "type": "int",
+              "java_type": "int",
+              "description": "",
+              "javadoc_name": "param_5"
+            },
+            {
+              "name": "setupName",
+              "type": "str",
+              "java_type": "String",
+              "description": "",
+              "javadoc_name": "param_6"
+            }
+          ],
+          "return_type": "None",
+          "java_return_type": "void",
+          "return_description": "",
+          "throws": {
+            "IOException": ""
+          }
+        },
+        {
+          "signature": "writeBdvN5Xml(File, String, long[][], double[], String, int, String, int) -> void",
+          "params": [
+            {
+              "name": "xmlFile",
+              "type": "str",
+              "java_type": "File",
+              "description": "",
+              "javadoc_name": null
+            },
+            {
+              "name": "n5DirName",
+              "type": "str",
+              "java_type": "String",
+              "description": "",
+              "javadoc_name": null
+            },
+            {
+              "name": "levelDims",
+              "type": "List[List[int]]",
+              "java_type": "long[][]",
+              "description": "",
+              "javadoc_name": null
+            },
+            {
+              "name": "voxelSize",
+              "type": "List[float]",
+              "java_type": "double[]",
+              "description": "",
+              "javadoc_name": null
+            },
+            {
+              "name": "unit",
+              "type": "str",
+              "java_type": "String",
+              "description": "",
+              "javadoc_name": null
+            },
+            {
+              "name": "nTimepoints",
+              "type": "int",
+              "java_type": "int",
+              "description": "",
+              "javadoc_name": null
+            },
+            {
+              "name": "setupName",
+              "type": "str",
+              "java_type": "String",
+              "description": "",
+              "javadoc_name": null
+            },
+            {
+              "name": "nChannels",
+              "type": "int",
+              "java_type": "int",
+              "description": "",
+              "javadoc_name": null
+            }
+          ],
+          "return_type": "None",
+          "java_return_type": "void",
+          "return_description": "",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: writeBdvN5Xml",
+      "javadoc_description": "",
+      "category": "I/O Operations",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    }
+  ],
+  "fields": [],
+  "constructors": [],
+  "javadoc_description": "Utilities for opening and describing big data (out-of-core) datasets: N5 and OME-Zarr containers (local, HTTP(S) or S3), BigDataViewer XML/HDF5 and Imaris files, and regular images, as `SourceAndConverter`s, `AbstractSpimData` or `ImgPlus`. These are the sources displayed by `Bvv` and `Bdv`, e.g., in SNT Stream.",
+  "inheritance": {
+    "extends": [
+      "Object"
+    ],
+    "implements": []
+  },
+  "nested_classes": [
+    "BigDataUtils.CalibratedSource",
+    "BigDataUtils.ChannelData",
+    "BigDataUtils.DatasetInfo",
+    "BigDataUtils.Geometry",
+    "BigDataUtils.Hdf5LockingException",
+    "BigDataUtils.LevelInfo",
+    "BigDataUtils.N5Sources"
+  ],
+  "deprecated": false,
+  "since_version": null,
+  "see_also": [
+    "Object"
+  ],
+  "enhancement_metadata": {
+    "matching_statistics": {
+      "total_javadoc_methods": 21,
+      "total_json_methods": 19,
+      "total_matches": 21,
+      "exact_matches": 21,
+      "signature_matches": 0,
+      "fuzzy_matches": 0,
+      "name_only_matches": 0,
+      "unmatched_javadoc": 0,
+      "unmatched_json": -2,
+      "match_percentage": 100.0
+    },
+    "unmatched_javadoc_methods": 0,
+    "unmatched_json_methods": 0,
+    "enhancement_quality_score": 1.0
+  }
+}

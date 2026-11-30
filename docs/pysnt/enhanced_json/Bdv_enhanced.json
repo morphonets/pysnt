@@ -1,9 +1,9 @@
 {
   "class_name": "Bdv",
   "package": "sc.fiji.snt.viewer",
-  "extracted_at": "2026-11-02T00:24:01.584008",
+  "extracted_at": "2026-11-29T22:33:20.160228",
   "extractor_version": "2.0.0",
-  "enhancement_timestamp": "2026-11-05T07:43:36.759194",
+  "enhancement_timestamp": "2026-11-29T22:39:43.072152",
   "enhancement_version": "1.0.0",
   "methods": [
     {
@@ -209,6 +209,26 @@
       "documentation": "Java method: enableTracing",
       "javadoc_description": "",
       "category": "Setters",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
+      "name": "ensureActiveSourceSynced",
+      "overloads": [
+        {
+          "signature": "ensureActiveSourceSynced() -> void",
+          "params": [],
+          "return_type": "None",
+          "java_return_type": "void",
+          "return_description": "",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: ensureActiveSourceSynced",
+      "javadoc_description": "",
+      "category": "Utilities",
       "deprecated": false,
       "since_version": null,
       "see_also": [],
@@ -558,6 +578,34 @@
       "examples": []
     },
     {
+      "name": "getMarkMode",
+      "overloads": [
+        {
+          "signature": "getMarkMode(SNT) -> MarkMode",
+          "params": [
+            {
+              "name": "snt",
+              "type": "SNT",
+              "java_type": "SNT",
+              "description": "",
+              "javadoc_name": null
+            }
+          ],
+          "return_type": "Any",
+          "java_return_type": "MarkMode",
+          "return_description": "",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: getMarkMode",
+      "javadoc_description": "",
+      "category": "Getters",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
       "name": "getMarkerManager",
       "overloads": [
         {
@@ -746,8 +794,44 @@
       "examples": []
     },
     {
+      "name": "getSourceCount",
+      "overloads": [
+        {
+          "signature": "getSourceCount() -> int",
+          "params": [],
+          "return_type": "int",
+          "java_return_type": "int",
+          "return_description": "",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: getSourceCount",
+      "javadoc_description": "",
+      "category": "Getters",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
       "name": "getSourceData",
       "overloads": [
+        {
+          "signature": "getSourceData(int) -> RandomAccessibleInterval",
+          "params": [
+            {
+              "name": "index",
+              "type": "int",
+              "java_type": "int",
+              "description": "",
+              "javadoc_name": null
+            }
+          ],
+          "return_type": "Any",
+          "java_return_type": "RandomAccessibleInterval",
+          "return_description": "",
+          "throws": {}
+        },
         {
           "signature": "getSourceData(int, int) -> RandomAccessibleInterval",
           "params": [
@@ -773,6 +857,34 @@
         }
       ],
       "documentation": "Java method: getSourceData",
+      "javadoc_description": "",
+      "category": "Getters",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
+      "name": "getSourceLevels",
+      "overloads": [
+        {
+          "signature": "getSourceLevels(int) -> List",
+          "params": [
+            {
+              "name": "index",
+              "type": "int",
+              "java_type": "int",
+              "description": "",
+              "javadoc_name": null
+            }
+          ],
+          "return_type": "List[Any]",
+          "java_return_type": "List",
+          "return_description": "",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: getSourceLevels",
       "javadoc_description": "",
       "category": "Getters",
       "deprecated": false,
@@ -821,6 +933,48 @@
         }
       ],
       "documentation": "Java method: getSourcePaths",
+      "javadoc_description": "",
+      "category": "Getters",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
+      "name": "getSourcesAsImg",
+      "overloads": [
+        {
+          "signature": "getSourcesAsImg(boolean, double[], String) -> ImgPlus",
+          "params": [
+            {
+              "name": "includeTime",
+              "type": "bool",
+              "java_type": "boolean",
+              "description": "",
+              "javadoc_name": null
+            },
+            {
+              "name": "spacing",
+              "type": "List[float]",
+              "java_type": "double[]",
+              "description": "",
+              "javadoc_name": null
+            },
+            {
+              "name": "unit",
+              "type": "str",
+              "java_type": "String",
+              "description": "",
+              "javadoc_name": null
+            }
+          ],
+          "return_type": "Any",
+          "java_return_type": "ImgPlus",
+          "return_description": "",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: getSourcesAsImg",
       "javadoc_description": "",
       "category": "Getters",
       "deprecated": false,
@@ -1091,6 +1245,34 @@
       "examples": []
     },
     {
+      "name": "notePicked",
+      "overloads": [
+        {
+          "signature": "notePicked(boolean) -> void",
+          "params": [
+            {
+              "name": "bookmark",
+              "type": "bool",
+              "java_type": "boolean",
+              "description": "",
+              "javadoc_name": null
+            }
+          ],
+          "return_type": "None",
+          "java_return_type": "void",
+          "return_description": "",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: notePicked",
+      "javadoc_description": "",
+      "category": "Utilities",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
       "name": "onSntActiveNodeChanged",
       "overloads": [
         {
@@ -1246,22 +1428,22 @@
               "name": "keyframes",
               "type": "List[Any]",
               "java_type": "List",
-              "description": "",
-              "javadoc_name": null
+              "description": "- an",
+              "javadoc_name": "source"
             },
             {
               "name": "from",
               "type": "int",
               "java_type": "int",
-              "description": "",
-              "javadoc_name": null
+              "description": "or a BigDataUtils.N5Sources instance",
+              "javadoc_name": "AbstractSpimData"
             },
             {
               "name": "to",
               "type": "int",
               "java_type": "int",
               "description": "",
-              "javadoc_name": null
+              "javadoc_name": "BigDataUtils.N5Sources"
             }
           ],
           "return_type": "None",
@@ -1271,7 +1453,7 @@
         }
       ],
       "documentation": "Java method: playback",
-      "javadoc_description": "",
+      "javadoc_description": "Description copied from class: `AbstractBigViewer`",
       "category": "Utilities",
       "deprecated": false,
       "since_version": null,
@@ -1564,6 +1746,34 @@
       "examples": []
     },
     {
+      "name": "saveSnapshot",
+      "overloads": [
+        {
+          "signature": "saveSnapshot(String) -> boolean",
+          "params": [
+            {
+              "name": "filePath",
+              "type": "str",
+              "java_type": "String",
+              "description": "",
+              "javadoc_name": null
+            }
+          ],
+          "return_type": "bool",
+          "java_return_type": "boolean",
+          "return_description": "",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: saveSnapshot",
+      "javadoc_description": "",
+      "category": "I/O Operations",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
       "name": "setCalibration",
       "overloads": [
         {
@@ -1648,6 +1858,41 @@
       ],
       "documentation": "Java method: setDisplayRadii",
       "javadoc_description": "Switches between frustum (radius-based) and centerline rendering. Invalidates the overlay cache and requests a repaint.",
+      "category": "Setters",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
+      "name": "setMarkMode",
+      "overloads": [
+        {
+          "signature": "setMarkMode(SNT, MarkMode) -> void",
+          "params": [
+            {
+              "name": "snt",
+              "type": "SNT",
+              "java_type": "SNT",
+              "description": "",
+              "javadoc_name": null
+            },
+            {
+              "name": "mode",
+              "type": "Any",
+              "java_type": "MarkMode",
+              "description": "",
+              "javadoc_name": null
+            }
+          ],
+          "return_type": "None",
+          "java_return_type": "void",
+          "return_description": "",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: setMarkMode",
+      "javadoc_description": "",
       "category": "Setters",
       "deprecated": false,
       "since_version": null,
@@ -1925,7 +2170,7 @@
         }
       ],
       "documentation": "Java method: show",
-      "javadoc_description": "Opens sources loaded from an N5 or OME-Zarr container (see `SpimDataUtils.resolvePathToSource(String)`). Unlike `show(AbstractSpimData)`, there is no BDV-XML descriptor or `AbstractSpimData` involved: sources are built directly from the container's own N5/OME-NGFF metadata via `n5-viewer_fiji`.",
+      "javadoc_description": "Opens sources loaded from an N5 or OME-Zarr container (see `BigDataUtils.resolvePathToSource(String)`). Unlike `show(AbstractSpimData)`, there is no BDV-XML descriptor or `AbstractSpimData` involved: sources are built directly from the container's own N5/OME-NGFF metadata via `n5-viewer_fiji`.",
       "category": "Utilities",
       "deprecated": false,
       "since_version": null,
@@ -2061,6 +2306,26 @@
       "examples": []
     },
     {
+      "name": "snapshot",
+      "overloads": [
+        {
+          "signature": "snapshot() -> ImagePlus",
+          "params": [],
+          "return_type": "Any",
+          "java_return_type": "ImagePlus",
+          "return_description": "the bitmap image of the current scene, or `null` if the viewer is not initialized",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: snapshot",
+      "javadoc_description": "Retrieves the current scene as an image.",
+      "category": "Utilities",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
       "name": "stopPlayback",
       "overloads": [
         {
@@ -2073,6 +2338,26 @@
         }
       ],
       "documentation": "Java method: stopPlayback",
+      "javadoc_description": "",
+      "category": "Utilities",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
+      "name": "suspendTracing",
+      "overloads": [
+        {
+          "signature": "suspendTracing() -> Runnable",
+          "params": [],
+          "return_type": "Any",
+          "java_return_type": "Runnable",
+          "return_description": "",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: suspendTracing",
       "javadoc_description": "",
       "category": "Utilities",
       "deprecated": false,
@@ -2252,37 +2537,45 @@
       "documentation": "Constructors of Bdv"
     }
   ],
-  "javadoc_description": "SNT's BigDataViewer-based 2D slice viewer.\n\nComplements `Bvv` for images where orthographic 2D slice navigation is preferable over GPU volume rendering. Because BDV uses orthographic projection, cursor coordinates returned by `AbstractViewerPanel.getGlobalMouseCoordinates(net.imglib2.RealPositionable)` are unambiguous at the current slice depth, making marker placement more accurate than in BVV.\n\nThis class extends `AbstractBigViewer` and shares tree management, calibration, and bookmark infrastructure with `Bvv`.\n\nPath and annotation overlays reuse `Bvv.PathOverlay` and `Bvv.AnnotationOverlay` via the `BigViewerPanel` adapter, with `dCam = Double.MAX_VALUE` so the perspective factor evaluates to 1.0 (orthographic rendering, no foreshortening).\n\nUsage (scripting) \n```\nbdv = new Bdv()\n bdv.show(imp)\n bdv.addTree(tree)\n bdv.getMarkerManager().toggleViewerPanel()\n```\n",
+  "javadoc_description": "SNT's BigDataViewer-based 2D slice viewer.\n\nComplements `Bvv` for images where orthographic 2D slice navigation is preferable over GPU volume rendering. Because BDV uses orthographic projection, cursor coordinates returned by `AbstractViewerPanel.getGlobalMouseCoordinates(RealPositionable)` are unambiguous at the current slice depth, making marker placement more accurate than in BVV.\n\nThis class extends `AbstractBigViewer` and shares tree management, calibration, and bookmark infrastructure with `Bvv`.\n\nPath and annotation overlays reuse `Bvv.PathOverlay` and `Bvv.AnnotationOverlay` via the `BigViewerPanel` adapter, with `dCam = Double.MAX_VALUE` so the perspective factor evaluates to 1.0 (orthographic rendering, no foreshortening).\n\nUsage (scripting) \n```\nbdv = new Bdv()\n bdv.show(imp)\n bdv.addTree(tree)\n bdv.getMarkerManager().toggleViewerPanel()\n```\n",
   "inheritance": {
     "extends": [
       "AbstractBigViewer"
     ],
     "implements": []
   },
-  "nested_classes": [],
+  "nested_classes": [
+    "AbstractBigViewer.AbstractTracer",
+    "AbstractBigViewer.Actions",
+    "AbstractBigViewer.AnnotationOverlay",
+    "AbstractBigViewer.BrightnessScope",
+    "AbstractBigViewer.MarkMode",
+    "AbstractBigViewer.PathRenderingOptions",
+    "AbstractBigViewer.RecenterStrategy"
+  ],
   "deprecated": false,
   "since_version": null,
   "see_also": [
-    "Bvv",
-    "AbstractBigViewer.resyncCalibrationFromActiveSource()",
     "SNT.flushSecondaryData()",
+    "AbstractBigViewer.resyncCalibrationFromActiveSource()",
+    "Bvv",
     "AbstractBigViewer"
   ],
   "enhancement_metadata": {
     "matching_statistics": {
-      "total_javadoc_methods": 55,
-      "total_json_methods": 83,
-      "total_matches": 50,
-      "exact_matches": 39,
-      "signature_matches": 11,
+      "total_javadoc_methods": 57,
+      "total_json_methods": 93,
+      "total_matches": 52,
+      "exact_matches": 40,
+      "signature_matches": 12,
       "fuzzy_matches": 0,
       "name_only_matches": 0,
       "unmatched_javadoc": 5,
-      "unmatched_json": 33,
-      "match_percentage": 90.9
+      "unmatched_json": 41,
+      "match_percentage": 91.2
     },
     "unmatched_javadoc_methods": 5,
-    "unmatched_json_methods": 44,
+    "unmatched_json_methods": 52,
     "enhancement_quality_score": 1.0
   }
 }

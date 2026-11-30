@@ -3,7 +3,7 @@ Analysis Methods
 
 Methods that perform calculations, measurements, or statistical analysis.
 
-Total methods in this category: **36**
+Total methods in this category: **37**
 
 .. contents:: Classes in this Category
    :local:
@@ -395,6 +395,18 @@ SNT
    **Returns:** ``Any``
 
 
+SNTService
+----------
+
+.. method:: newMeasureUI()
+
+   Instantiates a new Measurements dialog (not yet displayed) for the specified trees.
+
+   **Signature:** ``newMeasureUI() -> MeasureUI``
+
+   **Returns:** ``Any``
+
+
 SomaUtils
 ---------
 
@@ -552,4 +564,4 @@ Tubeness
 
 ----
 
-*Category index generated on 2026-11-05 07:43:37*
+*Category index generated on 2026-11-29 22:39:43*

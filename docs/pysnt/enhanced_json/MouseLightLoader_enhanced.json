@@ -1,9 +1,9 @@
 {
   "class_name": "MouseLightLoader",
   "package": "sc.fiji.snt.io",
-  "extracted_at": "2026-11-02T00:24:01.647065",
+  "extracted_at": "2026-11-29T22:33:20.247324",
   "extractor_version": "2.0.0",
-  "enhancement_timestamp": "2026-11-05T07:43:36.755408",
+  "enhancement_timestamp": "2026-11-29T22:39:43.068756",
   "enhancement_version": "1.0.0",
   "methods": [
     {
@@ -36,8 +36,8 @@
               "name": "jsonFile",
               "type": "str",
               "java_type": "File",
-              "description": "",
-              "javadoc_name": "param_0"
+              "description": "- the JSON file to be parsed",
+              "javadoc_name": "jsonFile"
             },
             {
               "name": "compartment",
@@ -49,9 +49,9 @@
           ],
           "return_type": "Dict[str, Any]",
           "java_return_type": "Map",
-          "return_description": "",
+          "return_description": "the map containing the reconstruction nodes as `SWCPoint`s",
           "throws": {
-            "org.json.JSONException": ""
+            "org.json.JSONException": "- if file is malformed"
           }
         },
         {
@@ -79,11 +79,13 @@
         }
       ],
       "documentation": "Java method: extractNodes",
-      "javadoc_description": "",
+      "javadoc_description": "Extracts reconstruction(s) from a JSON file.",
       "category": "Utilities",
       "deprecated": false,
       "since_version": null,
-      "see_also": [],
+      "see_also": [
+        "extractTrees(File, String)"
+      ],
       "examples": []
     },
     {
@@ -424,6 +426,80 @@
       "examples": []
     },
     {
+      "name": "getTrees",
+      "overloads": [
+        {
+          "signature": "getTrees(Collection, String) -> List",
+          "params": [
+            {
+              "name": "ids",
+              "type": "List[Any]",
+              "java_type": "Collection",
+              "description": "- the neuron ids (e.g., \"AA0001\")",
+              "javadoc_name": "ids"
+            },
+            {
+              "name": "compartment",
+              "type": "str",
+              "java_type": "String",
+              "description": "",
+              "javadoc_name": "param_1"
+            }
+          ],
+          "return_type": "List[Any]",
+          "java_return_type": "List",
+          "return_description": "the trees, in the order of `ids`. Neurons that could not be retrieved are represented by an empty Tree",
+          "throws": {}
+        },
+        {
+          "signature": "getTrees(Collection, String, ProgressListener, BooleanSupplier) -> List",
+          "params": [
+            {
+              "name": "ids",
+              "type": "List[Any]",
+              "java_type": "Collection",
+              "description": "",
+              "javadoc_name": null
+            },
+            {
+              "name": "compartment",
+              "type": "str",
+              "java_type": "String",
+              "description": "",
+              "javadoc_name": null
+            },
+            {
+              "name": "progress",
+              "type": "Any",
+              "java_type": "ProgressListener",
+              "description": "",
+              "javadoc_name": null
+            },
+            {
+              "name": "cancelled",
+              "type": "Any",
+              "java_type": "BooleanSupplier",
+              "description": "",
+              "javadoc_name": null
+            }
+          ],
+          "return_type": "List[Any]",
+          "java_return_type": "List",
+          "return_description": "",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: getTrees",
+      "javadoc_description": "Retrieves multiple neurons concurrently, reporting progress.",
+      "category": "Getters",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [
+        "getTrees(Collection, String)"
+      ],
+      "examples": []
+    },
+    {
       "name": "idExists",
       "overloads": [
         {
@@ -602,25 +678,27 @@
   "deprecated": false,
   "since_version": null,
   "see_also": [
-    "extractTrees(File, String)",
+    "getTrees(Collection, String)",
     "Constant Field Values",
+    "saveAsJSON(String)",
     "Object",
-    "saveAsJSON(String)"
+    "extractTrees(File, String)",
+    "getTree(String, ColorRGB)"
   ],
   "enhancement_metadata": {
     "matching_statistics": {
-      "total_javadoc_methods": 26,
-      "total_json_methods": 19,
-      "total_matches": 25,
-      "exact_matches": 25,
+      "total_javadoc_methods": 28,
+      "total_json_methods": 20,
+      "total_matches": 26,
+      "exact_matches": 26,
       "signature_matches": 0,
       "fuzzy_matches": 0,
       "name_only_matches": 0,
-      "unmatched_javadoc": 1,
+      "unmatched_javadoc": 2,
       "unmatched_json": -6,
-      "match_percentage": 96.2
+      "match_percentage": 92.9
     },
-    "unmatched_javadoc_methods": 1,
+    "unmatched_javadoc_methods": 2,
     "unmatched_json_methods": 0,
     "enhancement_quality_score": 1.0
   }

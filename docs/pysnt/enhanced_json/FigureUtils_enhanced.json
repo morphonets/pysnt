@@ -1,0 +1,164 @@
+{
+  "class_name": "FigureUtils",
+  "package": "sc.fiji.snt.viewer",
+  "extracted_at": "2026-11-29T22:33:20.204972",
+  "extractor_version": "2.0.0",
+  "enhancement_timestamp": "2026-11-29T22:39:43.052048",
+  "enhancement_version": "1.0.0",
+  "methods": [
+    {
+      "name": "montage",
+      "overloads": [
+        {
+          "signature": "montage(Collection, String, boolean) -> Object",
+          "params": [
+            {
+              "name": "renderingTrees",
+              "type": "List[Any]",
+              "java_type": "Collection",
+              "description": "- the (already transformed) trees to be rendered",
+              "javadoc_name": "renderingTrees"
+            },
+            {
+              "name": "renderOptions",
+              "type": "str",
+              "java_type": "String",
+              "description": "",
+              "javadoc_name": "param_1"
+            },
+            {
+              "name": "display",
+              "type": "bool",
+              "java_type": "boolean",
+              "description": "",
+              "javadoc_name": "param_2"
+            }
+          ],
+          "return_type": "Any",
+          "java_return_type": "Object",
+          "return_description": "an `ImagePlus`, `MultiViewer2D` or `MultiViewer3D`",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: montage",
+      "javadoc_description": "Renders trees in a multi-panel montage (1 cell/pane). Trees are used as is, i.e., no transformations are applied (see `render(Collection, String)` for a version that handles transformation flags).",
+      "category": "Utilities",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
+      "name": "render",
+      "overloads": [
+        {
+          "signature": "render(Collection, String) -> Object",
+          "params": [
+            {
+              "name": "trees",
+              "type": "List[Any]",
+              "java_type": "Collection",
+              "description": "- the collection of trees to be rendered",
+              "javadoc_name": "trees"
+            },
+            {
+              "name": "renderOptions",
+              "type": "str",
+              "java_type": "String",
+              "description": "",
+              "javadoc_name": "param_1"
+            }
+          ],
+          "return_type": "Any",
+          "java_return_type": "Object",
+          "return_description": "a reference to the viewer. Either an `ImagePlus`, `Viewer2D`, `Viewer3D`, `MultiViewer2D` or `MultiViewer3D`",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: render",
+      "javadoc_description": "Convenience method to quickly display a collection of `Tree`s",
+      "category": "Utilities",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [
+        "Tree.transform(Collection, String, boolean)"
+      ],
+      "examples": []
+    },
+    {
+      "name": "singleScene",
+      "overloads": [
+        {
+          "signature": "singleScene(Collection, String, boolean) -> Object",
+          "params": [
+            {
+              "name": "renderingTrees",
+              "type": "List[Any]",
+              "java_type": "Collection",
+              "description": "- the (already transformed) trees to be rendered",
+              "javadoc_name": "renderingTrees"
+            },
+            {
+              "name": "renderOptions",
+              "type": "str",
+              "java_type": "String",
+              "description": "",
+              "javadoc_name": "param_1"
+            },
+            {
+              "name": "display",
+              "type": "bool",
+              "java_type": "boolean",
+              "description": "",
+              "javadoc_name": "param_2"
+            }
+          ],
+          "return_type": "Any",
+          "java_return_type": "Object",
+          "return_description": "an `ImagePlus`, `Viewer2D` or `Viewer3D`",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: singleScene",
+      "javadoc_description": "Renders trees in a single scene. Trees are used as is, i.e., no transformations are applied (see `render(Collection, String)` for a version that handles transformation flags).",
+      "category": "Utilities",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    }
+  ],
+  "fields": [],
+  "constructors": [],
+  "javadoc_description": "Convenience entry point for rendering collections of `Tree`s as figures, in 2D (raster or vector) or interactive 3D, as a single scene or as a multi-panel montage. Programmatic counterpart of the \"Create Figure...\" command.",
+  "inheritance": {
+    "extends": [
+      "Object"
+    ],
+    "implements": []
+  },
+  "nested_classes": [],
+  "deprecated": false,
+  "since_version": null,
+  "see_also": [
+    "Object",
+    "Tree.transform(Collection, String, boolean)"
+  ],
+  "enhancement_metadata": {
+    "matching_statistics": {
+      "total_javadoc_methods": 3,
+      "total_json_methods": 3,
+      "total_matches": 3,
+      "exact_matches": 3,
+      "signature_matches": 0,
+      "fuzzy_matches": 0,
+      "name_only_matches": 0,
+      "unmatched_javadoc": 0,
+      "unmatched_json": 0,
+      "match_percentage": 100.0
+    },
+    "unmatched_javadoc_methods": 0,
+    "unmatched_json_methods": 0,
+    "enhancement_quality_score": 1.0
+  }
+}

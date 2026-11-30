@@ -1,9 +1,9 @@
 {
   "class_name": "PathFitter",
   "package": "sc.fiji.snt",
-  "extracted_at": "2026-11-02T00:24:01.671306",
+  "extracted_at": "2026-11-29T22:33:20.279156",
   "extractor_version": "2.0.0",
-  "enhancement_timestamp": "2026-11-05T07:43:36.774429",
+  "enhancement_timestamp": "2026-11-29T22:39:43.086153",
   "enhancement_version": "1.0.0",
   "methods": [
     {
@@ -440,7 +440,7 @@
       "documentation": "Constructors of PathFitter"
     }
   ],
-  "javadoc_description": "Class for fitting circular cross-sections around existing nodes of a `Path` in order to compute radii (node thickness) and midpoint refinement of existing coordinates. Thread Safety: When fitting multiple paths in parallel: 1. Call call() in parallel (thread-safe) 2. Call applyFit() sequentially (modifies path hierarchy)\n\nExample: \n```\nList<PathFitter> fitters = paths.stream()\n     .map(p -> new PathFitter(img, p))\n     .collect(Collectors.toList());\n <p>\n // Parallel fitting\n fitters.parallelStream().forEach(PathFitter::call);\n <p>\n // Sequential application\n fitters.forEach(PathFitter::applyFit);\n```\n",
+  "javadoc_description": "Class for fitting circular cross-sections around existing nodes of a `Path` in order to compute radii (node thickness) and midpoint refinement of existing coordinates. Thread Safety: When fitting multiple paths in parallel: 1. Call call() in parallel (thread-safe) 2. Call applyFit() sequentially (modifies path hierarchy)\n\nExample: \n```\nList<PathFitter> fitters = paths.stream()\n    .map(p -> new PathFitter(img, p))\n    .collect(Collectors.toList());\n<p>\n// Parallel fitting\nfitters.parallelStream().forEach(PathFitter::call);\n<p>\n// Sequential application\nfitters.forEach(PathFitter::applyFit);\n```\n",
   "inheritance": {
     "extends": [
       "Object",
@@ -456,12 +456,12 @@
   "deprecated": false,
   "since_version": null,
   "see_also": [
-    "Callable",
-    "Constant Field Values",
+    "Path",
     "applyFit()",
+    "Constant Field Values",
     "setScope(int)",
     "Object",
-    "Path"
+    "Callable"
   ],
   "enhancement_metadata": {
     "matching_statistics": {

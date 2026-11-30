@@ -1,9 +1,9 @@
 {
   "class_name": "Bvv",
   "package": "sc.fiji.snt.viewer",
-  "extracted_at": "2026-11-02T00:24:01.595406",
+  "extracted_at": "2026-11-29T22:33:20.176332",
   "extractor_version": "2.0.0",
-  "enhancement_timestamp": "2026-11-05T07:43:36.817499",
+  "enhancement_timestamp": "2026-11-29T22:39:43.124392",
   "enhancement_version": "1.0.0",
   "methods": [
     {
@@ -167,6 +167,26 @@
       "examples": []
     },
     {
+      "name": "clearSlab",
+      "overloads": [
+        {
+          "signature": "clearSlab() -> void",
+          "params": [],
+          "return_type": "None",
+          "java_return_type": "void",
+          "return_description": "",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: clearSlab",
+      "javadoc_description": "Removes the slab set by `setSlab(double)` (restoring the camera clipping in place before the slab was set).\n\nMust be called from the EDT (see `pysnt.run_on_edt()`).",
+      "category": "Setters",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
       "name": "dispose",
       "overloads": [
         {
@@ -215,6 +235,26 @@
       "examples": []
     },
     {
+      "name": "ensureActiveSourceSynced",
+      "overloads": [
+        {
+          "signature": "ensureActiveSourceSynced() -> void",
+          "params": [],
+          "return_type": "None",
+          "java_return_type": "void",
+          "return_description": "",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: ensureActiveSourceSynced",
+      "javadoc_description": "",
+      "category": "Utilities",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
       "name": "findCenterRay",
       "overloads": [
         {
@@ -247,7 +287,7 @@
         }
       ],
       "documentation": "Java method: findClickRay",
-      "javadoc_description": "Returns the world-space endpoints of the perspective ray through the current mouse cursor position: result[0] = near-clip world point, result[1] = far-clip world point. Returns null if the mouse is outside the display or the viewer is not initialized.\n\nThe ray correctly accounts for BVV's perspective projection (`pf = dCam/(dCam+viewerZ)`), giving a well-defined 3D ray for every screen pixel regardless of where the volume's focal plane sits. Use this instead of `getGlobalMouseCoordinates(net.imglib2.RealPoint)` when the Z coordinate of the picked point is important (e.g. landmark placement).",
+      "javadoc_description": "Returns the world-space endpoints of the perspective ray through the current mouse cursor position: result[0] = near-clip world point, result[1] = far-clip world point. Returns null if the mouse is outside the display or the viewer is not initialized.\n\nThe ray correctly accounts for BVV's perspective projection (`pf = dCam/(dCam+viewerZ)`), giving a well-defined 3D ray for every screen pixel regardless of where the volume's focal plane sits. Use this instead of `getGlobalMouseCoordinates(RealPoint)` when the Z coordinate of the picked point is important (e.g. landmark placement).",
       "category": "Utilities",
       "deprecated": false,
       "since_version": null,
@@ -618,6 +658,34 @@
       "examples": []
     },
     {
+      "name": "getMarkMode",
+      "overloads": [
+        {
+          "signature": "getMarkMode(SNT) -> MarkMode",
+          "params": [
+            {
+              "name": "snt",
+              "type": "SNT",
+              "java_type": "SNT",
+              "description": "",
+              "javadoc_name": null
+            }
+          ],
+          "return_type": "Any",
+          "java_return_type": "MarkMode",
+          "return_description": "",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: getMarkMode",
+      "javadoc_description": "",
+      "category": "Getters",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
       "name": "getMarkerManager",
       "overloads": [
         {
@@ -846,8 +914,84 @@
       "examples": []
     },
     {
+      "name": "getSlab",
+      "overloads": [
+        {
+          "signature": "getSlab() -> double[]",
+          "params": [],
+          "return_type": "List[float]",
+          "java_return_type": "double[]",
+          "return_description": "the slab bounds {min, max} along the viewing axis, in calibrated units, or null if no slab is active",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: getSlab",
+      "javadoc_description": "Gets the slab set by `setSlab(double)`.",
+      "category": "Getters",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
+      "name": "getSlabAxis",
+      "overloads": [
+        {
+          "signature": "getSlabAxis() -> int",
+          "params": [],
+          "return_type": "int",
+          "java_return_type": "int",
+          "return_description": "0 (X), 1 (Y) or 2 (Z), or -1 if the view is not aligned to one of the canonical planes (XY, XZ or ZY)",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: getSlabAxis",
+      "javadoc_description": "Gets the world axis currently aligned with the viewing (depth) direction, i.e., the axis along which `getSlab()` bounds are expressed.",
+      "category": "Getters",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
+      "name": "getSourceCount",
+      "overloads": [
+        {
+          "signature": "getSourceCount() -> int",
+          "params": [],
+          "return_type": "int",
+          "java_return_type": "int",
+          "return_description": "",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: getSourceCount",
+      "javadoc_description": "",
+      "category": "Getters",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
       "name": "getSourceData",
       "overloads": [
+        {
+          "signature": "getSourceData(int) -> RandomAccessibleInterval",
+          "params": [
+            {
+              "name": "index",
+              "type": "int",
+              "java_type": "int",
+              "description": "",
+              "javadoc_name": null
+            }
+          ],
+          "return_type": "Any",
+          "java_return_type": "RandomAccessibleInterval",
+          "return_description": "",
+          "throws": {}
+        },
         {
           "signature": "getSourceData(int, int) -> RandomAccessibleInterval",
           "params": [
@@ -873,6 +1017,34 @@
         }
       ],
       "documentation": "Java method: getSourceData",
+      "javadoc_description": "",
+      "category": "Getters",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
+      "name": "getSourceLevels",
+      "overloads": [
+        {
+          "signature": "getSourceLevels(int) -> List",
+          "params": [
+            {
+              "name": "index",
+              "type": "int",
+              "java_type": "int",
+              "description": "",
+              "javadoc_name": null
+            }
+          ],
+          "return_type": "List[Any]",
+          "java_return_type": "List",
+          "return_description": "",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: getSourceLevels",
       "javadoc_description": "",
       "category": "Getters",
       "deprecated": false,
@@ -921,6 +1093,48 @@
         }
       ],
       "documentation": "Java method: getSourcePaths",
+      "javadoc_description": "",
+      "category": "Getters",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
+      "name": "getSourcesAsImg",
+      "overloads": [
+        {
+          "signature": "getSourcesAsImg(boolean, double[], String) -> ImgPlus",
+          "params": [
+            {
+              "name": "includeTime",
+              "type": "bool",
+              "java_type": "boolean",
+              "description": "",
+              "javadoc_name": null
+            },
+            {
+              "name": "spacing",
+              "type": "List[float]",
+              "java_type": "double[]",
+              "description": "",
+              "javadoc_name": null
+            },
+            {
+              "name": "unit",
+              "type": "str",
+              "java_type": "String",
+              "description": "",
+              "javadoc_name": null
+            }
+          ],
+          "return_type": "Any",
+          "java_return_type": "ImgPlus",
+          "return_description": "",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: getSourcesAsImg",
       "javadoc_description": "",
       "category": "Getters",
       "deprecated": false,
@@ -1211,6 +1425,34 @@
       "examples": []
     },
     {
+      "name": "notePicked",
+      "overloads": [
+        {
+          "signature": "notePicked(boolean) -> void",
+          "params": [
+            {
+              "name": "bookmark",
+              "type": "bool",
+              "java_type": "boolean",
+              "description": "",
+              "javadoc_name": null
+            }
+          ],
+          "return_type": "None",
+          "java_return_type": "void",
+          "return_description": "",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: notePicked",
+      "javadoc_description": "",
+      "category": "Utilities",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
       "name": "onSntActiveNodeChanged",
       "overloads": [
         {
@@ -1495,22 +1737,22 @@
               "name": "keyframes",
               "type": "List[Any]",
               "java_type": "List",
-              "description": "",
-              "javadoc_name": null
+              "description": "- an",
+              "javadoc_name": "source"
             },
             {
               "name": "from",
               "type": "int",
               "java_type": "int",
-              "description": "",
-              "javadoc_name": null
+              "description": "or a BigDataUtils.N5Sources instance",
+              "javadoc_name": "AbstractSpimData"
             },
             {
               "name": "to",
               "type": "int",
               "java_type": "int",
               "description": "",
-              "javadoc_name": null
+              "javadoc_name": "BigDataUtils.N5Sources"
             }
           ],
           "return_type": "None",
@@ -1520,7 +1762,7 @@
         }
       ],
       "documentation": "Java method: playback",
-      "javadoc_description": "",
+      "javadoc_description": "Description copied from class: `AbstractBigViewer`",
       "category": "Utilities",
       "deprecated": false,
       "since_version": null,
@@ -1822,18 +2064,18 @@
               "name": "filePath",
               "type": "str",
               "java_type": "String",
-              "description": "- the absolute path of the destination file",
-              "javadoc_name": "filePath"
+              "description": "",
+              "javadoc_name": null
             }
           ],
           "return_type": "bool",
           "java_return_type": "boolean",
-          "return_description": "true, if file was successfully saved",
+          "return_description": "",
           "throws": {}
         }
       ],
       "documentation": "Java method: saveSnapshot",
-      "javadoc_description": "Saves a snapshot of current scene as a PNG image to the specified path.",
+      "javadoc_description": "",
       "category": "I/O Operations",
       "deprecated": false,
       "since_version": null,
@@ -1935,13 +2177,13 @@
         }
       ],
       "documentation": "Java method: setChannelColors",
-      "javadoc_description": "Sets per-channel colors across all source groups, assigning colors sequentially by global channel order across all groups. For example, with two 3-channel images and colors [R, G, B, C, M, Y], image 1 gets R/G/B and image 2 gets C/M/Y. With a single multichannel image or a dataset where each setup is its own group (e.g. IMS), colors are assigned one-to-one in load order.\n\nTo apply the same color pattern to every group independently, call `setChannelColors(BvvMultiSource, Color...)` per group.\n\nTypical script usage: \n```\ndef bvv = Bvv.open(img)\n   bvv.setChannelColors(Color.RED, Color.GREEN, Color.BLUE)\n```\n",
+      "javadoc_description": "Sets per-channel colors across all source groups, assigning colors sequentially by global channel order across all groups. For example, with two 3-channel images and colors [R, G, B, C, M, Y], image 1 gets R/G/B and image 2 gets C/M/Y. With a single multichannel image or a dataset where each setup is its own group (e.g. IMS), colors are assigned one-to-one in load order.\n\nTo apply the same color pattern to every group independently, call `setChannelColors(BvvMultiSource, Color...)` per group.\n\nTypical script usage: \n```\ndef bvv = Bvv.open(img)\n  bvv.setChannelColors(Color.RED, Color.GREEN, Color.BLUE)\n```\n",
       "category": "Setters",
       "deprecated": false,
       "since_version": null,
       "see_also": [],
       "examples": [
-        "def bvv = Bvv.open(img)\n   bvv.setChannelColors(Color.RED, Color.GREEN, Color.BLUE)"
+        "def bvv = Bvv.open(img)\n  bvv.setChannelColors(Color.RED, Color.GREEN, Color.BLUE)"
       ]
     },
     {
@@ -2043,6 +2285,41 @@
       "examples": []
     },
     {
+      "name": "setMarkMode",
+      "overloads": [
+        {
+          "signature": "setMarkMode(SNT, MarkMode) -> void",
+          "params": [
+            {
+              "name": "snt",
+              "type": "SNT",
+              "java_type": "SNT",
+              "description": "",
+              "javadoc_name": null
+            },
+            {
+              "name": "mode",
+              "type": "Any",
+              "java_type": "MarkMode",
+              "description": "",
+              "javadoc_name": null
+            }
+          ],
+          "return_type": "None",
+          "java_return_type": "void",
+          "return_description": "",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: setMarkMode",
+      "javadoc_description": "",
+      "category": "Setters",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
       "name": "setPathOverlayOffset",
       "overloads": [
         {
@@ -2110,6 +2387,61 @@
       "deprecated": false,
       "since_version": null,
       "see_also": [],
+      "examples": []
+    },
+    {
+      "name": "setSlab",
+      "overloads": [
+        {
+          "signature": "setSlab(double) -> void",
+          "params": [
+            {
+              "name": "thickness",
+              "type": "float",
+              "java_type": "double",
+              "description": "- slab center along the viewing axis, in calibrated units. NaN keeps the plane currently in focus",
+              "javadoc_name": "center"
+            }
+          ],
+          "return_type": "None",
+          "java_return_type": "void",
+          "return_description": "",
+          "throws": {
+            "IllegalStateException": "- if the view is not aligned to a canonical plane (XY, XZ or ZY)"
+          }
+        },
+        {
+          "signature": "setSlab(double, double) -> void",
+          "params": [
+            {
+              "name": "center",
+              "type": "float",
+              "java_type": "double",
+              "description": "",
+              "javadoc_name": null
+            },
+            {
+              "name": "thickness",
+              "type": "float",
+              "java_type": "double",
+              "description": "",
+              "javadoc_name": null
+            }
+          ],
+          "return_type": "None",
+          "java_return_type": "void",
+          "return_description": "",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: setSlab",
+      "javadoc_description": "Restricts rendering to a slab of the specified thickness centered on a position along the current viewing axis. The view is moved so that the slab center is the plane in focus. The viewing axis is the one the view is currently aligned to (Z for the default XY view). Paths are clipped to the slab as well, unless *Slab Paths* was explicitly switched off in the controls. The thickness is clamped to the range allowed by the controls (one voxel to the full extent of the volume).\n\nMust be called from the EDT (see `pysnt.run_on_edt()`). For calibrated volumes this drives the *Slab View* controls, which stay in sync; the center is snapped to the voxel size along the viewing axis.",
+      "category": "Setters",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [
+        "clearSlab()"
+      ],
       "examples": []
     },
     {
@@ -2530,6 +2862,26 @@
       "examples": []
     },
     {
+      "name": "suspendTracing",
+      "overloads": [
+        {
+          "signature": "suspendTracing() -> Runnable",
+          "params": [],
+          "return_type": "Any",
+          "java_return_type": "Runnable",
+          "return_description": "",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: suspendTracing",
+      "javadoc_description": "",
+      "category": "Utilities",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
       "name": "syncOverlays",
       "overloads": [
         {
@@ -2714,26 +3066,27 @@
   "deprecated": false,
   "since_version": null,
   "see_also": [
+    "AbstractBigViewer",
+    "setChannelColors(Color...)",
     "AbstractBigViewer.resyncCalibrationFromActiveSource()",
     "SNT.flushSecondaryData()",
-    "setChannelColors(Color...)",
-    "AbstractBigViewer"
+    "clearSlab()"
   ],
   "enhancement_metadata": {
     "matching_statistics": {
-      "total_javadoc_methods": 85,
-      "total_json_methods": 94,
-      "total_matches": 80,
-      "exact_matches": 65,
-      "signature_matches": 15,
+      "total_javadoc_methods": 90,
+      "total_json_methods": 106,
+      "total_matches": 85,
+      "exact_matches": 69,
+      "signature_matches": 16,
       "fuzzy_matches": 0,
       "name_only_matches": 0,
       "unmatched_javadoc": 5,
-      "unmatched_json": 14,
-      "match_percentage": 94.1
+      "unmatched_json": 21,
+      "match_percentage": 94.4
     },
     "unmatched_javadoc_methods": 5,
-    "unmatched_json_methods": 40,
+    "unmatched_json_methods": 48,
     "enhancement_quality_score": 1.0
   }
 }

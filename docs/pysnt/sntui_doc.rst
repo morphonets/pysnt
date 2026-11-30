@@ -168,6 +168,11 @@ Getters Methods
    
 
 
+.. py:method:: isBusy()
+
+   Assesses whether SNT is in the middle of an operation that importing data (e.g., through drag-and-drop) could corrupt: an unfinished path, a search, editing, a running command, etc. Unlike ``isReady()``, an unfinished path counts as busy even in states that mask it (e.g., Stream mode reports idle while a path is in progress), and the visibility of the dialog is not considered.
+
+
 .. py:method:: isOtherBigViewerEditing(AbstractBigViewer)
 
    
@@ -180,6 +185,11 @@ Getters Methods
 
 Setters Methods
 ~~~~~~~~~~~~~~~
+
+
+.. py:method:: setAbortHook(Runnable)
+
+   Registers (or clears, if null) an action to be run once when the user aborts the current operation (Cancel/Esc), e.g., to stop a long-running computation that is not handled by a ``SwingWorker``
 
 
 .. py:method:: setBdv(Bdv)
@@ -226,6 +236,11 @@ Visualization Methods
    Closes any tethered ``Bvv``/``Bdv`` viewer(s), if open. Unlike ``resetUI()``, this does not touch the loaded image or paths: closing a big-viewer *window* isn't data loss the way clearing paths is (the underlying ``PathAndFillManager`` is untouched), so this needs no confirmation and is safe to call unconditionally - e.g. from ``DemoRunner`` before loading a new demo, so a viewer left over from a previous one is never silently orphaned (see ``AbstractBigViewer``/``setBvvOnEDT``'s ``windowClosing`` handler for what "orphaned" means here).
 
 
+.. py:method:: materializeRegionInViewer(Runnable)
+
+   Same as ``materializeRegionInViewer(Runnable)``
+
+
 .. py:method:: showMessage(String, String)
 
    
@@ -234,6 +249,11 @@ Visualization Methods
 .. py:method:: showStatus(String, boolean)
 
    Updates the status bar.
+
+
+.. py:method:: traceRegionInViewer()
+
+   Selects a region in the active BDV/BVV viewer, materializes it, and opens the prompt for automated tracing of the resulting image (Stream mode only)
 
 
 Other Methods
@@ -285,15 +305,14 @@ Other Methods
    Registers (or clears, if ``worker`` is ``null``) the ``SwingWorker`` currently executing a long-running ``CommonDynamicCmd``. Unlike commands launched via ``DynamicCmdRunner``, these keep running on their own background thread long after the initiating dialog has closed and ``currentState`` has reverted to whatever it was before the dialog opened, so they cannot rely on the switch inside ``abortCurrentOperation()``. Cancellation is not forcible: the running code must itself poll ``Thread.isInterrupted()`` (see ``AbstractGWDTTracer``'s hot loops) for this to have any effect.
 
 
+.. py:method:: runAutotracingWithConfig(boolean, AutoTraceConfig, boolean)
+
+   Opens the prompt of the (intensity) auto-tracer pre-populated with a learned configuration, replacing any such prompt that is already open
+
+
 .. py:method:: runAutotracingWizard()
 
-   Launches the autotracing wizard for the active image.
-
-   The tracer implementation is selected based on image type:
-
-   - **Binary images** : ``BinaryTracerCmd`` (topology-based skeletonization)
-
-   - **Grayscale images** : ``GWDTTracerCmd`` (intensity-weighted distance transform)
+   Same as ``runAutotracingWizard()``
 
 
 .. py:method:: runCommand(String)

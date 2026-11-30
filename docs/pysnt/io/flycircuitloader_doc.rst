@@ -79,6 +79,11 @@ Getters Methods
    Gets the collection of Paths for the specified cell ID
 
 
+.. py:method:: getTrees(Collection, int, ProgressListener, BooleanSupplier)
+
+   
+
+
 .. py:method:: isDatabaseAvailable()
 
    Checks whether a connection to the FlyCircuit database can be established.

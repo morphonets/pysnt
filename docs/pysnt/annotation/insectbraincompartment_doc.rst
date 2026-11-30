@@ -53,7 +53,7 @@
 
 **Package:** ``sc.fiji.snt.annotation``
 
-Returns the compartment's acronym.
+Character constant representing any hemisphere (null character)
 
 
 Methods

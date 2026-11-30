@@ -3,7 +3,7 @@ Getters Methods
 
 Methods that retrieve values or properties from objects.
 
-Total methods in this category: **1370**
+Total methods in this category: **1405**
 
 .. contents:: Classes in this Category
    :local:
@@ -687,6 +687,16 @@ Bdv
 
    **Returns:** ``Bdv``
 
+.. method:: getMarkMode(snt)
+
+   **Signature:** ``getMarkMode(SNT) -> MarkMode``
+
+   **Parameters:**
+
+   * **snt** (``SNT``)
+
+   **Returns:** ``Any``
+
 .. method:: getMarkerManager()
 
    Description copied from class: `AbstractBigViewer`
@@ -751,16 +761,31 @@ Bdv
 
    **Returns:** ``SNTPoint``
 
-.. method:: getSourceData(sourceIndex, level)
+.. method:: getSourceCount()
 
-   **Signature:** ``getSourceData(int, int) -> RandomAccessibleInterval``
+   **Signature:** ``getSourceCount() -> int``
+
+   **Returns:** ``int``
+
+.. method:: getSourceData(index)
+
+   **Signature:** ``getSourceData(int) -> RandomAccessibleInterval``
 
    **Parameters:**
 
-   * **sourceIndex** (``int``)
-   * **level** (``int``)
+   * **index** (``int``)
 
    **Returns:** ``Any``
+
+.. method:: getSourceLevels(index)
+
+   **Signature:** ``getSourceLevels(int) -> List``
+
+   **Parameters:**
+
+   * **index** (``int``)
+
+   **Returns:** ``List[Any]``
 
 .. method:: getSourceName(sourceIndex)
 
@@ -779,6 +804,18 @@ Bdv
    **Signature:** ``getSourcePaths() -> List``
 
    **Returns:** ``List[Any]``
+
+.. method:: getSourcesAsImg(includeTime, spacing, unit)
+
+   **Signature:** ``getSourcesAsImg(boolean, double[], String) -> ImgPlus``
+
+   **Parameters:**
+
+   * **includeTime** (``bool``)
+   * **spacing** (``List[float]``)
+   * **unit** (``str``)
+
+   **Returns:** ``Any``
 
 .. method:: getViewerCanvas()
 
@@ -1021,6 +1058,46 @@ BiSearchNode
    **Signature:** ``hashCode() -> int``
 
    **Returns:** ``int``
+
+
+BigDataUtils
+------------
+
+.. method:: isHdf5LockingFailure(t)
+
+   Checks if `t`, or any of its causes, is a `BigDataUtils.Hdf5LockingException`
+
+   **Signature:** ``isHdf5LockingFailure(Throwable) -> boolean``
+
+   **Parameters:**
+
+   * **t** (``Any``): - the exception to inspect
+
+   **Returns:** (``bool``) true if file locking is the reason for the failure
+
+.. method:: isRemoteUrl(path)
+
+   Whether `path` is a remote URL (e.g. `https://.../dataset.ome.zarr`, `s3://bucket/key`, `gs://bucket/key`) rather than a local filesystem path. Also recognizes the same URLs after their scheme separator has been collapsed from "://" to ":/" by `File`'s own path normalization (see `restoreUrlScheme(String)`) -- this happens whenever a URL is round-tripped through a `File`-typed SciJava parameter, e.g. a user typing a URL into `BigDataLoaderCmd`'s "Main volume" field. Neither Windows drive letters (`C:\...`) nor UNC paths (`\\server\share`) match either form, so local paths are never misidentified
+
+   **Signature:** ``isRemoteUrl(String) -> boolean``
+
+   **Parameters:**
+
+   * **path** (``str``)
+
+   **Returns:** ``bool``
+
+.. method:: isSpimDataXml(file)
+
+   Checks whether a file is a BigDataViewer dataset descriptor (i.e., its root element is `SpimData`). Only the first few KB of the file are read, so this is safe to call on large files. Does not validate the dataset
+
+   **Signature:** ``isSpimDataXml(File) -> boolean``
+
+   **Parameters:**
+
+   * **file** (``str``): - the file to be checked
+
+   **Returns:** (``bool``) true if the file looks like a BDV XML dataset
 
 
 BinaryTracer
@@ -1326,6 +1403,16 @@ Bvv
 
    **Returns:** (``Bvv``) the last initialised Bvv, or `null`
 
+.. method:: getMarkMode(snt)
+
+   **Signature:** ``getMarkMode(SNT) -> MarkMode``
+
+   **Parameters:**
+
+   * **snt** (``SNT``)
+
+   **Returns:** ``Any``
+
 .. method:: getMarkerManager()
 
    Description copied from class: `AbstractBigViewer`
@@ -1408,16 +1495,47 @@ Bvv
 
    **Returns:** (``SNTPoint``) the world-space scene center, or `null` if the viewport has not yet been realized
 
-.. method:: getSourceData(sourceIndex, level)
+.. method:: getSlab()
 
-   **Signature:** ``getSourceData(int, int) -> RandomAccessibleInterval``
+   Gets the slab set by `setSlab(double)`.
+
+   **Signature:** ``getSlab() -> double[]``
+
+   **Returns:** (``List[float]``) the slab bounds {min, max} along the viewing axis, in calibrated units, or null if no slab is active
+
+.. method:: getSlabAxis()
+
+   Gets the world axis currently aligned with the viewing (depth) direction, i.e., the axis along which `getSlab()` bounds are expressed.
+
+   **Signature:** ``getSlabAxis() -> int``
+
+   **Returns:** (``int``) 0 (X), 1 (Y) or 2 (Z), or -1 if the view is not aligned to one of the canonical planes (XY, XZ or ZY)
+
+.. method:: getSourceCount()
+
+   **Signature:** ``getSourceCount() -> int``
+
+   **Returns:** ``int``
+
+.. method:: getSourceData(index)
+
+   **Signature:** ``getSourceData(int) -> RandomAccessibleInterval``
 
    **Parameters:**
 
-   * **sourceIndex** (``int``)
-   * **level** (``int``)
+   * **index** (``int``)
 
    **Returns:** ``Any``
+
+.. method:: getSourceLevels(index)
+
+   **Signature:** ``getSourceLevels(int) -> List``
+
+   **Parameters:**
+
+   * **index** (``int``)
+
+   **Returns:** ``List[Any]``
 
 .. method:: getSourceName(sourceIndex)
 
@@ -1436,6 +1554,18 @@ Bvv
    **Signature:** ``getSourcePaths() -> List``
 
    **Returns:** ``List[Any]``
+
+.. method:: getSourcesAsImg(includeTime, spacing, unit)
+
+   **Signature:** ``getSourcesAsImg(boolean, double[], String) -> ImgPlus``
+
+   **Parameters:**
+
+   * **includeTime** (``bool``)
+   * **spacing** (``List[float]``)
+   * **unit** (``str``)
+
+   **Returns:** ``Any``
 
 .. method:: getViewer()
 
@@ -2467,6 +2597,19 @@ FlyCircuitLoader
 
    **Returns:** (``Tree``) the data for the specified cell as a `Tree`, or null if data could not be retrieved
 
+.. method:: getTrees(cellIds, nThreads, progress, cancelled)
+
+   **Signature:** ``getTrees(Collection, int, ProgressListener, BooleanSupplier) -> List``
+
+   **Parameters:**
+
+   * **cellIds** (``List[Any]``)
+   * **nThreads** (``int``)
+   * **progress** (``Any``)
+   * **cancelled** (``Any``)
+
+   **Returns:** ``List[Any]``
+
 .. method:: isDatabaseAvailable()
 
    Checks whether a connection to the FlyCircuit database can be established.
@@ -2852,13 +2995,57 @@ GrowthAnalyzer
 IOUtils
 -------
 
+.. method:: getImageExtensions()
+
+   Returns the extensions (lower case, without the leading period) of the core image formats. See `IOUtils.FileType.IMAGE`
+
+   **Signature:** ``getImageExtensions() -> String[]``
+
+   **Returns:** (``List[str]``) a new array of extensions
+
 .. method:: getReconstructionExtensions()
 
-   Returns the extensions (lower case, without the leading period) of the supported reconstruction formats that can be identified by name alone, i.e., not including Neurolucida .xml files
+   Returns the extensions (lower case, without the leading period) of the supported reconstruction formats, optionally including "xml". Neurolucida files cannot be told apart from other XML files by name, so "xml" is only suitable for, e.g., file choosers, with files being validated afterwards (see `isReconstructionFile(File, boolean)`)
 
    **Signature:** ``getReconstructionExtensions() -> String[]``
 
-   **Returns:** (``List[str]``) a new array of extensions, e.g., "swc", "traces", etc.
+   **Returns:** ``List[str]``
+
+.. method:: getType(file)
+
+   Classifies a file from its name alone (case-insensitive). The file is not accessed
+
+   **Signature:** ``getType(File) -> FileType``
+
+   **Parameters:**
+
+   * **file** (``str``): - the file name or path (leading folders are ignored). Null allowed
+
+   **Returns:** (``Any``) the type of the file, `IOUtils.FileType.UNKNOWN` if it is not recognized
+
+.. method:: isImageFile(file)
+
+   Checks if a file is a core image, based on its extension only. See `IOUtils.FileType.IMAGE`
+
+   **Signature:** ``isImageFile(File) -> boolean``
+
+   **Parameters:**
+
+   * **file** (``str``): - the file to be tested
+
+   **Returns:** (``bool``) true if the extension is that of a core image format
+
+.. method:: isReconstructionEntry(entryName)
+
+   Whether a zip entry may be a reconstruction file: by name, and not hidden/macOS resource-fork debris
+
+   **Signature:** ``isReconstructionEntry(String) -> boolean``
+
+   **Parameters:**
+
+   * **entryName** (``str``)
+
+   **Returns:** ``bool``
 
 .. method:: isReconstructionFile(file)
 
@@ -2871,6 +3058,30 @@ IOUtils
    * **file** (``str``): - the file to be tested
 
    **Returns:** (``bool``) true if the file is a supported reconstruction file
+
+.. method:: isReconstructionZip(zip)
+
+   Checks if a zip archive holds reconstruction files (and no ROIs). See `sniffZip(File, int)`
+
+   **Signature:** ``isReconstructionZip(File) -> boolean``
+
+   **Parameters:**
+
+   * **zip** (``str``): - the archive
+
+   **Returns:** (``bool``) true if the first entries of the archive include reconstruction files
+
+.. method:: isSWCEntry(entryName)
+
+   Whether a zip entry is a SWC file: by name, and not hidden/macOS resource-fork debris
+
+   **Signature:** ``isSWCEntry(String) -> boolean``
+
+   **Parameters:**
+
+   * **entryName** (``str``)
+
+   **Returns:** ``bool``
 
 .. method:: isSWCFile(file)
 
@@ -3245,6 +3456,18 @@ ImpUtils
    * **channel** (``int``)
 
    **Returns:** (``Any``) the channel's ImageStack (shared pixel data)
+
+.. method:: getCropMetadata(imp)
+
+   Retrieves the metadata stored by `setCropMetadata(ImagePlus, long[], int, int)`.
+
+   **Signature:** ``getCropMetadata(ImagePlus) -> CropMetadata``
+
+   **Parameters:**
+
+   * **imp** (``Any``): - the image
+
+   **Returns:** (``Any``) the metadata, or null if the image has none (or it could not be parsed)
 
 .. method:: getCurrentImage()
 
@@ -3954,6 +4177,19 @@ MouseLightLoader
 
    **Returns:** (``Tree``) the neuron as a `Tree`, or null if data could not be retrieved
 
+.. method:: getTrees(ids, compartment)
+
+   Retrieves multiple neurons concurrently, reporting progress.
+
+   **Signature:** ``getTrees(Collection, String) -> List``
+
+   **Parameters:**
+
+   * **ids** (``List[Any]``): - the neuron ids (e.g., "AA0001")
+   * **compartment** (``str``)
+
+   **Returns:** (``List[Any]``) the trees, in the order of `ids`. Neurons that could not be retrieved are represented by an empty Tree
+
 .. method:: isDatabaseAvailable()
 
    Checks whether a connection to the MouseLight database can be established.
@@ -4645,9 +4881,77 @@ Returns all the metrics that can be computed for groups of trees, including aggr
 NeuroMorphoLoader
 -----------------
 
+.. method:: getFieldValues(field)
+
+   Lists the values present in the database for a neuron field.
+
+   **Signature:** ``getFieldValues(String) -> List``
+
+   **Parameters:**
+
+   * **field** (``str``): - a name returned by getFields()
+
+   **Returns:** (``List[Any]``) the values, or an empty list
+
+.. method:: getFields()
+
+   Lists the neuron fields that can be used in queries.
+
+   **Signature:** ``getFields() -> List``
+
+   **Returns:** (``List[Any]``) the field names (e.g., "species", "brain_region"), or an empty list
+
+.. method:: getMorphometry(cellId)
+
+   Gets the morphometry of a neuron as computed by NeuroMorpho.org.
+
+   **Signature:** ``getMorphometry(String) -> JSONObject``
+
+   **Parameters:**
+
+   * **cellId** (``str``): - the neuron name
+
+   **Returns:** (``Any``) the JSON record (e.g., "length", "n_bifs", "branch_Order"), or null if the neuron was not found
+
+.. method:: getNeuronInfo(cellId)
+
+   Gets the metadata of a neuron.
+
+   **Signature:** ``getNeuronInfo(String) -> JSONObject``
+
+   **Parameters:**
+
+   * **cellId** (``str``): - the neuron name
+
+   **Returns:** (``Any``) the JSON record (see neuron fields in the NeuroMorpho API), or null if the neuron was not found
+
+.. method:: getNeuronNames(criteria)
+
+   Same as `getNeuronNames(Map)`, but stops after retrieving the specified number of names.
+
+   **Signature:** ``getNeuronNames(Map) -> List``
+
+   **Parameters:**
+
+   * **criteria** (``Dict[str, Any]``): - map of neuron field to accepted values
+
+   **Returns:** (``List[Any]``) the matching neuron names (at most `limit`)
+
+.. method:: getPartition(field)
+
+   Counts neurons per value of a neuron field.
+
+   **Signature:** ``getPartition(String) -> Map``
+
+   **Parameters:**
+
+   * **field** (``str``): - a name returned by getFields()
+
+   **Returns:** (``Dict[str, Any]``) the neuron count of each value, or an empty map
+
 .. method:: getReader(cellId)
 
-   Gets the SWC data ('CNG version') associated with the specified cell ID as a reader
+   Gets the SWC data associated with the specified cell ID as a reader
 
    **Signature:** ``getReader(String) -> BufferedReader``
 
@@ -4659,7 +4963,7 @@ NeuroMorphoLoader
 
 .. method:: getReconstructionURL(cellId)
 
-   Gets the URL of the SWC file ('CNG version') associated with the specified cell ID.
+   Gets the URL of the SWC file associated with the specified cell ID. If the CCF version is requested but not available, the URL of the CNG version is returned.
 
    **Signature:** ``getReconstructionURL(String) -> String``
 
@@ -4679,7 +4983,27 @@ NeuroMorphoLoader
 
    * **cellId** (``str``): - the ID of the cell to be retrieved
 
-   **Returns:** (``Tree``) the data ('CNG version') for the specified cell as a `Tree`, or null if data could not be retrieved
+   **Returns:** (``Tree``) the data for the specified cell as a `Tree`, or null if data could not be retrieved. The version actually retrieved is stored in the Tree properties under the key "neuromorpho-version"
+
+.. method:: getTrees(cellIds)
+
+   Retrieves multiple neurons concurrently, see `RemoteRetriever`.
+
+   **Signature:** ``getTrees(Collection) -> List``
+
+   **Parameters:**
+
+   * **cellIds** (``List[Any]``): - the neuron names, e.g., as returned by getNeuronNames(Map)
+
+   **Returns:** (``List[Any]``) the neurons that could be retrieved, in the order of `cellIds`
+
+.. method:: getVersion()
+
+   Gets the version of the SWC files to be retrieved
+
+   **Signature:** ``getVersion() -> Version``
+
+   **Returns:** (``Any``) the requested version
 
 .. method:: isDatabaseAvailable()
 
@@ -6090,7 +6414,7 @@ PathAndFillManager
 
 .. method:: getOrphanedFittedPaths()
 
-   Returns the "orphaned" fitted paths currently registered with this manager: fitted-version paths (`Path.isFittedVersionOfAnotherPath()`) whose un-fitted original was never registered here (see `isDeFactoPath(Path)`). Their pre-fit geometry no longer exists in this session, and saving them (see `writeXML(java.lang.String, boolean)`) writes a `fittedversionof` reference to a path ID that is not present in the saved file.
+   Returns the "orphaned" fitted paths currently registered with this manager: fitted-version paths (`Path.isFittedVersionOfAnotherPath()`) whose un-fitted original was never registered here (see `isDeFactoPath(Path)`). Their pre-fit geometry no longer exists in this session, and saving them (see `writeXML(String, boolean)`) writes a `fittedversionof` reference to a path ID that is not present in the saved file.
 
    **Signature:** ``getOrphanedFittedPaths() -> List``
 
@@ -6417,11 +6741,7 @@ PathProfiler
 
 .. method:: getMultiFrameProfile(paths, channel, nSamples, normalizeDistance)
 
-   Builds a multi-frame intensity profile matrix from a list of matched paths (one per time frame, ordered by frame number), suitable for kymograph-style visualization via 
-```
-SNTChart.showHeatmap(double[][], net.imglib2.display.ColorTable, java.lang.String...)
-```
-.
+   Builds a multi-frame intensity profile matrix from a list of matched paths (one per time frame, ordered by frame number), suitable for kymograph-style visualization via `SNTChart.showHeatmap(double[][], ColorTable, String...)`.
 
 The returned matrix has dimensions [nPaths][nSamples], where `matrix[i][j]` is the interpolated intensity at distance sample j for the i-th path. Entries beyond a path's actual length are `Double.NaN`.
 
@@ -7006,13 +7326,13 @@ The barcode is a simplified representation of the persistence diagram that conta
 **Example Usage:** 
 ```
 List<Double> barcode = analyzer.getBarcode("geodesic");
- 
- // Find most significant branches
- barcode.sort(Collections.reverseOrder());
- System.out.println("Top 5 most persistent branches:");
- for (int i = 0; i < Math.min(5, barcode.size()); i++) {
-     System.out.println("Branch " + (i+1) + ": " + barcode.get(i));
- }
+
+// Find most significant branches
+barcode.sort(Collections.reverseOrder());
+System.out.println("Top 5 most persistent branches:");
+for (int i = 0; i < Math.min(5, barcode.size()); i++) {
+    System.out.println("Branch " + (i+1) + ": " + barcode.get(i));
+}
 ```
 
 
@@ -7029,13 +7349,13 @@ List<Double> barcode = analyzer.getBarcode("geodesic");
    .. code-block:: java
 
       List<Double> barcode = analyzer.getBarcode("geodesic");
-       
-       // Find most significant branches
-       barcode.sort(Collections.reverseOrder());
-       System.out.println("Top 5 most persistent branches:");
-       for (int i = 0; i < Math.min(5, barcode.size()); i++) {
-           System.out.println("Branch " + (i+1) + ": " + barcode.get(i));
-       }
+      
+      // Find most significant branches
+      barcode.sort(Collections.reverseOrder());
+      System.out.println("Top 5 most persistent branches:");
+      for (int i = 0; i < Math.min(5, barcode.size()); i++) {
+          System.out.println("Branch " + (i+1) + ": " + barcode.get(i));
+      }
 
 .. method:: getDescriptors()
 
@@ -7072,12 +7392,12 @@ The persistence diagram is the core output of the analysis, consisting of birth-
 **Example usage:** 
 ```
 List<List<Double>> diagram = analyzer.getDiagram("geodesic");
- for (List<Double> point : diagram) {
-     double birth = point.get(0);
-     double death = point.get(1);
-     double persistence = death - birth;
-     System.out.println("Branch: persistence = " + persistence);
- }
+for (List<Double> point : diagram) {
+    double birth = point.get(0);
+    double death = point.get(1);
+    double persistence = death - birth;
+    System.out.println("Branch: persistence = " + persistence);
+}
 ```
 
 
@@ -7094,12 +7414,12 @@ List<List<Double>> diagram = analyzer.getDiagram("geodesic");
    .. code-block:: java
 
       List<List<Double>> diagram = analyzer.getDiagram("geodesic");
-       for (List<Double> point : diagram) {
-           double birth = point.get(0);
-           double death = point.get(1);
-           double persistence = death - birth;
-           System.out.println("Branch: persistence = " + persistence);
-       }
+      for (List<Double> point : diagram) {
+          double birth = point.get(0);
+          double death = point.get(1);
+          double persistence = death - birth;
+          System.out.println("Branch: persistence = " + persistence);
+      }
 
 .. method:: getDiagramNodes(descriptor)
 
@@ -7118,21 +7438,21 @@ This method returns the actual `SWCPoint` nodes from the neuronal tree that corr
 **Example Usage:** 
 ```
 List<List<Double>> diagram = analyzer.getDiagram("geodesic");
- List<List<SWCPoint>> nodes = analyzer.getDiagramNodes("geodesic");
- 
- for (int i = 0; i < diagram.size(); i++) {
-     List<Double> birthDeath = diagram.get(i);
-     List<SWCPoint> nodesPair = nodes.get(i);
-     
-     double persistence = birthDeath.get(1) - birthDeath.get(0);
-     SWCPoint branchPoint = nodesPair.get(0);
-     SWCPoint tipPoint = nodesPair.get(1);
-     
-     System.out.printf("Branch with persistence %.2f: from (%.1f,%.1f,%.1f) to (%.1f,%.1f,%.1f)%n",
-                       persistence, 
-                       branchPoint.getX(), branchPoint.getY(), branchPoint.getZ(),
-                       tipPoint.getX(), tipPoint.getY(), tipPoint.getZ());
- }
+List<List<SWCPoint>> nodes = analyzer.getDiagramNodes("geodesic");
+
+for (int i = 0; i < diagram.size(); i++) {
+    List<Double> birthDeath = diagram.get(i);
+    List<SWCPoint> nodesPair = nodes.get(i);
+    
+    double persistence = birthDeath.get(1) - birthDeath.get(0);
+    SWCPoint branchPoint = nodesPair.get(0);
+    SWCPoint tipPoint = nodesPair.get(1);
+    
+    System.out.printf("Branch with persistence %.2f: from (%.1f,%.1f,%.1f) to (%.1f,%.1f,%.1f)%n",
+                      persistence, 
+                      branchPoint.getX(), branchPoint.getY(), branchPoint.getZ(),
+                      tipPoint.getX(), tipPoint.getY(), tipPoint.getZ());
+}
 ```
 
 
@@ -7149,21 +7469,21 @@ List<List<Double>> diagram = analyzer.getDiagram("geodesic");
    .. code-block:: java
 
       List<List<Double>> diagram = analyzer.getDiagram("geodesic");
-       List<List<SWCPoint>> nodes = analyzer.getDiagramNodes("geodesic");
-       
-       for (int i = 0; i < diagram.size(); i++) {
-           List<Double> birthDeath = diagram.get(i);
-           List<SWCPoint> nodesPair = nodes.get(i);
-           
-           double persistence = birthDeath.get(1) - birthDeath.get(0);
-           SWCPoint branchPoint = nodesPair.get(0);
-           SWCPoint tipPoint = nodesPair.get(1);
-           
-           System.out.printf("Branch with persistence %.2f: from (%.1f,%.1f,%.1f) to (%.1f,%.1f,%.1f)%n",
-                             persistence, 
-                             branchPoint.getX(), branchPoint.getY(), branchPoint.getZ(),
-                             tipPoint.getX(), tipPoint.getY(), tipPoint.getZ());
-       }
+      List<List<SWCPoint>> nodes = analyzer.getDiagramNodes("geodesic");
+      
+      for (int i = 0; i < diagram.size(); i++) {
+          List<Double> birthDeath = diagram.get(i);
+          List<SWCPoint> nodesPair = nodes.get(i);
+          
+          double persistence = birthDeath.get(1) - birthDeath.get(0);
+          SWCPoint branchPoint = nodesPair.get(0);
+          SWCPoint tipPoint = nodesPair.get(1);
+          
+          System.out.printf("Branch with persistence %.2f: from (%.1f,%.1f,%.1f) to (%.1f,%.1f,%.1f)%n",
+                            persistence, 
+                            branchPoint.getX(), branchPoint.getY(), branchPoint.getZ(),
+                            tipPoint.getX(), tipPoint.getY(), tipPoint.getZ());
+      }
 
 .. method:: getLandscape(descriptor, numLandscapes, resolution)
 
@@ -7549,6 +7869,21 @@ RemoteSWCLoader
 
    **Returns:** ``Tree``
 
+.. method:: getTrees(cellIds, nThreads, progress, cancelled)
+
+   Retrieves multiple reconstructions concurrently, see `RemoteRetriever`.
+
+   **Signature:** ``getTrees(Collection, int, ProgressListener, BooleanSupplier) -> List``
+
+   **Parameters:**
+
+   * **cellIds** (``List[Any]``): - the ids of the cells to be retrieved
+   * **nThreads** (``int``)
+   * **progress** (``Any``)
+   * **cancelled** (``Any``)
+
+   **Returns:** (``List[Any]``) the trees, in the order of `cellIds`. Cells that could not be retrieved are represented by an empty Tree
+
 .. method:: isDatabaseAvailable()
 
    **Signature:** ``isDatabaseAvailable() -> boolean``
@@ -7659,7 +7994,7 @@ SNT
 
    **Signature:** ``getBatchRetraceChannelFrame() -> int[]``
 
-   **Returns:** (``List[int]``) `{channel, frame}` (1-based) the active batch re-trace is running against, or `null` if none is active. See `setBatchRetraceChannelFrame(java.lang.Integer, java.lang.Integer)`.
+   **Returns:** (``List[int]``) `{channel, frame}` (1-based) the active batch re-trace is running against, or `null` if none is active. See `setBatchRetraceChannelFrame(Integer, Integer)`.
 
 .. method:: getCalibration()
 
@@ -7687,6 +8022,12 @@ That fallback is inherently a guess SNT cannot verify: nothing guarantees a load
 
    **Returns:** ``int``
 
+.. method:: getChannelCount()
+
+   **Signature:** ``getChannelCount() -> int``
+
+   **Returns:** (``int``) the number of channels of the image data (Stream mode: number of sources of the active viewer)
+
 .. method:: getContext()
 
    **Signature:** ``getContext() -> Context``
@@ -7709,7 +8050,7 @@ That fallback is inherently a guess SNT cannot verify: nothing guarantees a load
 
    Gets the Image being traced as Dataset. If the loaded image has been closed, cached pixel data is returned as per `getLoadedDataAsImp()`. If no resident `ImagePlus` exists at all (e.g., data streamed from disk/network, backed only by `ctSlice3d`), a Dataset is instead built directly from `getLoadedDataAsImg(boolean)`, so Dataset-only commands. Null is returned if no image data exists at all.
 
-NB: in the streamed-data fallback, the returned Dataset only ever contains a single channel/ frame (whichever is currently active): `ctSlice3d` is a single C/T slice by construction. Commands that need every channel or frame simultaneously will still require a resident `ImagePlus`.
+NB: in Stream mode, the returned Dataset stacks every source of the active Bdv/Bvv as a (lazy) channel axis, and, only if paths exist on other frames than the current one, a time axis. If the sources cannot be stacked (e.g., mixed pixel types), it falls back to a single channel/frame (whichever is currently active): `ctSlice3d` is a single C/T slice by construction.
 
 NB2: a materialized crop (see `isMaterializedCrop()`) always has a resident `ImagePlus` (the crop itself), so it never takes the streamed-data fallback above, returning the crop's own Dataset as-is, matching whatever `buildMaterializedCrop(BoundingBox)` captured (see `getMaterializedCropChannel()`/`getMaterializedCropFrame()`).
 
@@ -7805,9 +8146,9 @@ createSearch(double, double, double, double, double, double, SearchSettingsSnaps
 
 .. method:: getFullImageDimensions()
 
-   Returns the dimensions of the full loaded image/dataset, even while a materialized crop (see `materializeDisplayCanvas(BoundingBox)`) is installed as this session's own canvas. Unlike `width`/`height`/`depth`, which temporarily reflect the crop's own (small) size for as long as it stays open (see `installMaterializedCrop(sc.fiji.snt.SNT.MaterializedCrop)`), this always resolves against `streamedSourceData` (the pristine, pre-crop source) when one is cached, falling back to width/height/depth otherwise (i.e. no crop is open, or this is a classic/non-streamed session where streamedSourceData is never populated).
+   Returns the dimensions of the full loaded image/dataset, even while a materialized crop (see `materializeDisplayCanvas(BoundingBox)`) is installed as this session's own canvas. Unlike `width`/`height`/`depth`, which temporarily reflect the crop's own (small) size for as long as it stays open (see `installMaterializedCrop(SNT.MaterializedCrop)`), this always resolves against `streamedSourceData` (the pristine, pre-crop source) when one is cached, falling back to width/height/depth otherwise (i.e. no crop is open, or this is a classic/non-streamed session where streamedSourceData is never populated).
 
-Intended for callers that need the true dataset extent regardless of any transient crop, e.g. `PathAndFillManager.writeXML(java.lang.String, boolean)` when writing the `<imagesize>` element of a .traces file.
+Intended for callers that need the true dataset extent regardless of any transient crop, e.g. `PathAndFillManager.writeXML(String, boolean)` when writing the `<imagesize>` element of a .traces file.
 
    **Signature:** ``getFullImageDimensions() -> int[]``
 
@@ -7815,11 +8156,11 @@ Intended for callers that need the true dataset extent regardless of any transie
 
 .. method:: getFullSourceData()
 
-   Non-generic wrapper around `getStreamedOrLoadedData()`, for callers outside this class that need the full, crop-independent source data - e.g. BDV/BVV's own tracing/search (shared by both viewers, see `AbstractBigViewer`) or the Sigma preview palette, which must show data around the point actually clicked, not clamped to whatever (possibly smaller) crop happens to be materialized on the classic canvas at the same time. In classic (non-streamed) sessions this is simply `getLoadedData()`, since no crop can ever be materialized there. Pair with `getDefaultCanvasPixelOffset()` for converting a click into a pixel index into this data.
+   Crop-independent data of any channel, in the same grid as `getFullSourceData()`, at the current frame
 
    **Signature:** ``getFullSourceData() -> RandomAccessibleInterval``
 
-   **Returns:** (``Any``) the same data as `getStreamedOrLoadedData()`
+   **Returns:** ``Any``
 
 .. method:: getFullSourceDataAsImp()
 
@@ -7926,12 +8267,12 @@ Intended for callers that need the true dataset extent regardless of any transie
    **Returns:** (``BoundingBox``) the world-space (calibrated) extent of the currently materialized crop (see `materializeDisplayCanvas(BoundingBox)`), or `null` if none is active. Useful for callers (e.g. `SkeletonizerCmd`) that want to restrict an operation to the region actually materialized, since BDV/BVV have no ROI equivalent. Derived from `getActiveCanvasPixelOffset()` and the live `width`/`height`/`depth` (the crop's own small dimensions while materialized - see `getFullImageDimensions()`): since 
 ```
 voxelIndex =
-         world/spacing + canvasOffset
+        world/spacing + canvasOffset
 ```
  (see `defaultCanvasPixelOffset()`), the crop's local voxel 0 and voxel `width`/`height`/`depth` map back to world coordinates via 
 ```
 world =
-         (voxelIndex - canvasOffset) * spacing
+        (voxelIndex - canvasOffset) * spacing
 ```
  - `getWorldOriginOffset()` cancels out of that algebra, so it does not need to be looked up separately here.
 
@@ -8119,6 +8460,12 @@ The overlay is **transient**: it is automatically cleared when the active image 
    **Signature:** ``isOnlySelectedPathsVisible() -> boolean``
 
    **Returns:** ``bool``
+
+.. method:: isPathInProgress()
+
+   **Signature:** ``isPathInProgress() -> boolean``
+
+   **Returns:** (``bool``) whether a path is currently being created (started but not yet finished)
 
 .. method:: isSecondaryDataAvailable()
 
@@ -8549,16 +8896,16 @@ SNTPrefs
 
 .. method:: getBoolean(key, defaultValue)
 
-   Gets a boolean preference value.
+   Gets a persisted key as a `boolean`.
 
    **Signature:** ``getBoolean(String, boolean) -> boolean``
 
    **Parameters:**
 
-   * **key** (``str``): - the preference key
+   * **key** (``str``): - The class with which the key is associated.
    * **defaultValue** (``bool``)
 
-   **Returns:** (``bool``) the boolean preference value
+   **Returns:** (``bool``) The value of the key as a `boolean`.
 
 .. method:: getBvvCacheMB()
 
@@ -8663,6 +9010,14 @@ SNTPrefs
 
    **Returns:** (``int``) the number of threads
 
+.. method:: getTipDetectionDir()
+
+   Returns the directory of the saved tip detection parameters, or null if workspace doesn't exist.
+
+   **Signature:** ``getTipDetectionDir() -> File``
+
+   **Returns:** ``str``
+
 .. method:: getUseNativeFileChooser()
 
    Gets whether SNT's open/save dialogs should use the OS native file dialogs (FlatLaf's `SystemFileChooser`) instead of SNT's own `FileChooser`.
@@ -8693,11 +9048,7 @@ SNTPrefs
 
    **Signature:** ``isFastCropMaterializationEnabled() -> boolean``
 
-   **Returns:** (``bool``) whether `SNT.buildMaterializedCrop(sc.fiji.snt.util.BoundingBox)` should attempt the faster, single-copy 
-```
-ImgUtils.raiToImpFast(net.imglib2.RandomAccessibleInterval<T>, java.lang.String)
-```
- path before falling back to `ImgUtils.raiToImp(net.imglib2.RandomAccessibleInterval<T>, java.lang.String)`+`ImagePlus.duplicate()`. Default: `true`.
+   **Returns:** (``bool``) whether `SNT.buildMaterializedCrop(sc.fiji.snt.util.BoundingBox)` should attempt the faster, single-copy `ImgUtils.raiToImpFast(RandomAccessibleInterval, String)` path before falling back to `ImgUtils.raiToImp(RandomAccessibleInterval, String)`+`ImagePlus.duplicate()`. Default: `true`.
 
 .. method:: isSaveCompressedTraces()
 
@@ -9061,6 +9412,14 @@ SNTUI
 
    **Returns:** ``Any``
 
+.. method:: isBusy()
+
+   Assesses whether SNT is in the middle of an operation that importing data (e.g., through drag-and-drop) could corrupt: an unfinished path, a search, editing, a running command, etc. Unlike `isReady()`, an unfinished path counts as busy even in states that mask it (e.g., Stream mode reports idle while a path is in progress), and the visibility of the dialog is not considered.
+
+   **Signature:** ``isBusy() -> boolean``
+
+   **Returns:** (``bool``) true if SNT is busy, i.e., imports should be deferred
+
 .. method:: isOtherBigViewerEditing(viewer)
 
    **Signature:** ``isOtherBigViewerEditing(AbstractBigViewer) -> boolean``
@@ -9147,6 +9506,12 @@ Individual operations create their own uniquely-named subdirectory here and clea
    **Signature:** ``getHeapInfo() -> HeapInfo``
 
    **Returns:** (``Any``) a snapshot of current JVM heap usage
+
+.. method:: getImageJVersion()
+
+   **Signature:** ``getImageJVersion() -> String``
+
+   **Returns:** (``str``) the version of the running ImageJ, e.g., "ImageJ 2.17.0/1.54p"
 
 .. method:: getInstance()
 
@@ -9237,7 +9602,7 @@ Individual operations create their own uniquely-named subdirectory here and clea
 
 .. method:: isReachable(url, timeoutMs)
 
-   Checks for whether `url`'s host can be reached, meant to be called before a real download/stream attempt (e.g., `downloadToTempFile(java.lang.String)`) so that a missing network connection surfaces as one clear message. est-effort: only http(s) URLs are actually probed; any other scheme (e.g. a bare host-less URI) is assumed reachable, deferring to the real caller
+   Checks for whether `url`'s host can be reached, meant to be called before a real download/stream attempt (e.g., `downloadToTempFile(String)`) so that a missing network connection surfaces as one clear message. est-effort: only http(s) URLs are actually probed; any other scheme (e.g. a bare host-less URI) is assumed reachable, deferring to the real caller
 
    **Signature:** ``isReachable(String, int) -> boolean``
 
@@ -9247,18 +9612,6 @@ Individual operations create their own uniquely-named subdirectory here and clea
    * **timeoutMs** (``int``)
 
    **Returns:** (``bool``) true if the host could be reached (or `url` is not a plain http(s) URL); false if a connection could not be established within `timeoutMs`
-
-.. method:: isReconstructionFile(file)
-
-   Checks if a file is a reconstruction file, optionally inspecting the header of .xml files (Neurolucida).
-
-   **Signature:** ``isReconstructionFile(File) -> boolean``
-
-   **Parameters:**
-
-   * **file** (``str``): - the file to be tested
-
-   **Returns:** (``bool``) true if the file is a supported reconstruction file
 
 .. method:: isStandaloneContext()
 
@@ -10293,8 +10646,8 @@ Tree
 
 ```
 getProperties().setProperty(Tree.KEY_SPATIAL_UNIT, "um");
- String unit = getProperties().getProperty(Tree.KEY_SPATIAL_UNIT);
- getProperties().setProperty(Tree.KEY_COMPARTMENT, Tree.DENDRITIC);
+String unit = getProperties().getProperty(Tree.KEY_SPATIAL_UNIT);
+getProperties().setProperty(Tree.KEY_COMPARTMENT, Tree.DENDRITIC);
 ```
 
 
@@ -10307,8 +10660,8 @@ getProperties().setProperty(Tree.KEY_SPATIAL_UNIT, "um");
    .. code-block:: java
 
       getProperties().setProperty(Tree.KEY_SPATIAL_UNIT, "um");
-       String unit = getProperties().getProperty(Tree.KEY_SPATIAL_UNIT);
-       getProperties().setProperty(Tree.KEY_COMPARTMENT, Tree.DENDRITIC);
+      String unit = getProperties().getProperty(Tree.KEY_SPATIAL_UNIT);
+      getProperties().setProperty(Tree.KEY_COMPARTMENT, Tree.DENDRITIC);
 
 .. method:: getRoot()
 
@@ -11715,4 +12068,4 @@ ZBAtlasUtils
 
 ----
 
-*Category index generated on 2026-11-05 07:43:37*
+*Category index generated on 2026-11-29 22:39:43*

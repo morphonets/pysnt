@@ -3,7 +3,7 @@ Constants Index
 
 This page provides an index of all public static fields (constants) available in the SNT API.
 
-Total constants: **384** across **43** classes.
+Total constants: **388** across **45** classes.
 
 
 A
@@ -181,6 +181,7 @@ K
 * `TreeProperties.KEY_COMPARTMENT <../pysnt/treeproperties_doc.html>`_ (``String``) - Field KEY_COMPARTMENT of type String
 * `ProfileProperties.KEY_EFFECTIVE_STEP_SIZE <../pysnt/profileproperties_doc.html>`_ (``String``) - Field KEY_EFFECTIVE_STEP_SIZE of type String
 * `ProfileProperties.KEY_EXTRA_MEASUREMENT <../pysnt/profileproperties_doc.html>`_ (``String``) - Field KEY_EXTRA_MEASUREMENT of type String
+* `TreeProperties.KEY_FILE <../pysnt/treeproperties_doc.html>`_ (``String``) - Field KEY_FILE of type String
 * `TreeProperties.KEY_FRAME_POS <../pysnt/treeproperties_doc.html>`_ (``String``) - Field KEY_FRAME_POS of type String
 * `ProfileProperties.KEY_FRAME_POS <../pysnt/profileproperties_doc.html>`_ (``String``) - Field KEY_FRAME_POS of type String
 * `ProfileProperties.KEY_HEMISHELLS <../pysnt/profileproperties_doc.html>`_ (``String``) - Field KEY_HEMISHELLS of type String
@@ -197,6 +198,7 @@ K
 * `ProfileProperties.KEY_SOURCE <../pysnt/profileproperties_doc.html>`_ (``String``) - Field KEY_SOURCE of type String
 * `TreeProperties.KEY_SPATIAL_UNIT <../pysnt/treeproperties_doc.html>`_ (``String``) - Field KEY_SPATIAL_UNIT of type String
 * `ProfileProperties.KEY_THRESHOLD_RANGE <../pysnt/profileproperties_doc.html>`_ (``String``) - Field KEY_THRESHOLD_RANGE of type String
+* `NeuroMorphoLoader.KEY_VERSION <../pysnt/neuromorpholoader_doc.html>`_ (``String``) - Field KEY_VERSION of type String
 
 L
 -
@@ -356,6 +358,8 @@ S
 * `SNTUI.SAVING <../pysnt/sntui_doc.html>`_ (``int``) - Field SAVING of type int
 * `SNT.SCROLL_DIAMETER_DISABLED <../pysnt/snt_doc.html>`_ (``double``) - Field SCROLL_DIAMETER_DISABLED of type double
 * `ShollStats.SEMI_LOG <../pysnt/shollstats_doc.html>`_ (``int``) - Field SEMI_LOG of type int
+* `IOUtils.SESSION_MANIFEST <../pysnt/ioutils_doc.html>`_ (``String``) - Field SESSION_MANIFEST of type String
+* `IOUtils.SESSION_PREFIX <../pysnt/ioutils_doc.html>`_ (``String``) - Field SESSION_PREFIX of type String
 * `OBJMesh.SHADING_DEFAULT <../pysnt/objmesh_doc.html>`_ (``int``) - Field SHADING_DEFAULT of type int
 * `OBJMesh.SHADING_SMOOTH <../pysnt/objmesh_doc.html>`_ (``int``) - Field SHADING_SMOOTH of type int
 * `ShollOverlay.SHELL <../pysnt/sholloverlay_doc.html>`_ (``String``) - Field SHELL of type String

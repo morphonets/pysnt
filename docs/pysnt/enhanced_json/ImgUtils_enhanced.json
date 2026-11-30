@@ -1,9 +1,9 @@
 {
   "class_name": "ImgUtils",
   "package": "sc.fiji.snt.util",
-  "extracted_at": "2026-11-02T00:24:01.635707",
+  "extracted_at": "2026-11-29T22:33:20.227142",
   "extractor_version": "2.0.0",
-  "enhancement_timestamp": "2026-11-05T07:43:36.755856",
+  "enhancement_timestamp": "2026-11-29T22:39:43.069172",
   "enhancement_version": "1.0.0",
   "methods": [
     {
@@ -126,6 +126,34 @@
       "examples": []
     },
     {
+      "name": "copyToMemory",
+      "overloads": [
+        {
+          "signature": "copyToMemory(RandomAccessibleInterval) -> RandomAccessibleInterval",
+          "params": [
+            {
+              "name": "rai",
+              "type": "Any",
+              "java_type": "RandomAccessibleInterval",
+              "description": "- the source rai",
+              "javadoc_name": "rai"
+            }
+          ],
+          "return_type": "Any",
+          "java_return_type": "RandomAccessibleInterval",
+          "return_description": "the in-memory copy, with the same dimensions (zero-min)",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: copyToMemory",
+      "javadoc_description": "Copies a `RandomAccessibleInterval` into memory (e.g., to detach it from a lazy or remote source)",
+      "category": "Utilities",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
       "name": "createIntervals",
       "overloads": [
         {
@@ -163,6 +191,43 @@
     {
       "name": "crop",
       "overloads": [
+        {
+          "signature": "crop(ImgPlus, BoundingBox, double, boolean) -> ImgPlus",
+          "params": [
+            {
+              "name": "img",
+              "type": "Any",
+              "java_type": "ImgPlus",
+              "description": "",
+              "javadoc_name": null
+            },
+            {
+              "name": "box",
+              "type": "BoundingBox",
+              "java_type": "BoundingBox",
+              "description": "",
+              "javadoc_name": null
+            },
+            {
+              "name": "padding",
+              "type": "float",
+              "java_type": "double",
+              "description": "",
+              "javadoc_name": null
+            },
+            {
+              "name": "materialize",
+              "type": "bool",
+              "java_type": "boolean",
+              "description": "",
+              "javadoc_name": null
+            }
+          ],
+          "return_type": "Any",
+          "java_return_type": "ImgPlus",
+          "return_description": "",
+          "throws": {}
+        },
         {
           "signature": "crop(ImgPlus, long[], long[], boolean) -> ImgPlus",
           "params": [
@@ -1427,7 +1492,7 @@
         }
       ],
       "documentation": "Java method: materializeTiled",
-      "javadoc_description": "Copies a (possibly lazy/remote) view into a local `CellImg`. Unlike `materialize(net.imglib2.RandomAccessibleInterval<T>)`, the result is an `AbstractCellImg`, which is what BVV requires to stream tiles through its GPU cache instead of uploading the whole volume as a single 3D texture. It also avoids the 2^31 elements limit of `ArrayImg`",
+      "javadoc_description": "Copies a (possibly lazy/remote) view into a local `CellImg`. Unlike `materialize(RandomAccessibleInterval)`, the result is an `AbstractCellImg`, which is what BVV requires to stream tiles through its GPU cache instead of uploading the whole volume as a single 3D texture. It also avoids the 2^31 elements limit of `ArrayImg`",
       "category": "Utilities",
       "deprecated": false,
       "since_version": null,
@@ -1894,26 +1959,26 @@
         }
       ],
       "documentation": "Java method: save",
-      "javadoc_description": "Saves an image to disk as a TIFF file, converting pixel values to the specified output type before writing. This is the save counterpart of `open(String)`.\n\nThe image is materialized into a concrete in-memory `Img` of the requested type, so the caller must ensure sufficient RAM is available. Conversion is done via `ComplexType.setReal(double)`, which clamps values to the target type's range automatically (e.g. 16-bit unsigned values are clamped to [0, 65535]).\n\nTypical usage: \n```\nImgUtils.save(rai, \"/path/to/out.tif\", new UnsignedShortType());\n   ImgUtils.save(rai, \"/path/to/out.tif\", new UnsignedByteType());\n   ImgUtils.save(rai, \"/path/to/out.tif\", new FloatType());\n```\n",
+      "javadoc_description": "Saves an image to disk as a TIFF file, converting pixel values to the specified output type before writing. This is the save counterpart of `open(String)`.\n\nThe image is materialized into a concrete in-memory `Img` of the requested type, so the caller must ensure sufficient RAM is available. Conversion is done via `ComplexType.setReal(double)`, which clamps values to the target type's range automatically (e.g. 16-bit unsigned values are clamped to [0, 65535]).\n\nTypical usage: \n```\nImgUtils.save(rai, \"/path/to/out.tif\", new UnsignedShortType());\n  ImgUtils.save(rai, \"/path/to/out.tif\", new UnsignedByteType());\n  ImgUtils.save(rai, \"/path/to/out.tif\", new FloatType());\n```\n",
       "category": "Utilities",
       "deprecated": false,
       "since_version": null,
       "see_also": [],
       "examples": [
-        "ImgUtils.save(rai, \"/path/to/out.tif\", new UnsignedShortType());\n   ImgUtils.save(rai, \"/path/to/out.tif\", new UnsignedByteType());\n   ImgUtils.save(rai, \"/path/to/out.tif\", new FloatType());"
+        "ImgUtils.save(rai, \"/path/to/out.tif\", new UnsignedShortType());\n  ImgUtils.save(rai, \"/path/to/out.tif\", new UnsignedByteType());\n  ImgUtils.save(rai, \"/path/to/out.tif\", new FloatType());"
       ]
     },
     {
       "name": "saveAsOmeZarr",
       "overloads": [
         {
-          "signature": "saveAsOmeZarr(ImgPlus, File, int, Consumer) -> void",
+          "signature": "saveAsOmeZarr(ImgPlus, File) -> void",
           "params": [
             {
               "name": "img",
               "type": "Any",
               "java_type": "ImgPlus",
-              "description": "- image with X, Y, Z leading, followed by an optional channel axis and an optional time axis (see normalizeToXYZ(net.imagej.ImgPlus<T>))",
+              "description": "- image with X, Y, Z leading, followed by an optional channel axis and an optional time axis (see normalizeToXYZ(ImgPlus))",
               "javadoc_name": "img"
             },
             {
@@ -1921,21 +1986,7 @@
               "type": "str",
               "java_type": "File",
               "description": "",
-              "javadoc_name": "normalizeToXYZ(net.imagej.ImgPlus<T>)"
-            },
-            {
-              "name": "nThreads",
-              "type": "int",
-              "java_type": "int",
-              "description": "",
-              "javadoc_name": "param_2"
-            },
-            {
-              "name": "progress",
-              "type": "Any",
-              "java_type": "Consumer",
-              "description": "",
-              "javadoc_name": "param_3"
+              "javadoc_name": "normalizeToXYZ(ImgPlus)"
             }
           ],
           "return_type": "None",
@@ -1944,6 +1995,43 @@
           "throws": {
             "IllegalArgumentException": "- if the axes layout is not XYZ[C][T]"
           }
+        },
+        {
+          "signature": "saveAsOmeZarr(ImgPlus, File, int, Consumer) -> void",
+          "params": [
+            {
+              "name": "img",
+              "type": "Any",
+              "java_type": "ImgPlus",
+              "description": "",
+              "javadoc_name": null
+            },
+            {
+              "name": "zarrDir",
+              "type": "str",
+              "java_type": "File",
+              "description": "",
+              "javadoc_name": null
+            },
+            {
+              "name": "nThreads",
+              "type": "int",
+              "java_type": "int",
+              "description": "",
+              "javadoc_name": null
+            },
+            {
+              "name": "progress",
+              "type": "Any",
+              "java_type": "Consumer",
+              "description": "",
+              "javadoc_name": null
+            }
+          ],
+          "return_type": "None",
+          "java_return_type": "void",
+          "return_description": "",
+          "throws": {}
         }
       ],
       "documentation": "Java method: saveAsOmeZarr",
@@ -1971,7 +2059,7 @@
               "name": "spacing",
               "type": "List[float]",
               "java_type": "double[]",
-              "description": ", see getLocalOmeZarrDir(java.lang.String))",
+              "description": ", see getLocalOmeZarrDir(String))",
               "javadoc_name": "zarr.json"
             },
             {
@@ -1979,7 +2067,7 @@
               "type": "str",
               "java_type": "String",
               "description": "",
-              "javadoc_name": "getLocalOmeZarrDir(java.lang.String)"
+              "javadoc_name": "getLocalOmeZarrDir(String)"
             }
           ],
           "return_type": "bool",
@@ -2013,7 +2101,7 @@
               "name": "unit",
               "type": "str",
               "java_type": "String",
-              "description": ", see getLocalOmeZarrDir(java.lang.String))",
+              "description": ", see getLocalOmeZarrDir(String))",
               "javadoc_name": "zarr.json"
             }
           ],
@@ -2259,15 +2347,43 @@
         }
       ],
       "documentation": "Java method: swapAxes",
-      "javadoc_description": "Returns a new `ImgPlus` with two axes swapped. The underlying data is a lazy permuted view (no pixel data is copied). Axis metadata (type, scale, unit) is reordered to match the new dimension order. Example: swap Z and Channel in an XYZCT image: \n```\nImgPlus<?> xyzct = ImgUtils.open(\"image.tif\");\n   ImgPlus<?> xyczT = ImgUtils.swapAxes(xyzct, Axes.Z, Axes.CHANNEL);\n```\n",
+      "javadoc_description": "Returns a new `ImgPlus` with two axes swapped. The underlying data is a lazy permuted view (no pixel data is copied). Axis metadata (type, scale, unit) is reordered to match the new dimension order. Example: swap Z and Channel in an XYZCT image: \n```\nImgPlus<?> xyzct = ImgUtils.open(\"image.tif\");\n  ImgPlus<?> xyczT = ImgUtils.swapAxes(xyzct, Axes.Z, Axes.CHANNEL);\n```\n",
       "category": "Utilities",
       "deprecated": false,
       "since_version": null,
       "see_also": [],
       "examples": [
-        "ImgPlus<?> xyzct = ImgUtils.open(\"image.tif\");\n   ImgPlus<?> xyczT = ImgUtils.swapAxes(xyzct, Axes.Z, Axes.CHANNEL);",
-        "ImgPlus<?> xyzct = ImgUtils.open(\"image.tif\");\n   ImgPlus<?> xyczT = ImgUtils.swapAxes(xyzct, Axes.Z, Axes.CHANNEL);"
+        "ImgPlus<?> xyzct = ImgUtils.open(\"image.tif\");\n  ImgPlus<?> xyczT = ImgUtils.swapAxes(xyzct, Axes.Z, Axes.CHANNEL);",
+        "ImgPlus<?> xyzct = ImgUtils.open(\"image.tif\");\n  ImgPlus<?> xyczT = ImgUtils.swapAxes(xyzct, Axes.Z, Axes.CHANNEL);"
       ]
+    },
+    {
+      "name": "toFloatView",
+      "overloads": [
+        {
+          "signature": "toFloatView(RandomAccessibleInterval) -> RandomAccessibleInterval",
+          "params": [
+            {
+              "name": "rai",
+              "type": "Any",
+              "java_type": "RandomAccessibleInterval",
+              "description": "- the source rai",
+              "javadoc_name": "rai"
+            }
+          ],
+          "return_type": "Any",
+          "java_return_type": "RandomAccessibleInterval",
+          "return_description": "the float view",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: toFloatView",
+      "javadoc_description": "Lazy view of a `RandomAccessibleInterval` as 32-bit floats (no pixels are copied)",
+      "category": "Visualization",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
     },
     {
       "name": "toImagePlus",
@@ -2453,6 +2569,50 @@
       "examples": []
     },
     {
+      "name": "worldToVoxelBounds",
+      "overloads": [
+        {
+          "signature": "worldToVoxelBounds(BoundingBox, double[], double[]) -> long[][]",
+          "params": [
+            {
+              "name": "box",
+              "type": "BoundingBox",
+              "java_type": "BoundingBox",
+              "description": "- the box, in world coordinates",
+              "javadoc_name": "box"
+            },
+            {
+              "name": "origin",
+              "type": "List[float]",
+              "java_type": "double[]",
+              "description": "",
+              "javadoc_name": "param_1"
+            },
+            {
+              "name": "spacing",
+              "type": "List[float]",
+              "java_type": "double[]",
+              "description": "",
+              "javadoc_name": "param_2"
+            }
+          ],
+          "return_type": "List[List[int]]",
+          "java_return_type": "long[][]",
+          "return_description": "{min, max} where each is {x, y, z} (inclusive voxel indices)",
+          "throws": {
+            "IllegalArgumentException": "- if the box is unset"
+          }
+        }
+      ],
+      "documentation": "Java method: worldToVoxelBounds",
+      "javadoc_description": "Converts a bounding box in calibrated (world) coordinates to voxel indices of a grid defined by its origin and spacing: `voxel = (world - origin) / spacing`. The lower corner is floored and the upper corner ceiled, so the returned interval always contains the box. The result is not clamped to any image extent.",
+      "category": "Utilities",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
       "name": "wrapWithAxes",
       "overloads": [
         {
@@ -2583,24 +2743,26 @@
   "deprecated": true,
   "since_version": null,
   "see_also": [
-    "crop(RandomAccessibleInterval, long[], long[], long)",
-    "isLabelImage(RandomAccessibleInterval, int)",
-    "Object",
+    "saveAsOmeZarr(ImgPlus, File, int, java.util.function.Consumer)",
+    "wrapWithSpacing(RandomAccessibleInterval, double[], String)",
     "for extracting specific C/T indices",
+    "crop(RandomAccessibleInterval, long[], long[], long)",
+    "crop(ImgPlus, long[], long[], boolean)",
+    "Object",
     "maxProjectionWithDepth(RandomAccessibleInterval, int, long, long)",
-    "wrapWithSpacing(RandomAccessibleInterval, double[], String)"
+    "isLabelImage(RandomAccessibleInterval, int)"
   ],
   "enhancement_metadata": {
     "matching_statistics": {
-      "total_javadoc_methods": 76,
-      "total_json_methods": 58,
-      "total_matches": 76,
-      "exact_matches": 76,
+      "total_javadoc_methods": 81,
+      "total_json_methods": 61,
+      "total_matches": 81,
+      "exact_matches": 81,
       "signature_matches": 0,
       "fuzzy_matches": 0,
       "name_only_matches": 0,
       "unmatched_javadoc": 0,
-      "unmatched_json": -18,
+      "unmatched_json": -20,
       "match_percentage": 100.0
     },
     "unmatched_javadoc_methods": 0,

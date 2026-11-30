@@ -1,9 +1,9 @@
 {
   "class_name": "ImpUtils",
   "package": "sc.fiji.snt.util",
-  "extracted_at": "2026-11-02T00:24:01.638792",
+  "extracted_at": "2026-11-29T22:33:20.232895",
   "extractor_version": "2.0.0",
-  "enhancement_timestamp": "2026-11-05T07:43:36.833974",
+  "enhancement_timestamp": "2026-11-29T22:39:43.140748",
   "enhancement_version": "1.0.0",
   "methods": [
     {
@@ -572,6 +572,41 @@
       "examples": []
     },
     {
+      "name": "fromComponent",
+      "overloads": [
+        {
+          "signature": "fromComponent(String, Component) -> ImagePlus",
+          "params": [
+            {
+              "name": "title",
+              "type": "str",
+              "java_type": "String",
+              "description": "- the title of the returned image",
+              "javadoc_name": "title"
+            },
+            {
+              "name": "component",
+              "type": "Any",
+              "java_type": "Component",
+              "description": "",
+              "javadoc_name": "param_1"
+            }
+          ],
+          "return_type": "Any",
+          "java_return_type": "ImagePlus",
+          "return_description": "the image, or `null` if the component could not be painted",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: fromComponent",
+      "javadoc_description": "Paints a Swing/AWT component into an `ImagePlus` (RGB). See `paintToBufferedImage(Component)`.",
+      "category": "Utilities",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
       "name": "getCT",
       "overloads": [
         {
@@ -683,6 +718,34 @@
       "see_also": [
         "for an independent copy"
       ],
+      "examples": []
+    },
+    {
+      "name": "getCropMetadata",
+      "overloads": [
+        {
+          "signature": "getCropMetadata(ImagePlus) -> CropMetadata",
+          "params": [
+            {
+              "name": "imp",
+              "type": "Any",
+              "java_type": "ImagePlus",
+              "description": "- the image",
+              "javadoc_name": "imp"
+            }
+          ],
+          "return_type": "Any",
+          "java_return_type": "CropMetadata",
+          "return_description": "the metadata, or null if the image has none (or it could not be parsed)",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: getCropMetadata",
+      "javadoc_description": "Retrieves the metadata stored by `setCropMetadata(ImagePlus, long[], int, int)`.",
+      "category": "Getters",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
       "examples": []
     },
     {
@@ -1386,6 +1449,34 @@
       "examples": []
     },
     {
+      "name": "paintToBufferedImage",
+      "overloads": [
+        {
+          "signature": "paintToBufferedImage(Component) -> BufferedImage",
+          "params": [
+            {
+              "name": "component",
+              "type": "Any",
+              "java_type": "Component",
+              "description": "- the component to be painted",
+              "javadoc_name": "component"
+            }
+          ],
+          "return_type": "Any",
+          "java_return_type": "BufferedImage",
+          "return_description": "the painted image, or `null` if the component is null, has no size, or could not be painted",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: paintToBufferedImage",
+      "javadoc_description": "Paints a Swing/AWT component into an image. The painting is performed on the Event Dispatch Thread.",
+      "category": "Visualization",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
       "name": "previousZoomLevel",
       "overloads": [
         {
@@ -1652,6 +1743,55 @@
       "examples": []
     },
     {
+      "name": "setCropMetadata",
+      "overloads": [
+        {
+          "signature": "setCropMetadata(ImagePlus, long[], int, int) -> void",
+          "params": [
+            {
+              "name": "imp",
+              "type": "Any",
+              "java_type": "ImagePlus",
+              "description": "- the crop",
+              "javadoc_name": "imp"
+            },
+            {
+              "name": "voxelMin",
+              "type": "List[int]",
+              "java_type": "long[]",
+              "description": "",
+              "javadoc_name": "param_1"
+            },
+            {
+              "name": "channel",
+              "type": "int",
+              "java_type": "int",
+              "description": "",
+              "javadoc_name": "param_2"
+            },
+            {
+              "name": "frame",
+              "type": "int",
+              "java_type": "int",
+              "description": "",
+              "javadoc_name": "param_3"
+            }
+          ],
+          "return_type": "None",
+          "java_return_type": "void",
+          "return_description": "",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: setCropMetadata",
+      "javadoc_description": "Stores where a materialized crop comes from as image properties (see `ImagePlus.setProp(String, String)`), so that the information is saved with the image (e.g., in TIFF files) and can be recovered by `getCropMetadata(ImagePlus)`.",
+      "category": "Setters",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
       "name": "setIsDisplayCanvas",
       "overloads": [
         {
@@ -1772,6 +1912,34 @@
       "documentation": "Java method: setSliceLabels",
       "javadoc_description": "",
       "category": "Setters",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
+      "name": "snapshot",
+      "overloads": [
+        {
+          "signature": "snapshot(ImagePlus) -> ImagePlus",
+          "params": [
+            {
+              "name": "imp",
+              "type": "Any",
+              "java_type": "ImagePlus",
+              "description": "- the displayed image",
+              "javadoc_name": "imp"
+            }
+          ],
+          "return_type": "Any",
+          "java_return_type": "ImagePlus",
+          "return_description": "the snapshot, at the resolution of the screen, or `null` if the image has no visible canvas or it could not be rendered",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: snapshot",
+      "javadoc_description": "Renders the canvas of an image as currently displayed (zoom, overlays and custom painting included) into a new RGB image.",
+      "category": "Utilities",
       "deprecated": false,
       "since_version": null,
       "see_also": [],
@@ -2089,20 +2257,22 @@
     ],
     "implements": []
   },
-  "nested_classes": [],
+  "nested_classes": [
+    "ImpUtils.CropMetadata"
+  ],
   "deprecated": false,
   "since_version": null,
   "see_also": [
+    "zoomTo(ImagePlus, Collection, int)",
     "for an independent copy",
-    "Object",
-    "zoomTo(ImagePlus, Collection, int)"
+    "Object"
   ],
   "enhancement_metadata": {
     "matching_statistics": {
-      "total_javadoc_methods": 67,
-      "total_json_methods": 57,
-      "total_matches": 67,
-      "exact_matches": 67,
+      "total_javadoc_methods": 72,
+      "total_json_methods": 62,
+      "total_matches": 72,
+      "exact_matches": 72,
       "signature_matches": 0,
       "fuzzy_matches": 0,
       "name_only_matches": 0,

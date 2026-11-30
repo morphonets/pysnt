@@ -2,7 +2,7 @@ Filtered Method Index
 ====================
 
 Methods filtered by: category 'Visualization'
-Total matching methods: **62**
+Total matching methods: **67**
 
 Matching Methods
 ----------------
@@ -119,6 +119,10 @@ Matching Methods
      - :class:`ColorMaps`
      - ``List[Any]``
      - No description available
+   * - :meth:`SNTUI.materializeRegionInViewer`
+     - :class:`SNTUI`
+     - ``None``
+     - Same as `materializeRegionInViewer(Runnable)`
    * - :meth:`SNTService.newRecViewer`
      - :class:`SNTService`
      - ``Viewer3D``
@@ -139,6 +143,10 @@ Matching Methods
      - :class:`CrossSectionUtils`
      - ``None``
      - Paints an annular cross-section into a 3D output image. For each pixel in the annulus (between `innerRadius` and...
+   * - :meth:`ImpUtils.paintToBufferedImage`
+     - :class:`ImpUtils`
+     - ``Any``
+     - Paints a Swing/AWT component into an image. The painting is performed on the Event Dispatch Thread.
    * - :meth:`Bdv.renderFrames`
      - :class:`Bdv`
      - ``None``
@@ -175,6 +183,10 @@ Matching Methods
      - :class:`Bvv`
      - ``None``
      - No description available
+   * - :meth:`SeedManager.showDiscoveryHint`
+     - :class:`SeedManager`
+     - ``None``
+     - Shows a tip anchored to the "+" button, which lists the (probabilistic) seed detectors
    * - :meth:`SNTChart.showHeatmap`
      - :class:`SNTChart`
      - ``Any``
@@ -243,6 +255,14 @@ Matching Methods
      - :class:`BvvUtils`
      - ``None``
      - Registers all tracked fetch queues with the cache controls of `handle`, so that BVV advances them on every new frame...
+   * - :meth:`ImgUtils.toFloatView`
+     - :class:`ImgUtils`
+     - ``Any``
+     - Lazy view of a `RandomAccessibleInterval` as 32-bit floats (no pixels are copied)
+   * - :meth:`SNTUI.traceRegionInViewer`
+     - :class:`SNTUI`
+     - ``None``
+     - Selects a region in the active BDV/BVV viewer, materializes it, and opens the prompt for automated tracing of the...
    * - :meth:`SNT.updateAllViewers`
      - :class:`SNT`
      - ``None``
@@ -266,4 +286,4 @@ Matching Methods
 
 ----
 
-*Filtered index generated on 2026-11-05 07:43:37*
+*Filtered index generated on 2026-11-29 22:39:43*

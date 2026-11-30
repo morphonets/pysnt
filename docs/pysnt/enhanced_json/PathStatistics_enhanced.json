@@ -1,9 +1,9 @@
 {
   "class_name": "PathStatistics",
   "package": "sc.fiji.snt.analysis",
-  "extracted_at": "2026-11-02T00:24:01.676741",
+  "extracted_at": "2026-11-29T22:33:20.287495",
   "extractor_version": "2.0.0",
-  "enhancement_timestamp": "2026-11-05T07:43:36.815068",
+  "enhancement_timestamp": "2026-11-29T22:39:43.121841",
   "enhancement_version": "1.0.0",
   "methods": [
     {
@@ -2370,7 +2370,7 @@
       "documentation": "Constructors of PathStatistics"
     }
   ],
-  "javadoc_description": "A specialized version of `TreeStatistics` for analyzing individual paths without considering their connectivity relationships.\n\nPathStatistics provides morphometric analysis of neuronal paths while treating each path as an independent entity, rather than as part of a connected tree structure.\n\nKey differences from TreeStatistics:\n\n- No graph conversion - paths are analyzed independently\n\n- Branch-related metrics are redefined to work with individual paths\n\n- Supports path-specific measurements like Path ID and number of children\n\n- Provides individual path measurement capabilities\n\nExample usage: \n```\n// Analyze a single path\n PathStatistics stats = new PathStatistics(path);\n double length = stats.getMetric(\"Path length\").doubleValue();\n \n // Analyze multiple paths independently\n Collection<Path> paths = getPaths();\n PathStatistics multiStats = new PathStatistics(paths, \"My Analysis\");\n multiStats.measureIndividualPaths(Arrays.asList(\"Path length\", \"N. nodes\"), true);\n```\n",
+  "javadoc_description": "A specialized version of `TreeStatistics` for analyzing individual paths without considering their connectivity relationships.\n\nPathStatistics provides morphometric analysis of neuronal paths while treating each path as an independent entity, rather than as part of a connected tree structure.\n\nKey differences from TreeStatistics:\n\n- No graph conversion - paths are analyzed independently\n\n- Branch-related metrics are redefined to work with individual paths\n\n- Supports path-specific measurements like Path ID and number of children\n\n- Provides individual path measurement capabilities\n\nExample usage: \n```\n// Analyze a single path\nPathStatistics stats = new PathStatistics(path);\ndouble length = stats.getMetric(\"Path length\").doubleValue();\n\n// Analyze multiple paths independently\nCollection<Path> paths = getPaths();\nPathStatistics multiStats = new PathStatistics(paths, \"My Analysis\");\nmultiStats.measureIndividualPaths(Arrays.asList(\"Path length\", \"N. nodes\"), true);\n```\n",
   "inheritance": {
     "extends": [
       "TreeStatistics"
@@ -2378,22 +2378,22 @@
     "implements": []
   },
   "nested_classes": [],
-  "deprecated": false,
+  "deprecated": true,
   "since_version": null,
   "see_also": [
-    "Constant Field Values",
     "TreeStatistics.setExactMetricMatch(boolean)",
-    "StrahlerAnalyzer.getBranches()",
-    "TreeStatistics.getMetrics()",
-    "TreeStatistics.getInnerBranches()",
-    "Path",
-    "Tree",
-    "TreeStatistics.getPrimaryPaths()",
-    "TreeStatistics.getPrimaryBranches()",
     "TreeStatistics.getTerminalBranches()",
-    "StrahlerAnalyzer.getRootAssociatedBranches()",
+    "TreeStatistics.getPrimaryBranches()",
+    "TreeStatistics.getInnerBranches()",
     "StrahlerAnalyzer.getHighestBranchOrder()",
-    "TreeStatistics"
+    "Path",
+    "TreeStatistics.getMetrics()",
+    "Tree",
+    "TreeStatistics",
+    "Constant Field Values",
+    "StrahlerAnalyzer.getRootAssociatedBranches()",
+    "StrahlerAnalyzer.getBranches()",
+    "TreeStatistics.getPrimaryPaths()"
   ],
   "enhancement_metadata": {
     "matching_statistics": {

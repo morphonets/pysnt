@@ -69,6 +69,13 @@ Utilities Methods
    Description copied from class: ``AbstractBigViewer``
 
 
+.. py:method:: clearSlab()
+
+   Removes the slab set by ``setSlab(double)`` (restoring the camera clipping in place before the slab was set).
+
+   Must be called from the EDT (see ``pysnt.run_on_edt()``).
+
+
 Getters Methods
 ~~~~~~~~~~~~~~~
 
@@ -128,6 +135,11 @@ Getters Methods
    Returns the most recently created ``Bvv`` instance, or ``null`` if none has been created yet. Convenience accessor for scripts.
 
 
+.. py:method:: getMarkMode(SNT)
+
+   
+
+
 .. py:method:: getMarkerManager()
 
    Description copied from class: ``AbstractBigViewer``
@@ -183,7 +195,27 @@ Getters Methods
    The world-space point currently at the center of this viewer's display: the intensity-peak result of ``findSceneCenterMaxima()`` when available, otherwise the same focal-plane fallback used by ``AbstractBigViewer.getSceneCenter()``.
 
 
-.. py:method:: getSourceData(int, int)
+.. py:method:: getSlab()
+
+   Gets the slab set by ``setSlab(double)``.
+
+
+.. py:method:: getSlabAxis()
+
+   Gets the world axis currently aligned with the viewing (depth) direction, i.e., the axis along which ``getSlab()`` bounds are expressed.
+
+
+.. py:method:: getSourceCount()
+
+   
+
+
+.. py:method:: getSourceData(int)
+
+   
+
+
+.. py:method:: getSourceLevels(int)
 
    
 
@@ -194,6 +226,11 @@ Getters Methods
 
 
 .. py:method:: getSourcePaths()
+
+   
+
+
+.. py:method:: getSourcesAsImg(boolean, double[], String)
 
    
 
@@ -305,6 +342,11 @@ Setters Methods
    Sets the display range (min/max intensity) for all channels of a specific source group.
 
 
+.. py:method:: setMarkMode(SNT, MarkMode)
+
+   
+
+
 .. py:method:: setPathOverlayOffset(double, double, double)
 
    Offsets all paths being rendered. This allows for 'dislodging' paths from their underlying signal without altering their coordinates.
@@ -315,6 +357,13 @@ Setters Methods
 .. py:method:: setRenderSettleTime(long)
 
    
+
+
+.. py:method:: setSlab(double)
+
+   Restricts rendering to a slab of the specified thickness centered on a position along the current viewing axis. The view is moved so that the slab center is the plane in focus. The viewing axis is the one the view is currently aligned to (Z for the default XY view). Paths are clipped to the slab as well, unless *Slab Paths* was explicitly switched off in the controls. The thickness is clamped to the range allowed by the controls (one voxel to the full extent of the volume).
+
+   Must be called from the EDT (see ``pysnt.run_on_edt()``). For calibrated volumes this drives the *Slab View* controls, which stay in sync; the center is snapped to the voxel size along the viewing axis.
 
 
 .. py:method:: setTracingLockedByPause(boolean)
@@ -382,7 +431,7 @@ I/O Operations Methods
 
 .. py:method:: saveSnapshot(String)
 
-   Saves a snapshot of current scene as a PNG image to the specified path.
+   
 
 
 Other Methods
@@ -419,6 +468,11 @@ Other Methods
    
 
 
+.. py:method:: ensureActiveSourceSynced()
+
+   
+
+
 .. py:method:: findCenterRay()
 
    Returns the world-space endpoints of the perspective ray through the center of the viewer's display (its optical axis). Unlike ``findClickRay()``, this does not depend on the mouse cursor.
@@ -428,7 +482,7 @@ Other Methods
 
    Returns the world-space endpoints of the perspective ray through the current mouse cursor position: result[0] = near-clip world point, result[1] = far-clip world point. Returns null if the mouse is outside the display or the viewer is not initialized.
 
-   The ray correctly accounts for BVV's perspective projection (``pf = dCam/(dCam+viewerZ)``), giving a well-defined 3D ray for every screen pixel regardless of where the volume's focal plane sits. Use this instead of ``getGlobalMouseCoordinates(net.imglib2.RealPoint)`` when the Z coordinate of the picked point is important (e.g. landmark placement).
+   The ray correctly accounts for BVV's perspective projection (``pf = dCam/(dCam+viewerZ)``), giving a well-defined 3D ray for every screen pixel regardless of where the volume's focal plane sits. Use this instead of ``getGlobalMouseCoordinates(RealPoint)`` when the Z coordinate of the picked point is important (e.g. landmark placement).
 
 
 .. py:method:: findClickRayMaxima()
@@ -451,6 +505,11 @@ Other Methods
 .. py:method:: hideSecondaryData()
 
    Description copied from class: ``AbstractBigViewer``
+
+
+.. py:method:: notePicked(boolean)
+
+   
 
 
 .. py:method:: onSntActiveNodeChanged()
@@ -495,7 +554,7 @@ Other Methods
 
 .. py:method:: playback(List)
 
-   
+   Description copied from class: ``AbstractBigViewer``
 
 
 .. py:method:: promptGoTo()
@@ -549,6 +608,11 @@ Other Methods
 
 
 .. py:method:: stopPlayback()
+
+   
+
+
+.. py:method:: suspendTracing()
 
    
 

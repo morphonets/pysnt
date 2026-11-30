@@ -1,9 +1,9 @@
 {
   "class_name": "BookmarkManager",
   "package": "sc.fiji.snt",
-  "extracted_at": "2026-11-02T00:24:01.591950",
+  "extracted_at": "2026-11-29T22:33:20.172390",
   "extractor_version": "2.0.0",
-  "enhancement_timestamp": "2026-11-05T07:43:36.731215",
+  "enhancement_timestamp": "2026-11-29T22:39:43.048227",
   "enhancement_version": "1.0.0",
   "methods": [
     {
@@ -454,6 +454,26 @@
       "documentation": "Java method: clearSelection",
       "javadoc_description": "Clears the selection of bookmarks in the table. Does nothing if no selection exists.",
       "category": "Setters",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
+      "name": "deleteSelected",
+      "overloads": [
+        {
+          "signature": "deleteSelected() -> int",
+          "params": [],
+          "return_type": "int",
+          "java_return_type": "int",
+          "return_description": "the number of entries deleted",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: deleteSelected",
+      "javadoc_description": "Deletes the entries currently selected in the table (nothing is deleted if there is no selection)",
+      "category": "Utilities",
       "deprecated": false,
       "since_version": null,
       "see_also": [],
@@ -1088,24 +1108,24 @@
   "deprecated": false,
   "since_version": null,
   "see_also": [
-    "load(List)",
+    "save(File)",
     "Object",
-    "save(File)"
+    "load(List)"
   ],
   "enhancement_metadata": {
     "matching_statistics": {
-      "total_javadoc_methods": 41,
-      "total_json_methods": 23,
-      "total_matches": 39,
-      "exact_matches": 39,
+      "total_javadoc_methods": 43,
+      "total_json_methods": 24,
+      "total_matches": 40,
+      "exact_matches": 40,
       "signature_matches": 0,
       "fuzzy_matches": 0,
       "name_only_matches": 0,
-      "unmatched_javadoc": 2,
+      "unmatched_javadoc": 3,
       "unmatched_json": -16,
-      "match_percentage": 95.1
+      "match_percentage": 93.0
     },
-    "unmatched_javadoc_methods": 2,
+    "unmatched_javadoc_methods": 3,
     "unmatched_json_methods": 0,
     "enhancement_quality_score": 1.0
   }

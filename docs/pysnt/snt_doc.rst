@@ -108,6 +108,11 @@ Getters Methods
    
 
 
+.. py:method:: getChannelCount()
+
+   
+
+
 .. py:method:: getContext()
 
    
@@ -127,7 +132,7 @@ Getters Methods
 
    Gets the Image being traced as Dataset. If the loaded image has been closed, cached pixel data is returned as per ``getLoadedDataAsImp()``. If no resident ``ImagePlus`` exists at all (e.g., data streamed from disk/network, backed only by ``ctSlice3d``), a Dataset is instead built directly from ``getLoadedDataAsImg(boolean)``, so Dataset-only commands. Null is returned if no image data exists at all.
 
-   NB: in the streamed-data fallback, the returned Dataset only ever contains a single channel/ frame (whichever is currently active): ``ctSlice3d`` is a single C/T slice by construction. Commands that need every channel or frame simultaneously will still require a resident ``ImagePlus``.
+   NB: in Stream mode, the returned Dataset stacks every source of the active Bdv/Bvv as a (lazy) channel axis, and, only if paths exist on other frames than the current one, a time axis. If the sources cannot be stacked (e.g., mixed pixel types), it falls back to a single channel/frame (whichever is currently active): ``ctSlice3d`` is a single C/T slice by construction.
 
    NB2: a materialized crop (see ``isMaterializedCrop()``) always has a resident ``ImagePlus`` (the crop itself), so it never takes the streamed-data fallback above, returning the crop's own Dataset as-is, matching whatever ``buildMaterializedCrop(BoundingBox)`` captured (see ``getMaterializedCropChannel()``/``getMaterializedCropFrame()``).
 
@@ -202,14 +207,14 @@ Getters Methods
 
 .. py:method:: getFullImageDimensions()
 
-   Returns the dimensions of the full loaded image/dataset, even while a materialized crop (see ``materializeDisplayCanvas(BoundingBox)``) is installed as this session's own canvas. Unlike ``width``/``height``/``depth``, which temporarily reflect the crop's own (small) size for as long as it stays open (see ``installMaterializedCrop(sc.fiji.snt.SNT.MaterializedCrop)``), this always resolves against ``streamedSourceData`` (the pristine, pre-crop source) when one is cached, falling back to width/height/depth otherwise (i.e. no crop is open, or this is a classic/non-streamed session where streamedSourceData is never populated).
+   Returns the dimensions of the full loaded image/dataset, even while a materialized crop (see ``materializeDisplayCanvas(BoundingBox)``) is installed as this session's own canvas. Unlike ``width``/``height``/``depth``, which temporarily reflect the crop's own (small) size for as long as it stays open (see ``installMaterializedCrop(SNT.MaterializedCrop)``), this always resolves against ``streamedSourceData`` (the pristine, pre-crop source) when one is cached, falling back to width/height/depth otherwise (i.e. no crop is open, or this is a classic/non-streamed session where streamedSourceData is never populated).
 
-   Intended for callers that need the true dataset extent regardless of any transient crop, e.g. ``PathAndFillManager.writeXML(java.lang.String, boolean)`` when writing the ``<imagesize>`` element of a .traces file.
+   Intended for callers that need the true dataset extent regardless of any transient crop, e.g. ``PathAndFillManager.writeXML(String, boolean)`` when writing the ``<imagesize>`` element of a .traces file.
 
 
 .. py:method:: getFullSourceData()
 
-   Non-generic wrapper around ``getStreamedOrLoadedData()``, for callers outside this class that need the full, crop-independent source data - e.g. BDV/BVV's own tracing/search (shared by both viewers, see ``AbstractBigViewer``) or the Sigma preview palette, which must show data around the point actually clicked, not clamped to whatever (possibly smaller) crop happens to be materialized on the classic canvas at the same time. In classic (non-streamed) sessions this is simply ``getLoadedData()``, since no crop can ever be materialized there. Pair with ``getDefaultCanvasPixelOffset()`` for converting a click into a pixel index into this data.
+   Crop-independent data of any channel, in the same grid as ``getFullSourceData()``, at the current frame
 
 
 .. py:method:: getFullSourceDataAsImp()
@@ -434,6 +439,11 @@ Getters Methods
    
 
 
+.. py:method:: isPathInProgress()
+
+   
+
+
 .. py:method:: isSecondaryDataAvailable()
 
    Assesses if the 'secondary image' has been loaded into memory. Note that while some tracer Threads will load the image into memory, others may waive the loading to third party libraries
@@ -505,17 +515,9 @@ Setters Methods
 
 .. py:method:: setChannelAndFrame(int, int)
 
-   Sets the channel/frame (1-based, IJ hyperstack convention) to be associated with subsequently traced paths (via ``Path.setCTposition(int, int)``), and, for 
+   Sets the channel/frame (1-based, IJ hyperstack convention) to be associated with subsequently traced paths (via ``Path.setCTposition(int, int)``), and, for ``manualTrace(SNTPoint, SNTPoint, PointInImage)``, with the pixel data A* search reads (see ``setImageData(RandomAccessibleInterval)``).
 
-
-   ::
-
-       manualTrace(sc.fiji.snt.util.SNTPoint, sc.fiji.snt.util.SNTPoint, sc.fiji.snt.util.PointInImage)
-
-
-   , with the pixel data A* search reads (see ``setImageData(net.imglib2.RandomAccessibleInterval<?>)``).
-
-   Useful alongside ``setImageData(net.imglib2.RandomAccessibleInterval<?>)``/``setImageMetadata(int, int, int, double, double, double, java.lang.String)`` when pixel data comes from a source with no single, already-loaded multichannel/multi-timepoint array to index into (e.g. each channel of a BigDataViewer/SpimData or N5/Zarr source is its own separate object): callers are responsible for keeping the three in sync when the active channel/timepoint changes.
+   Useful alongside ``setImageData(RandomAccessibleInterval)``/``setImageMetadata(int, int, int, double, double, double, String)`` when pixel data comes from a source with no single, already-loaded multichannel/multi-timepoint array to index into (e.g. each channel of a BigDataViewer/SpimData or N5/Zarr source is its own separate object): callers are responsible for keeping the three in sync when the active channel/timepoint changes.
 
 
 .. py:method:: setCostType(CostType)
@@ -572,7 +574,7 @@ Setters Methods
 
    Directly sets the image data backing A* search, without requiring an ``ImgPlus`` wrapper. Useful when pixel data comes from a source whose ``RandomAccessibleInterval`` is already resolved elsewhere (e.g., a BigDataViewer/SpimData ``ImgLoader``, or a BDV/BVV ``Source``), and building/discarding a full ``ImgPlus`` just to satisfy ``SNT(ImgPlus)`` would be wasteful, or would not preserve lazy/chunked access the way the original object does.
 
-   Callers remain responsible for also calling ``setImageMetadata(int, int, int, double, double, double, java.lang.String)`` (or equivalent) with matching dimensions/calibration; this method does not attempt to infer them from ``data``.
+   Callers remain responsible for also calling ``setImageMetadata(int, int, int, double, double, double, String)`` (or equivalent) with matching dimensions/calibration; this method does not attempt to infer them from ``data``.
 
    ``data``'s pixel type must be a ``RealType``; other types (e.g. ``ARGBType``) will throw a ``ClassCastException`` later, e.g., the first time A* search accesses a pixel.
 
@@ -649,7 +651,7 @@ Setters Methods
 
 .. py:method:: setWorldOriginOffset(double, double, double)
 
-   Sets a rigid world-space origin offset (in calibrated units) to be applied on top of the usual ``voxelIndex * spacing`` coordinate mapping. Not needed for a normally-loaded ``ImgPlus`` (its calibration/origin is assumed anchored at world (0,0,0)), but required when pixel data was wired in via ``setImageData(net.imglib2.RandomAccessibleInterval<?>)``/``setImageMetadata(int, int, int, double, double, double, java.lang.String)`` from a source whose own coordinate frame is *not* anchored at (0,0,0) - e.g. a BigDataViewer/N5 ``Source`` whose ``sourceTransform`` carries a translation (see ``BigDataLoaderCmd#applyFallbackCalibration``).
+   Sets a rigid world-space origin offset (in calibrated units) to be applied on top of the usual ``voxelIndex * spacing`` coordinate mapping. Not needed for a normally-loaded ``ImgPlus`` (its calibration/origin is assumed anchored at world (0,0,0)), but required when pixel data was wired in via ``setImageData(RandomAccessibleInterval)``/``setImageMetadata(int, int, int, double, double, double, String)`` from a source whose own coordinate frame is *not* anchored at (0,0,0) - e.g. a BigDataViewer/N5 ``Source`` whose ``sourceTransform`` carries a translation (see ``BigDataLoaderCmd#applyFallbackCalibration``).
 
    This offset is not applied automatically to coordinates read elsewhere in this class (e.g. manual tracing, A* search); callers that produce ``Tree``/``Path`` results from such a source are responsible for applying it themselves, e.g. via ``Tree.translate(double, double, double)``.
 
@@ -699,7 +701,7 @@ Visualization Methods
 
 .. py:method:: showCorrespondencesTo(File, Color, double)
 
-   
+   Displays, in the Legacy 3D Viewer, the correspondences between the current reconstruction and another one.
 
 
 .. py:method:: showMIPOverlays(double)
@@ -800,9 +802,19 @@ Other Methods
    
 
 
+.. py:method:: consumeMaterializedCropNoticeSuppression(Class)
+
+   
+
+
 .. py:method:: createCanvas(ImagePlus, int)
 
    
+
+
+.. py:method:: cropFromImage(ImagePlus)
+
+   Recognizes an image saved from a materialized crop (see ``ImpUtils.getCropMetadata(ImagePlus)``) as a crop of this Stream-mode session's source. Nothing is installed: see ``installMaterializedCrop(MaterializedCrop)``.
 
 
 .. py:method:: deselectLastPath()
@@ -946,7 +958,7 @@ Other Methods
 
 .. py:method:: reloadImage(int, int)
 
-   
+   (Re)loads the pixel data of the image associated with this instance for the specified position. Does not require display canvases, so it is safe to call in headless mode (e.g., to load the data of an instance created with ``SNT(ImagePlus)``).
 
 
 .. py:method:: reloadZYXZpanes(int)
@@ -964,6 +976,11 @@ Other Methods
    
 
 
+.. py:method:: requireMaterializationFits(BoundingBox, boolean)
+
+   Checks that a region can be materialized: that it overlaps the loaded data, and that its (trimmed) size fits in the memory available
+
+
 .. py:method:: resolveVoxelBounds(BoundingBox, Calibration)
 
    As ``resolveVoxelBounds(BoundingBox, Calibration)``, but resolving against either this session's main streamed source or its secondary (filtered) image - see ``buildMaterializedCrop(BoundingBox, boolean)``.
@@ -971,7 +988,7 @@ Other Methods
 
 .. py:method:: sameXYZDimensionsAsTracingData(ImagePlus)
 
-   RAI-based overload of ``sameXYZDimensionsAsTracingData(ImagePlus)``, for candidate sources that never go through an ``ImagePlus`` at all (e.g. a big-data secondary layer resolved via ``SpimDataUtils.resolvePathToSource(String)``). Compares XYZ dimensions directly against ``getLoadedData()``, so unlike the ``ImagePlus`` overload this works the same regardless of whether ``MultiDThreePanes.xy`` exists.
+   RAI-based overload of ``sameXYZDimensionsAsTracingData(ImagePlus)``, for candidate sources that never go through an ``ImagePlus`` at all (e.g. a big-data secondary layer resolved via ``BigDataUtils.resolvePathToSource(String)``). Compares XYZ dimensions directly against ``getLoadedData()``, so unlike the ``ImagePlus`` overload this works the same regardless of whether ``MultiDThreePanes.xy`` exists.
 
 
 .. py:method:: seedStatsFromSubVolume(ImagePlus)
@@ -1007,6 +1024,16 @@ Other Methods
 .. py:method:: startUI()
 
    
+
+
+.. py:method:: suppressMaterializedCropNotice(Class)
+
+   Suppresses, once and for a few seconds, the notice that a command runs on the materialized crop only (see ``consumeMaterializedCropNoticeSuppression(Class)``), for workflows that materialize a crop for the very command they launch next, for which the notice would only confuse. Other commands are not affected
+
+
+.. py:method:: syncWithActiveSource()
+
+   In Stream mode, makes sure the channel/frame and pixel data held by this instance reflect the source currently active in the Bdv/Bvv viewer. Cheap if nothing changed since the last sync. No-op in other modes or if no viewer is active
 
 
 .. py:method:: threadStatus(SearchInterface, int)

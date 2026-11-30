@@ -1,9 +1,9 @@
 {
   "class_name": "SNTUtils",
   "package": "sc.fiji.snt",
-  "extracted_at": "2026-11-02T00:24:01.715844",
+  "extracted_at": "2026-11-29T22:33:20.337642",
   "extractor_version": "2.0.0",
-  "enhancement_timestamp": "2026-11-05T07:43:36.771869",
+  "enhancement_timestamp": "2026-11-29T22:39:43.084272",
   "enhancement_version": "1.0.0",
   "methods": [
     {
@@ -63,6 +63,26 @@
       ],
       "documentation": "Java method: csvQuoteAndPrint",
       "javadoc_description": "",
+      "category": "Utilities",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
+      "name": "doctorHint",
+      "overloads": [
+        {
+          "signature": "doctorHint() -> String",
+          "params": [],
+          "return_type": "str",
+          "java_return_type": "String",
+          "return_description": "the hint, without trailing period",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: doctorHint",
+      "javadoc_description": "Hint pointing at the SNT Doctor, adapted to how SNT is running",
       "category": "Utilities",
       "deprecated": false,
       "since_version": null,
@@ -621,6 +641,26 @@
       "examples": []
     },
     {
+      "name": "getImageJVersion",
+      "overloads": [
+        {
+          "signature": "getImageJVersion() -> String",
+          "params": [],
+          "return_type": "str",
+          "java_return_type": "String",
+          "return_description": "the version of the running ImageJ, e.g., \"ImageJ 2.17.0/1.54p\"",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: getImageJVersion",
+      "javadoc_description": "",
+      "category": "Getters",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
       "name": "getInstance",
       "overloads": [
         {
@@ -938,7 +978,7 @@
         }
       ],
       "documentation": "Java method: isReachable",
-      "javadoc_description": "Checks for whether `url`'s host can be reached, meant to be called before a real download/stream attempt (e.g., `downloadToTempFile(java.lang.String)`) so that a missing network connection surfaces as one clear message. est-effort: only http(s) URLs are actually probed; any other scheme (e.g. a bare host-less URI) is assumed reachable, deferring to the real caller",
+      "javadoc_description": "Checks for whether `url`'s host can be reached, meant to be called before a real download/stream attempt (e.g., `downloadToTempFile(String)`) so that a missing network connection surfaces as one clear message. est-effort: only http(s) URLs are actually probed; any other scheme (e.g. a bare host-less URI) is assumed reachable, deferring to the real caller",
       "category": "Getters",
       "deprecated": false,
       "since_version": null,
@@ -991,11 +1031,9 @@
       "documentation": "Java method: isReconstructionFile",
       "javadoc_description": "Checks if a file is a reconstruction file, optionally inspecting the header of .xml files (Neurolucida).",
       "category": "Getters",
-      "deprecated": false,
+      "deprecated": true,
       "since_version": null,
-      "see_also": [
-        "IOUtils.isReconstructionFile(File, boolean)"
-      ],
+      "see_also": [],
       "examples": []
     },
     {
@@ -1089,7 +1127,7 @@
         }
       ],
       "documentation": "Java method: openRemoteStream",
-      "javadoc_description": "Opens an `InputStream` to `url` with explicit connect/read timeouts, so a stalled or unreachable remote host fails with a clear `IOException` instead of hanging indefinitely - the default behavior of `URL.openStream()`, whose underlying `URLConnection` has no timeout at all unless one is set explicitly. Used for remote reconstruction/marker/demo files (e.g. `https://.../autotracings.traces`), which are typically small enough that a single bounded connection (rather than `runWithTimeout(java.util.concurrent.Callable<T>, long, java.lang.String)`'s background-thread wrapper) is enough.",
+      "javadoc_description": "Opens an `InputStream` to `url` with explicit connect/read timeouts, so a stalled or unreachable remote host fails with a clear `IOException` instead of hanging indefinitely - the default behavior of `URL.openStream()`, whose underlying `URLConnection` has no timeout at all unless one is set explicitly. Used for remote reconstruction/marker/demo files (e.g. `https://.../autotracings.traces`), which are typically small enough that a single bounded connection (rather than `runWithTimeout(Callable, long, String)`'s background-thread wrapper) is enough.",
       "category": "Utilities",
       "deprecated": false,
       "since_version": null,
@@ -1139,6 +1177,85 @@
       "documentation": "Java method: removeViewer",
       "javadoc_description": "",
       "category": "Setters",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
+      "name": "reportOutOfMemory",
+      "overloads": [
+        {
+          "signature": "reportOutOfMemory(String, String, Throwable) -> String",
+          "params": [
+            {
+              "name": "task",
+              "type": "str",
+              "java_type": "String",
+              "description": "- what was being done when memory ran out, e.g., \"searching for a path\"",
+              "javadoc_name": "task"
+            },
+            {
+              "name": "advice",
+              "type": "str",
+              "java_type": "String",
+              "description": "",
+              "javadoc_name": "param_1"
+            },
+            {
+              "name": "t",
+              "type": "Any",
+              "java_type": "Throwable",
+              "description": "",
+              "javadoc_name": "param_2"
+            }
+          ],
+          "return_type": "str",
+          "java_return_type": "String",
+          "return_description": "the message for the user",
+          "throws": {}
+        },
+        {
+          "signature": "reportOutOfMemory(String, String, Throwable, boolean) -> String",
+          "params": [
+            {
+              "name": "task",
+              "type": "str",
+              "java_type": "String",
+              "description": "",
+              "javadoc_name": null
+            },
+            {
+              "name": "advice",
+              "type": "str",
+              "java_type": "String",
+              "description": "",
+              "javadoc_name": null
+            },
+            {
+              "name": "t",
+              "type": "Any",
+              "java_type": "Throwable",
+              "description": "",
+              "javadoc_name": null
+            },
+            {
+              "name": "queueNotice",
+              "type": "bool",
+              "java_type": "boolean",
+              "description": "",
+              "javadoc_name": null
+            }
+          ],
+          "return_type": "str",
+          "java_return_type": "String",
+          "return_description": "",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: reportOutOfMemory",
+      "javadoc_description": "Logs an out-of-memory failure (including the heap state) and builds the message to be displayed to the user. Meant to be called from `catch (OutOfMemoryError)` blocks: it never throws, so that the caller's own clean up is not skipped. It does not display dialogs",
+      "category": "Utilities",
       "deprecated": false,
       "since_version": null,
       "see_also": [],
@@ -1400,7 +1517,7 @@
         }
       ],
       "documentation": "Java method: submitBackground",
-      "javadoc_description": "Submits `task` to a bounded background (daemon) thread and returns immediately with a handle to it, instead of waiting for it like `runWithTimeout(java.util.concurrent.Callable<T>, long, java.lang.String)` does. Use this when a caller needs to wait on the same operation more than once - e.g. a retry-prompt loop with a growing timeout budget - without restarting the operation from scratch on every attempt, which is what looping calls to `runWithTimeout(java.util.concurrent.Callable<T>, long, java.lang.String)` would do: each call submits a fresh task to a fresh executor and best-effort cancels it as soon as that call's own wait times out.",
+      "javadoc_description": "Submits `task` to a bounded background (daemon) thread and returns immediately with a handle to it, instead of waiting for it like `runWithTimeout(Callable, long, String)` does. Use this when a caller needs to wait on the same operation more than once - e.g. a retry-prompt loop with a growing timeout budget - without restarting the operation from scratch on every attempt, which is what looping calls to `runWithTimeout(Callable, long, String)` would do: each call submits a fresh task to a fresh executor and best-effort cancels it as soon as that call's own wait times out.",
       "category": "Utilities",
       "deprecated": false,
       "since_version": null,
@@ -1453,24 +1570,22 @@
   "since_version": null,
   "see_also": [
     "Constant Field Values",
-    "Object",
-    "IOUtils.isReconstructionFile(File)",
-    "IOUtils.isReconstructionFile(File, boolean)"
+    "Object"
   ],
   "enhancement_metadata": {
     "matching_statistics": {
-      "total_javadoc_methods": 57,
-      "total_json_methods": 45,
-      "total_matches": 54,
-      "exact_matches": 54,
+      "total_javadoc_methods": 60,
+      "total_json_methods": 48,
+      "total_matches": 58,
+      "exact_matches": 58,
       "signature_matches": 0,
       "fuzzy_matches": 0,
       "name_only_matches": 0,
-      "unmatched_javadoc": 3,
-      "unmatched_json": -9,
-      "match_percentage": 94.7
+      "unmatched_javadoc": 2,
+      "unmatched_json": -10,
+      "match_percentage": 96.7
     },
-    "unmatched_javadoc_methods": 3,
+    "unmatched_javadoc_methods": 2,
     "unmatched_json_methods": 0,
     "enhancement_quality_score": 1.0
   }

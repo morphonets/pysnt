@@ -101,7 +101,9 @@ class MouseLightQuerier:
 
 class NeuroMorphoLoader:
     """
-    Importer for retrieving SWC data from neuromorpho.org.
+    Importer for retrieving SWC data from neuromorpho.org. Besides downloading reconstructions, it exposes the metadata, morphometry and query endpoints of the NeuroMorpho REST API.
+
+Three versions of a reconstruction can be retrieved, see `NeuroMorphoLoader.Version`. By default, `NeuroMorphoLoader.Version.CCF` is requested, falling back to `NeuroMorphoLoader.Version.CNG` for cells without a CCF registration.
     
     **All Methods and Attributes:** See `NeuroMorphoLoader detailed documentation <../pysnt/io/neuromorpholoader_doc.html>`_.
     """

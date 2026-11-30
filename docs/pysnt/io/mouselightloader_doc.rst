@@ -119,6 +119,11 @@ Getters Methods
    Script-friendly method to extract the entire neuron as a collection of Paths.
 
 
+.. py:method:: getTrees(Collection, String)
+
+   Retrieves multiple neurons concurrently, reporting progress.
+
+
 .. py:method:: isDatabaseAvailable()
 
    Checks whether a connection to the MouseLight database can be established.
@@ -154,7 +159,7 @@ Other Methods
 
 .. py:method:: extractNodes(File, String)
 
-   
+   Extracts reconstruction(s) from a JSON file.
 
 
 .. py:method:: extractTrees(File, String)

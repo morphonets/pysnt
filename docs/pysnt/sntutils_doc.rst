@@ -101,6 +101,11 @@ Getters Methods
    
 
 
+.. py:method:: getImageJVersion()
+
+   
+
+
 .. py:method:: getInstance()
 
    
@@ -158,7 +163,7 @@ Getters Methods
 
 .. py:method:: isReachable(String, int)
 
-   Checks for whether ``url``'s host can be reached, meant to be called before a real download/stream attempt (e.g., ``downloadToTempFile(java.lang.String)``) so that a missing network connection surfaces as one clear message. est-effort: only http(s) URLs are actually probed; any other scheme (e.g. a bare host-less URI) is assumed reachable, deferring to the real caller
+   Checks for whether ``url``'s host can be reached, meant to be called before a real download/stream attempt (e.g., ``downloadToTempFile(String)``) so that a missing network connection surfaces as one clear message. est-effort: only http(s) URLs are actually probed; any other scheme (e.g. a bare host-less URI) is assumed reachable, deferring to the real caller
 
 
 .. py:method:: isReconstructionFile(File)
@@ -222,6 +227,11 @@ Other Methods
    
 
 
+.. py:method:: doctorHint()
+
+   Hint pointing at the SNT Doctor, adapted to how SNT is running
+
+
 .. py:method:: downloadAndExtractZip(String)
 
    Downloads a zip archive from the specified URL and extracts it to a fresh temporary directory. Both the downloaded archive and the extracted contents are marked for deletion on JVM exit; the archive itself is also deleted immediately once extraction succeeds, since it is not needed afterward.
@@ -269,12 +279,17 @@ Other Methods
 
 .. py:method:: openRemoteStream(String)
 
-   Opens an ``InputStream`` to ``url`` with explicit connect/read timeouts, so a stalled or unreachable remote host fails with a clear ``IOException`` instead of hanging indefinitely - the default behavior of ``URL.openStream()``, whose underlying ``URLConnection`` has no timeout at all unless one is set explicitly. Used for remote reconstruction/marker/demo files (e.g. ``https://.../autotracings.traces``), which are typically small enough that a single bounded connection (rather than ``runWithTimeout(java.util.concurrent.Callable<T>, long, java.lang.String)``'s background-thread wrapper) is enough.
+   Opens an ``InputStream`` to ``url`` with explicit connect/read timeouts, so a stalled or unreachable remote host fails with a clear ``IOException`` instead of hanging indefinitely - the default behavior of ``URL.openStream()``, whose underlying ``URLConnection`` has no timeout at all unless one is set explicitly. Used for remote reconstruction/marker/demo files (e.g. ``https://.../autotracings.traces``), which are typically small enough that a single bounded connection (rather than ``runWithTimeout(Callable, long, String)``'s background-thread wrapper) is enough.
 
 
 .. py:method:: randomPaths()
 
    Generates a list of random paths. Only useful for debugging purposes
+
+
+.. py:method:: reportOutOfMemory(String, String, Throwable)
+
+   Logs an out-of-memory failure (including the heap state) and builds the message to be displayed to the user. Meant to be called from ``catch (OutOfMemoryError)`` blocks: it never throws, so that the caller's own clean up is not skipped. It does not display dialogs
 
 
 .. py:method:: runWithTimeout(Callable, long, String)
@@ -303,7 +318,7 @@ Other Methods
 
 .. py:method:: submitBackground(Callable, String)
 
-   Submits ``task`` to a bounded background (daemon) thread and returns immediately with a handle to it, instead of waiting for it like ``runWithTimeout(java.util.concurrent.Callable<T>, long, java.lang.String)`` does. Use this when a caller needs to wait on the same operation more than once - e.g. a retry-prompt loop with a growing timeout budget - without restarting the operation from scratch on every attempt, which is what looping calls to ``runWithTimeout(java.util.concurrent.Callable<T>, long, java.lang.String)`` would do: each call submits a fresh task to a fresh executor and best-effort cancels it as soon as that call's own wait times out.
+   Submits ``task`` to a bounded background (daemon) thread and returns immediately with a handle to it, instead of waiting for it like ``runWithTimeout(Callable, long, String)`` does. Use this when a caller needs to wait on the same operation more than once - e.g. a retry-prompt loop with a growing timeout budget - without restarting the operation from scratch on every attempt, which is what looping calls to ``runWithTimeout(Callable, long, String)`` would do: each call submits a fresh task to a fresh executor and best-effort cancels it as soon as that call's own wait times out.
 
 
 .. py:method:: warn(String)

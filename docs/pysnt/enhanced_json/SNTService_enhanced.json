@@ -1,9 +1,9 @@
 {
   "class_name": "SNTService",
   "package": "sc.fiji.snt",
-  "extracted_at": "2026-11-02T00:24:01.708677",
+  "extracted_at": "2026-11-29T22:33:20.329254",
   "extractor_version": "2.0.0",
-  "enhancement_timestamp": "2026-11-05T07:43:36.743189",
+  "enhancement_timestamp": "2026-11-29T22:39:43.058809",
   "enhancement_version": "1.0.0",
   "methods": [
     {
@@ -682,7 +682,7 @@
         }
       ],
       "documentation": "Java method: initialize",
-      "javadoc_description": "Initializes SNT from an `ImgPlus` image. This is the imglib2 counterpart of `initialize(ImagePlus, boolean)`.",
+      "javadoc_description": "Initializes SNT from an `ImgPlus` image. This is the imglib2 counterpart of `initialize(ImagePlus, boolean)`.\n\nHeadless operation: in headless mode no display canvases are assembled, but the image data is still loaded so that tracing functions that do not require a GUI (e.g., `SNT.autoTraceSync(java.util.List, sc.fiji.snt.util.PointInImage)` or `AStarRefiner`) can be used. Note that instantiating `SNT` directly (e.g., `new SNT(imp)`) does *not* load pixel data: call `SNT.reloadImage(int, int)` afterwards.",
       "category": "Utilities",
       "deprecated": false,
       "since_version": null,
@@ -877,6 +877,42 @@
       "examples": []
     },
     {
+      "name": "newMeasureUI",
+      "overloads": [
+        {
+          "signature": "newMeasureUI() -> MeasureUI",
+          "params": [],
+          "return_type": "Any",
+          "java_return_type": "MeasureUI",
+          "return_description": "",
+          "throws": {}
+        },
+        {
+          "signature": "newMeasureUI(Collection) -> MeasureUI",
+          "params": [
+            {
+              "name": "trees",
+              "type": "List[Any]",
+              "java_type": "Collection",
+              "description": "- the trees to be measured",
+              "javadoc_name": "trees"
+            }
+          ],
+          "return_type": "Any",
+          "java_return_type": "MeasureUI",
+          "return_description": "The `MeasureUI` instance. Use `setVisible(true)` to display it",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: newMeasureUI",
+      "javadoc_description": "Instantiates a new Measurements dialog (not yet displayed) for the specified trees.",
+      "category": "Analysis",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
       "name": "newRecViewer",
       "overloads": [
         {
@@ -1010,29 +1046,29 @@
   "deprecated": true,
   "since_version": null,
   "see_also": [
-    "PathProfiler",
-    "demoTree(String)",
     "demoTrees()",
-    "demoTree()",
     "getTree(boolean)",
     "demoImage(String)",
     "initialize(ImagePlus, boolean)",
-    "demoTreeImage()",
+    "demoTree()",
     "Path.setNodeValues(double[])",
+    "PathProfiler",
+    "demoTreeImage()",
+    "demoTree(String)",
     "loadTree(Tree)"
   ],
   "enhancement_metadata": {
     "matching_statistics": {
-      "total_javadoc_methods": 42,
-      "total_json_methods": 34,
-      "total_matches": 41,
-      "exact_matches": 41,
+      "total_javadoc_methods": 44,
+      "total_json_methods": 35,
+      "total_matches": 43,
+      "exact_matches": 43,
       "signature_matches": 0,
       "fuzzy_matches": 0,
       "name_only_matches": 0,
       "unmatched_javadoc": 1,
-      "unmatched_json": -7,
-      "match_percentage": 97.6
+      "unmatched_json": -8,
+      "match_percentage": 97.7
     },
     "unmatched_javadoc_methods": 1,
     "unmatched_json_methods": 0,

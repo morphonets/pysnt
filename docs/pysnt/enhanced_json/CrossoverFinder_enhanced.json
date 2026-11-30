@@ -1,9 +1,9 @@
 {
   "class_name": "CrossoverFinder",
   "package": "sc.fiji.snt.util",
-  "extracted_at": "2026-11-02T00:24:01.603891",
+  "extracted_at": "2026-11-29T22:33:20.187427",
   "extractor_version": "2.0.0",
-  "enhancement_timestamp": "2026-11-05T07:43:36.702595",
+  "enhancement_timestamp": "2026-11-29T22:39:43.024162",
   "enhancement_version": "1.0.0",
   "methods": [
     {
@@ -57,7 +57,7 @@
       "documentation": "Constructors of CrossoverFinder"
     }
   ],
-  "javadoc_description": "Utility to detect crossover locations between paths: spatially close locations between paths that look like intersections in the image but are not topological joins in the traced graph.\n\nHere, a crossover is defined as a spatial location where two distinct paths approach within a distance threshold (in real units) for at least `minRunNodes` consecutive node pairs, but do not share an actual tracing node at that location. Optional geometric filtering by crossing angle is supported.\n\nUsage: \n```\nCrossoverFinder.Config cfg = new CrossoverFinder.Config()\n       .proximity(2.0)          // spatial threshold in spatially calibrated units (e.g., microns)\n       .thetaMinDeg(25)         // optional minimum crossing angle (0 to disable)\n       .minRunNodes(2)          // consecutive near-node pairs to accept a crossover event candidate\n       .sameCTOnly(true)        // ignore pairs from different channel/time\n       .includeSelfCrossovers(false) // whether crossover events within the same path should be detected\n   List<CrossoverFinder.CrossoverEvent> events = CrossoverFinder.find(paths, cfg);\n```\n",
+  "javadoc_description": "Utility to detect crossover locations between paths: spatially close locations between paths that look like intersections in the image but are not topological joins in the traced graph.\n\nHere, a crossover is defined as a spatial location where two distinct paths approach within a distance threshold (in real units) for at least `minRunNodes` consecutive node pairs, but do not share an actual tracing node at that location. Optional geometric filtering by crossing angle is supported.\n\nUsage: \n```\nCrossoverFinder.Config cfg = new CrossoverFinder.Config()\n      .proximity(2.0)          // spatial threshold in spatially calibrated units (e.g., microns)\n      .thetaMinDeg(25)         // optional minimum crossing angle (0 to disable)\n      .minRunNodes(2)          // consecutive near-node pairs to accept a crossover event candidate\n      .sameCTOnly(true)        // ignore pairs from different channel/time\n      .includeSelfCrossovers(false) // whether crossover events within the same path should be detected\n  List<CrossoverFinder.CrossoverEvent> events = CrossoverFinder.find(paths, cfg);\n```\n",
   "inheritance": {
     "extends": [
       "Object"

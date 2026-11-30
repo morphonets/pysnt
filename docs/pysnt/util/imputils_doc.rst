@@ -88,6 +88,11 @@ Getters Methods
    Returns a lightweight read-only view of a single channel as an ImageStack. Unlike ``getChannel(ImagePlus, int)``, the returned stack shares the underlying pixel arrays with the source image (no data copy), making it suitable for read-only access on large multichannel images.
 
 
+.. py:method:: getCropMetadata(ImagePlus)
+
+   Retrieves the metadata stored by ``setCropMetadata(ImagePlus, long[], int, int)``.
+
+
 .. py:method:: getCurrentImage()
 
    
@@ -170,6 +175,11 @@ Getters Methods
 
 Setters Methods
 ~~~~~~~~~~~~~~~
+
+
+.. py:method:: setCropMetadata(ImagePlus, long[], int, int)
+
+   Stores where a materialized crop comes from as image properties (see ``ImagePlus.setProp(String, String)``), so that the information is saved with the image (e.g., in TIFF files) and can be recovered by ``getCropMetadata(ImagePlus)``.
 
 
 .. py:method:: setIsDisplayCanvas(ImagePlus)
@@ -280,6 +290,11 @@ Other Methods
    
 
 
+.. py:method:: fromComponent(String, Component)
+
+   Paints a Swing/AWT component into an ``ImagePlus`` (RGB). See ``paintToBufferedImage(Component)``.
+
+
 .. py:method:: imageTypeToString(int)
 
    
@@ -303,6 +318,11 @@ Other Methods
 .. py:method:: open(File)
 
    
+
+
+.. py:method:: paintToBufferedImage(Component)
+
+   Paints a Swing/AWT component into an image. The painting is performed on the Event Dispatch Thread.
 
 
 .. py:method:: previousZoomLevel(double)
@@ -338,6 +358,11 @@ Other Methods
 .. py:method:: sameXYZDimensions(ImagePlus, ImagePlus)
 
    
+
+
+.. py:method:: snapshot(ImagePlus)
+
+   Renders the canvas of an image as currently displayed (zoom, overlays and custom painting included) into a new RGB image.
 
 
 .. py:method:: toDataset(ImagePlus)

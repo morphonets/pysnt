@@ -1,11 +1,67 @@
 {
   "class_name": "IOUtils",
   "package": "sc.fiji.snt.util",
-  "extracted_at": "2026-11-02T00:24:01.631874",
+  "extracted_at": "2026-11-29T22:33:20.221464",
   "extractor_version": "2.0.0",
-  "enhancement_timestamp": "2026-11-05T07:43:36.833670",
+  "enhancement_timestamp": "2026-11-29T22:39:43.140044",
   "enhancement_version": "1.0.0",
   "methods": [
+    {
+      "name": "countReconstructionEntries",
+      "overloads": [
+        {
+          "signature": "countReconstructionEntries(File) -> int",
+          "params": [
+            {
+              "name": "zip",
+              "type": "str",
+              "java_type": "File",
+              "description": "- the archive",
+              "javadoc_name": "zip"
+            }
+          ],
+          "return_type": "int",
+          "java_return_type": "int",
+          "return_description": "the number of entries (0 if the archive cannot be read)",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: countReconstructionEntries",
+      "javadoc_description": "Counts the entries of a zip archive that may be reconstruction files, see `isReconstructionEntry(String)`. May block on slow file systems: do not call it from the Event Dispatch Thread",
+      "category": "Utilities",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
+      "name": "deleteRecursively",
+      "overloads": [
+        {
+          "signature": "deleteRecursively(File) -> void",
+          "params": [
+            {
+              "name": "file",
+              "type": "str",
+              "java_type": "File",
+              "description": "- the file or folder to be deleted. Null allowed",
+              "javadoc_name": "file"
+            }
+          ],
+          "return_type": "None",
+          "java_return_type": "void",
+          "return_description": "",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: deleteRecursively",
+      "javadoc_description": "Deletes a file or folder, including its contents. Failures are ignored (best effort)",
+      "category": "Utilities",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
     {
       "name": "detectFormat",
       "overloads": [
@@ -60,6 +116,110 @@
       "examples": []
     },
     {
+      "name": "disposeHttpClient",
+      "overloads": [
+        {
+          "signature": "disposeHttpClient() -> void",
+          "params": [],
+          "return_type": "None",
+          "java_return_type": "void",
+          "return_description": "",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: disposeHttpClient",
+      "javadoc_description": "Releases the resources (idle connections and their threads) of the client returned by `httpClient()`. It is safe to call at any time: requests in progress are not interrupted and a new client is created on the next request",
+      "category": "Utilities",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
+      "name": "extractZip",
+      "overloads": [
+        {
+          "signature": "extractZip(File, Predicate) -> File",
+          "params": [
+            {
+              "name": "zipFile",
+              "type": "str",
+              "java_type": "File",
+              "description": "- the archive",
+              "javadoc_name": "zipFile"
+            },
+            {
+              "name": "entryFilter",
+              "type": "Any",
+              "java_type": "Predicate",
+              "description": "",
+              "javadoc_name": "param_1"
+            }
+          ],
+          "return_type": "str",
+          "java_return_type": "File",
+          "return_description": "the temporary directory holding the extracted contents",
+          "throws": {
+            "IOException": "- see extractZip(File, boolean)",
+            "extractZip(File, boolean)": ""
+          }
+        },
+        {
+          "signature": "extractZip(File, boolean) -> File",
+          "params": [
+            {
+              "name": "zipFile",
+              "type": "str",
+              "java_type": "File",
+              "description": "",
+              "javadoc_name": null
+            },
+            {
+              "name": "reconstructionsOnly",
+              "type": "bool",
+              "java_type": "boolean",
+              "description": "",
+              "javadoc_name": null
+            }
+          ],
+          "return_type": "str",
+          "java_return_type": "File",
+          "return_description": "",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: extractZip",
+      "javadoc_description": "Extracts the entries of a local zip archive accepted by a filter into a new temporary directory. Same safeguards as `extractZip(File, boolean)`.",
+      "category": "Utilities",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [
+        "isReconstructionEntry(String)",
+        "isSWCEntry(String)"
+      ],
+      "examples": []
+    },
+    {
+      "name": "getImageExtensions",
+      "overloads": [
+        {
+          "signature": "getImageExtensions() -> String[]",
+          "params": [],
+          "return_type": "List[str]",
+          "java_return_type": "String[]",
+          "return_description": "a new array of extensions",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: getImageExtensions",
+      "javadoc_description": "Returns the extensions (lower case, without the leading period) of the core image formats. See `IOUtils.FileType.IMAGE`",
+      "category": "Getters",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
       "name": "getReconstructionExtensions",
       "overloads": [
         {
@@ -67,12 +227,148 @@
           "params": [],
           "return_type": "List[str]",
           "java_return_type": "String[]",
-          "return_description": "a new array of extensions, e.g., \"swc\", \"traces\", etc.",
+          "return_description": "",
+          "throws": {}
+        },
+        {
+          "signature": "getReconstructionExtensions(boolean) -> String[]",
+          "params": [
+            {
+              "name": "includeXml",
+              "type": "bool",
+              "java_type": "boolean",
+              "description": "- whether \"xml\" should be included",
+              "javadoc_name": "includeXml"
+            }
+          ],
+          "return_type": "List[str]",
+          "java_return_type": "String[]",
+          "return_description": "a new array of extensions, e.g., \"traces\", \"swc\", \"eswc\", etc.",
           "throws": {}
         }
       ],
       "documentation": "Java method: getReconstructionExtensions",
-      "javadoc_description": "Returns the extensions (lower case, without the leading period) of the supported reconstruction formats that can be identified by name alone, i.e., not including Neurolucida .xml files",
+      "javadoc_description": "Returns the extensions (lower case, without the leading period) of the supported reconstruction formats, optionally including \"xml\". Neurolucida files cannot be told apart from other XML files by name, so \"xml\" is only suitable for, e.g., file choosers, with files being validated afterwards (see `isReconstructionFile(File, boolean)`)",
+      "category": "Getters",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
+      "name": "getType",
+      "overloads": [
+        {
+          "signature": "getType(File) -> FileType",
+          "params": [
+            {
+              "name": "file",
+              "type": "str",
+              "java_type": "File",
+              "description": "- the file name or path (leading folders are ignored). Null allowed",
+              "javadoc_name": "name"
+            }
+          ],
+          "return_type": "Any",
+          "java_return_type": "FileType",
+          "return_description": "the type of the file, `IOUtils.FileType.UNKNOWN` if it is not recognized",
+          "throws": {}
+        },
+        {
+          "signature": "getType(String) -> FileType",
+          "params": [
+            {
+              "name": "name",
+              "type": "str",
+              "java_type": "String",
+              "description": "",
+              "javadoc_name": null
+            }
+          ],
+          "return_type": "Any",
+          "java_return_type": "FileType",
+          "return_description": "",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: getType",
+      "javadoc_description": "Classifies a file from its name alone (case-insensitive). The file is not accessed",
+      "category": "Getters",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
+      "name": "httpClient",
+      "overloads": [
+        {
+          "signature": "httpClient() -> OkHttpClient",
+          "params": [],
+          "return_type": "Any",
+          "java_return_type": "OkHttpClient",
+          "return_description": "the shared client",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: httpClient",
+      "javadoc_description": "Gets the HTTP client shared by SNT's remote loaders (NeuroMorpho, MouseLight, etc.), creating it if needed. Sharing a single client reuses connections and avoids leaving a connection pool, with its background daemon threads for every request. Release it with `disposeHttpClient()`",
+      "category": "Utilities",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
+      "name": "isImageFile",
+      "overloads": [
+        {
+          "signature": "isImageFile(File) -> boolean",
+          "params": [
+            {
+              "name": "file",
+              "type": "str",
+              "java_type": "File",
+              "description": "- the file to be tested",
+              "javadoc_name": "file"
+            }
+          ],
+          "return_type": "bool",
+          "java_return_type": "boolean",
+          "return_description": "true if the extension is that of a core image format",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: isImageFile",
+      "javadoc_description": "Checks if a file is a core image, based on its extension only. See `IOUtils.FileType.IMAGE`",
+      "category": "Getters",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
+      "name": "isReconstructionEntry",
+      "overloads": [
+        {
+          "signature": "isReconstructionEntry(String) -> boolean",
+          "params": [
+            {
+              "name": "entryName",
+              "type": "str",
+              "java_type": "String",
+              "description": "",
+              "javadoc_name": "param_0"
+            }
+          ],
+          "return_type": "bool",
+          "java_return_type": "boolean",
+          "return_description": "",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: isReconstructionEntry",
+      "javadoc_description": "Whether a zip entry may be a reconstruction file: by name, and not hidden/macOS resource-fork debris",
       "category": "Getters",
       "deprecated": false,
       "since_version": null,
@@ -131,6 +427,62 @@
       "examples": []
     },
     {
+      "name": "isReconstructionZip",
+      "overloads": [
+        {
+          "signature": "isReconstructionZip(File) -> boolean",
+          "params": [
+            {
+              "name": "zip",
+              "type": "str",
+              "java_type": "File",
+              "description": "- the archive",
+              "javadoc_name": "zip"
+            }
+          ],
+          "return_type": "bool",
+          "java_return_type": "boolean",
+          "return_description": "true if the first entries of the archive include reconstruction files",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: isReconstructionZip",
+      "javadoc_description": "Checks if a zip archive holds reconstruction files (and no ROIs). See `sniffZip(File, int)`",
+      "category": "Getters",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
+      "name": "isSWCEntry",
+      "overloads": [
+        {
+          "signature": "isSWCEntry(String) -> boolean",
+          "params": [
+            {
+              "name": "entryName",
+              "type": "str",
+              "java_type": "String",
+              "description": "",
+              "javadoc_name": "param_0"
+            }
+          ],
+          "return_type": "bool",
+          "java_return_type": "boolean",
+          "return_description": "",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: isSWCEntry",
+      "javadoc_description": "Whether a zip entry is a SWC file: by name, and not hidden/macOS resource-fork debris",
+      "category": "Getters",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
       "name": "isSWCFile",
       "overloads": [
         {
@@ -157,6 +509,225 @@
       "since_version": null,
       "see_also": [],
       "examples": []
+    },
+    {
+      "name": "latestSession",
+      "overloads": [
+        {
+          "signature": "latestSession(File) -> File",
+          "params": [
+            {
+              "name": "sessionsDir",
+              "type": "str",
+              "java_type": "File",
+              "description": "- the folder holding \"SNT_Session_\" folders. Null allowed",
+              "javadoc_name": "sessionsDir"
+            }
+          ],
+          "return_type": "str",
+          "java_return_type": "File",
+          "return_description": "the latest session (by name), or null if none exists or the folder is missing/unreadable",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: latestSession",
+      "javadoc_description": "Returns the most recent session folder in a folder of sessions",
+      "category": "Utilities",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
+      "name": "listFiles",
+      "overloads": [
+        {
+          "signature": "listFiles(int, Predicate, File[]) -> List",
+          "params": [
+            {
+              "name": "maxFiles",
+              "type": "int",
+              "java_type": "int",
+              "description": "- the maximum number of files to return",
+              "javadoc_name": "maxFiles"
+            },
+            {
+              "name": "filter",
+              "type": "Any",
+              "java_type": "Predicate",
+              "description": "",
+              "javadoc_name": "param_1"
+            },
+            {
+              "name": "files",
+              "type": "List[str]",
+              "java_type": "File[]",
+              "description": "",
+              "javadoc_name": "param_2"
+            }
+          ],
+          "return_type": "List[Any]",
+          "java_return_type": "List",
+          "return_description": "the files found (empty if none)",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: listFiles",
+      "javadoc_description": "Flattens files and directories (searched recursively) into a list of files accepted by a filter. The search stops once `maxFiles` files have been found, does not descend more than 16 levels below the specified items, and does not follow symbolic links to folders below the specified items (which guards against cycles). Null entries and unreadable directories are skipped. May block on slow file systems: do not call it from the Event Dispatch Thread",
+      "category": "I/O Operations",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
+      "name": "listReconstructionFiles",
+      "overloads": [
+        {
+          "signature": "listReconstructionFiles(File[]) -> List",
+          "params": [
+            {
+              "name": "files",
+              "type": "List[str]",
+              "java_type": "File[]",
+              "description": "- the maximum number of files to return",
+              "javadoc_name": "maxFiles"
+            }
+          ],
+          "return_type": "List[Any]",
+          "java_return_type": "List",
+          "return_description": "the reconstruction files found (empty if none)",
+          "throws": {}
+        },
+        {
+          "signature": "listReconstructionFiles(int, File[]) -> List",
+          "params": [
+            {
+              "name": "maxFiles",
+              "type": "int",
+              "java_type": "int",
+              "description": "",
+              "javadoc_name": null
+            },
+            {
+              "name": "files",
+              "type": "List[str]",
+              "java_type": "File[]",
+              "description": "",
+              "javadoc_name": null
+            }
+          ],
+          "return_type": "List[Any]",
+          "java_return_type": "List",
+          "return_description": "",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: listReconstructionFiles",
+      "javadoc_description": "Flattens files and directories (searched recursively) into a list of reconstruction files, as defined by `isReconstructionFile(File, boolean)` with `sniffXml` set to true. The search stops once `maxFiles` files have been found, does not descend more than 16 levels below the specified items, and does not follow symbolic links to folders below the specified items (which guards against cycles). Null entries, unreadable directories and non-reconstruction files are skipped. May block on slow file systems: do not call it from the Event Dispatch Thread",
+      "category": "I/O Operations",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
+      "name": "listReconstructionSources",
+      "overloads": [
+        {
+          "signature": "listReconstructionSources(File[]) -> List",
+          "params": [
+            {
+              "name": "files",
+              "type": "List[str]",
+              "java_type": "File[]",
+              "description": "- the files and/or directories to be flattened. Null allowed",
+              "javadoc_name": "files"
+            }
+          ],
+          "return_type": "List[Any]",
+          "java_return_type": "List",
+          "return_description": "the sources found (empty if none)",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: listReconstructionSources",
+      "javadoc_description": "Flattens files and directories (searched recursively) into a list of sources that `Tree.listFromFile(String)` can read: reconstruction files (see `isReconstructionFile(File, boolean)` with `sniffXml` set to true) and zip archives of reconstructions (see `isReconstructionZip(File)`). Same limits as `listReconstructionFiles(File...)`. May block on slow file systems: do not call it from the Event Dispatch Thread",
+      "category": "Utilities",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
+      "name": "listTopLevelReconstructionFiles",
+      "overloads": [
+        {
+          "signature": "listTopLevelReconstructionFiles(File, int) -> List",
+          "params": [
+            {
+              "name": "dir",
+              "type": "str",
+              "java_type": "File",
+              "description": "- the folder to be searched",
+              "javadoc_name": "dir"
+            },
+            {
+              "name": "maxFiles",
+              "type": "int",
+              "java_type": "int",
+              "description": "",
+              "javadoc_name": "param_1"
+            }
+          ],
+          "return_type": "List[Any]",
+          "java_return_type": "List",
+          "return_description": "the reconstruction files found, sorted by name (empty if none)",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: listTopLevelReconstructionFiles",
+      "javadoc_description": "Lists the reconstruction files at the top level of a folder (not recursive), as defined by `isReconstructionFile(File, boolean)` with `sniffXml` set to true. Unlike `listReconstructionFiles(File...)`, the search is bounded: at most `maxFiles` files are returned (the first ones by name), and at most 10,000 folder entries are examined. Hidden files are skipped, symbolic links are not followed into folders, and an unreadable folder yields the files found so far. May block on slow file systems: do not call it from the Event Dispatch Thread",
+      "category": "I/O Operations",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
+      "name": "sniffZip",
+      "overloads": [
+        {
+          "signature": "sniffZip(File, int) -> ZipContents",
+          "params": [
+            {
+              "name": "zip",
+              "type": "str",
+              "java_type": "File",
+              "description": "- the archive",
+              "javadoc_name": "zip"
+            },
+            {
+              "name": "maxEntries",
+              "type": "int",
+              "java_type": "int",
+              "description": "",
+              "javadoc_name": "param_1"
+            }
+          ],
+          "return_type": "Any",
+          "java_return_type": "ZipContents",
+          "return_description": "the contents of the archive",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: sniffZip",
+      "javadoc_description": "Sniffs a zip archive: only the names of its first `maxEntries` entries are examined (the archive's central directory is read, but nothing is extracted). May block on slow file systems: do not call it from the Event Dispatch Thread",
+      "category": "Utilities",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
     }
   ],
   "fields": [],
@@ -169,24 +740,30 @@
     "implements": []
   },
   "nested_classes": [
-    "IOUtils.ReconstructionFormat"
+    "IOUtils.FileType",
+    "IOUtils.ReconstructionFormat",
+    "IOUtils.ZipContents"
   ],
   "deprecated": false,
   "since_version": null,
   "see_also": [
-    "Object"
+    "getReconstructionExtensions(boolean)",
+    "Constant Field Values",
+    "isReconstructionEntry(String)",
+    "Object",
+    "isSWCEntry(String)"
   ],
   "enhancement_metadata": {
     "matching_statistics": {
-      "total_javadoc_methods": 6,
-      "total_json_methods": 4,
-      "total_matches": 6,
-      "exact_matches": 6,
+      "total_javadoc_methods": 27,
+      "total_json_methods": 21,
+      "total_matches": 27,
+      "exact_matches": 27,
       "signature_matches": 0,
       "fuzzy_matches": 0,
       "name_only_matches": 0,
       "unmatched_javadoc": 0,
-      "unmatched_json": -2,
+      "unmatched_json": -6,
       "match_percentage": 100.0
     },
     "unmatched_javadoc_methods": 0,

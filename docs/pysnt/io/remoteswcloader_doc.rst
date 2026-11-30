@@ -79,6 +79,11 @@ Getters Methods
    
 
 
+.. py:method:: getTrees(Collection, int, ProgressListener, BooleanSupplier)
+
+   Retrieves multiple reconstructions concurrently, see ``RemoteRetriever``.
+
+
 .. py:method:: isDatabaseAvailable()
 
    
@@ -88,9 +93,9 @@ Other Methods
 ~~~~~~~~~~~~~
 
 
-.. py:method:: download(String, File)
+.. py:method:: openReader(String)
 
-   
+   Opens a character stream to a remote text resource using the shared HTTP client. Transient failures (HTTP 429 and 5xx) are retried a couple of times with increasing delays. Closing the reader releases the connection
 
 
 See Also

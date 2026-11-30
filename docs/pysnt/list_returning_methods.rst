@@ -2,7 +2,7 @@ Filtered Method Index
 ====================
 
 Methods filtered by: return type containing 'List'
-Total matching methods: **319**
+Total matching methods: **340**
 
 Matching Methods
 ----------------
@@ -47,6 +47,14 @@ Matching Methods
      - :class:`ImpUtils`
      - ``List[Any]``
      - Creates ImgPlus axes from IJ1 Calibration
+   * - :meth:`NodeStatistics.centroid`
+     - :class:`NodeStatistics`
+     - ``List[float]``
+     - No description available
+   * - :meth:`NodeStatistics.clusterByProximity`
+     - :class:`NodeStatistics`
+     - ``List[Any]``
+     - Groups points that lie within `threshold` of each other using agglomerative clustering with centroid linkage: the...
    * - :meth:`Viewer3D.colorCode`
      - :class:`Viewer3D`
      - ``List[float]``
@@ -483,6 +491,14 @@ Matching Methods
      - :class:`Path`
      - ``List[float]``
      - Returns the complete 3D orientation of this path's extension direction as spherical coordinates using...
+   * - :meth:`NeuroMorphoLoader.getFieldValues`
+     - :class:`NeuroMorphoLoader`
+     - ``List[Any]``
+     - Lists the values present in the database for a neuron field.
+   * - :meth:`NeuroMorphoLoader.getFields`
+     - :class:`NeuroMorphoLoader`
+     - ``List[Any]``
+     - Lists the neuron fields that can be used in queries.
    * - :meth:`MultiSpectralRefiner.getFinalNodeCosts`
      - :class:`MultiSpectralRefiner`
      - ``List[float]``
@@ -539,6 +555,10 @@ Matching Methods
      - :class:`MouseLightQuerier`
      - ``List[Any]``
      - Gets neuron IDs matching the specified collection of IDs or DOIs.
+   * - :meth:`IOUtils.getImageExtensions`
+     - :class:`IOUtils`
+     - ``List[str]``
+     - Returns the extensions (lower case, without the leading period) of the core image formats. See `IOUtils.FileType.IMAGE`
    * - :meth:`SNTChart.getImages`
      - :class:`SNTChart`
      - ``List[Any]``
@@ -675,6 +695,10 @@ Matching Methods
      - :class:`GrowthAnalysisResults`
      - ``List[Any]``
      - No description available
+   * - :meth:`NeuroMorphoLoader.getNeuronNames`
+     - :class:`NeuroMorphoLoader`
+     - ``List[Any]``
+     - Same as `getNeuronNames(Map)`, but stops after retrieving the specified number of names.
    * - :meth:`SNTPrefs.getNextImgExtensions`
      - :class:`SNTPrefs`
      - ``List[Any]``
@@ -834,7 +858,7 @@ Matching Methods
    * - :meth:`IOUtils.getReconstructionExtensions`
      - :class:`IOUtils`
      - ``List[str]``
-     - Returns the extensions (lower case, without the leading period) of the supported reconstruction formats that can be...
+     - Returns the extensions (lower case, without the leading period) of the supported reconstruction formats, optionally...
    * - :meth:`SNTUtils.getReconstructionFiles`
      - :class:`SNTUtils`
      - ``List[str]``
@@ -915,6 +939,10 @@ Matching Methods
      - :class:`MultiTreeColorMapper`
      - ``List[Any]``
      - Gets the list of single-value mapping metrics.
+   * - :meth:`Bvv.getSlab`
+     - :class:`Bvv`
+     - ``List[float]``
+     - Gets the slab set by `setSlab(double)`.
    * - :meth:`ImpUtils.getSliceLabels`
      - :class:`ImpUtils`
      - ``List[Any]``
@@ -923,6 +951,14 @@ Matching Methods
      - :class:`Tree`
      - ``List[Any]``
      - Gets the list of all nodes tagged as `Path.SWC_SOMA`.
+   * - :meth:`Bdv.getSourceLevels`
+     - :class:`Bdv`
+     - ``List[Any]``
+     - No description available
+   * - :meth:`Bvv.getSourceLevels`
+     - :class:`Bvv`
+     - ``List[Any]``
+     - No description available
    * - :meth:`Bdv.getSourcePaths`
      - :class:`Bdv`
      - ``List[Any]``
@@ -987,6 +1023,18 @@ Matching Methods
      - :class:`DirectedWeightedGraph`
      - ``List[Any]``
      - No description available
+   * - :meth:`FlyCircuitLoader.getTrees`
+     - :class:`FlyCircuitLoader`
+     - ``List[Any]``
+     - No description available
+   * - :meth:`MouseLightLoader.getTrees`
+     - :class:`MouseLightLoader`
+     - ``List[Any]``
+     - Retrieves multiple neurons concurrently, reporting progress.
+   * - :meth:`NeuroMorphoLoader.getTrees`
+     - :class:`NeuroMorphoLoader`
+     - ``List[Any]``
+     - Retrieves multiple neurons concurrently, see `RemoteRetriever`.
    * - :meth:`NeurolucidaImporter.getTrees`
      - :class:`NeurolucidaImporter`
      - ``List[Any]``
@@ -995,6 +1043,10 @@ Matching Methods
      - :class:`PathAndFillManager`
      - ``List[Any]``
      - Returns all the paths associated with this PathAndFillManager instance, grouped by Tree.
+   * - :meth:`RemoteSWCLoader.getTrees`
+     - :class:`RemoteSWCLoader`
+     - ``List[Any]``
+     - Retrieves multiple reconstructions concurrently, see `RemoteRetriever`.
    * - :meth:`SNTService.getTrees`
      - :class:`SNTService`
      - ``List[Any]``
@@ -1078,7 +1130,7 @@ Matching Methods
    * - :meth:`PathAndFillManager.importSWCs`
      - :class:`PathAndFillManager`
      - ``List[Any]``
-     - Imports a group of SWC files (Remote URLs supported).
+     - Same as `importSWCs(Map, ColorRGB)`, but reports progress. UI updates (Path Manager, bounding box) are suppressed while...
    * - :meth:`Profile.lengths`
      - :class:`Profile`
      - ``List[Any]``
@@ -1087,6 +1139,10 @@ Matching Methods
      - :class:`Profile`
      - ``List[float]``
      - No description available
+   * - :meth:`BigDataUtils.levelOrigin`
+     - :class:`BigDataUtils`
+     - ``List[float]``
+     - World position of voxel (0, 0, 0) of a resolution level of a source
    * - :meth:`SeedOverlay.list`
      - :class:`SeedOverlay`
      - ``List[Any]``
@@ -1099,6 +1155,10 @@ Matching Methods
      - :class:`PlausibilityCalibrator`
      - ``List[str]``
      - No description available
+   * - :meth:`IOUtils.listFiles`
+     - :class:`IOUtils`
+     - ``List[Any]``
+     - Flattens files and directories (searched recursively) into a list of files accepted by a filter. The search stops once...
    * - :meth:`Tree.listFromDir`
      - :class:`Tree`
      - ``List[Any]``
@@ -1107,6 +1167,22 @@ Matching Methods
      - :class:`Tree`
      - ``List[Any]``
      - Retrieves a list of `Tree`s from a single file.
+   * - :meth:`IOUtils.listReconstructionFiles`
+     - :class:`IOUtils`
+     - ``List[Any]``
+     - Flattens files and directories (searched recursively) into a list of reconstruction files, as defined by...
+   * - :meth:`IOUtils.listReconstructionSources`
+     - :class:`IOUtils`
+     - ``List[Any]``
+     - Flattens files and directories (searched recursively) into a list of sources that `Tree.listFromFile(String)` can read:...
+   * - :meth:`IOUtils.listTopLevelReconstructionFiles`
+     - :class:`IOUtils`
+     - ``List[Any]``
+     - Lists the reconstruction files at the top level of a folder (not recursive), as defined by `isReconstructionFile(File,...
+   * - :meth:`NodeStatistics.matchAcrossPartitions`
+     - :class:`NodeStatistics`
+     - ``List[Any]``
+     - Matches points across partitions (e.g., channels): the points of the first partition are the references, and each is...
    * - :meth:`SpectralSimilarity.nodeToPixelCoords`
      - :class:`SpectralSimilarity`
      - ``List[int]``
@@ -1210,7 +1286,7 @@ Matching Methods
    * - :meth:`Bdv.show`
      - :class:`Bdv`
      - ``List[Any]``
-     - Opens sources loaded from an N5 or OME-Zarr container (see `SpimDataUtils.resolvePathToSource(String)`). Unlike...
+     - Opens sources loaded from an N5 or OME-Zarr container (see `BigDataUtils.resolvePathToSource(String)`). Unlike...
    * - :meth:`Bvv.show`
      - :class:`Bvv`
      - ``List[Any]``
@@ -1283,10 +1359,18 @@ Matching Methods
      - :class:`SparseGWDTTracer`
      - ``List[Any]``
      - No description available
+   * - :meth:`BigDataUtils.transformScale`
+     - :class:`BigDataUtils`
+     - ``List[float]``
+     - Scale of the transform of a resolution level of a source, per axis: the length of each column of the source-to-world...
    * - :meth:`MultiViewer3D.viewers`
      - :class:`MultiViewer3D`
      - ``List[Any]``
      - No description available
+   * - :meth:`ImgUtils.worldToVoxelBounds`
+     - :class:`ImgUtils`
+     - ``List[List[int]]``
+     - Converts a bounding box in calibrated (world) coordinates to voxel indices of a grid defined by its origin and spacing:...
    * - :meth:`Detection.xyzct`
      - :class:`Detection`
      - ``List[float]``
@@ -1294,4 +1378,4 @@ Matching Methods
 
 ----
 
-*Filtered index generated on 2026-11-05 07:43:37*
+*Filtered index generated on 2026-11-29 22:39:43*

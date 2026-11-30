@@ -55,7 +55,7 @@
 
 SNT's BigDataViewer-based 2D slice viewer.
 
-Complements ``Bvv`` for images where orthographic 2D slice navigation is preferable over GPU volume rendering. Because BDV uses orthographic projection, cursor coordinates returned by ``AbstractViewerPanel.getGlobalMouseCoordinates(net.imglib2.RealPositionable)`` are unambiguous at the current slice depth, making marker placement more accurate than in BVV.
+Complements ``Bvv`` for images where orthographic 2D slice navigation is preferable over GPU volume rendering. Because BDV uses orthographic projection, cursor coordinates returned by ``AbstractViewerPanel.getGlobalMouseCoordinates(RealPositionable)`` are unambiguous at the current slice depth, making marker placement more accurate than in BVV.
 
 This class extends ``AbstractBigViewer`` and shares tree management, calibration, and bookmark infrastructure with ``Bvv``.
 
@@ -151,6 +151,11 @@ Getters Methods
    Returns the most recently created ``Bdv`` instance, or ``null``. Convenience accessor for scripts.
 
 
+.. py:method:: getMarkMode(SNT)
+
+   
+
+
 .. py:method:: getMarkerManager()
 
    Description copied from class: ``AbstractBigViewer``
@@ -196,7 +201,17 @@ Getters Methods
    
 
 
-.. py:method:: getSourceData(int, int)
+.. py:method:: getSourceCount()
+
+   
+
+
+.. py:method:: getSourceData(int)
+
+   
+
+
+.. py:method:: getSourceLevels(int)
 
    
 
@@ -207,6 +222,11 @@ Getters Methods
 
 
 .. py:method:: getSourcePaths()
+
+   
+
+
+.. py:method:: getSourcesAsImg(boolean, double[], String)
 
    
 
@@ -290,6 +310,11 @@ Setters Methods
    Switches between frustum (radius-based) and centerline rendering. Invalidates the overlay cache and requests a repaint.
 
 
+.. py:method:: setMarkMode(SNT, MarkMode)
+
+   
+
+
 .. py:method:: setPathOverlayOffset(double, double, double)
 
    Shifts all rendered trees by (offsetX, offsetY, offsetZ) in world coordinates, for rendering purposes only.
@@ -331,7 +356,7 @@ Visualization Methods
 
 .. py:method:: show(AbstractSpimData)
 
-   Opens sources loaded from an N5 or OME-Zarr container (see ``SpimDataUtils.resolvePathToSource(String)``). Unlike ``show(AbstractSpimData)``, there is no BDV-XML descriptor or ``AbstractSpimData`` involved: sources are built directly from the container's own N5/OME-NGFF metadata via ``n5-viewer_fiji``.
+   Opens sources loaded from an N5 or OME-Zarr container (see ``BigDataUtils.resolvePathToSource(String)``). Unlike ``show(AbstractSpimData)``, there is no BDV-XML descriptor or ``AbstractSpimData`` involved: sources are built directly from the container's own N5/OME-NGFF metadata via ``n5-viewer_fiji``.
 
 
 .. py:method:: showCalibrationDialog(Component)
@@ -357,6 +382,15 @@ Visualization Methods
 .. py:method:: showViewerMessage(String)
 
    Description copied from class: ``AbstractBigViewer``
+
+
+I/O Operations Methods
+~~~~~~~~~~~~~~~~~~~~~~
+
+
+.. py:method:: saveSnapshot(String)
+
+   
 
 
 Other Methods
@@ -393,6 +427,11 @@ Other Methods
    
 
 
+.. py:method:: ensureActiveSourceSynced()
+
+   
+
+
 .. py:method:: flyTo(BoundingBox)
 
    
@@ -401,6 +440,11 @@ Other Methods
 .. py:method:: hideSecondaryData()
 
    Description copied from class: ``AbstractBigViewer``
+
+
+.. py:method:: notePicked(boolean)
+
+   
 
 
 .. py:method:: onSntActiveNodeChanged()
@@ -430,7 +474,7 @@ Other Methods
 
 .. py:method:: playback(List)
 
-   
+   Description copied from class: ``AbstractBigViewer``
 
 
 .. py:method:: promptGoTo()
@@ -478,7 +522,17 @@ Other Methods
    
 
 
+.. py:method:: snapshot()
+
+   Retrieves the current scene as an image.
+
+
 .. py:method:: stopPlayback()
+
+   
+
+
+.. py:method:: suspendTracing()
 
    
 

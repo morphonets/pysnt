@@ -4,7 +4,7 @@ Class Index
 
 This page provides an index of all classes available in the SNT API.
 
-Total classes: **158**
+Total classes: **160**
 
 
 A
@@ -25,6 +25,7 @@ B
 -
 
 * `Bdv <../pysnt/viewer/bdv.html>`_ (``sc.fiji.snt.viewer``) - SNT's BigDataViewer-based 2D slice viewer.
+* `BigDataUtils <../pysnt/util/bigdatautils.html>`_ (``sc.fiji.snt.util``) - Enhanced documentation for BigDataUtils class.
 * `BinaryTracer <../pysnt/tracing.auto/binarytracer.html>`_ (``sc.fiji.snt.tracing.auto``) - Enhanced documentation for BinaryTracer class.
 * `BiSearch <../pysnt/tracing/bisearch.html>`_ (``sc.fiji.snt.tracing``) - A flexible implementation of the bidirectional heuristic search algorithm described in Pijls, W.
 * `BiSearchArtist <../pysnt/tracing.artist/bisearchartist.html>`_ (``sc.fiji.snt.tracing.artist``) - Enhanced documentation for BiSearchArtist class.
@@ -70,6 +71,7 @@ E
 F
 -
 
+* `FigureUtils <../pysnt/viewer/figureutils.html>`_ (``sc.fiji.snt.viewer``) - Enhanced documentation for FigureUtils class.
 * `Fill <../pysnt/fill.html>`_ (``sc.fiji.snt``) - Defines a filled structure.
 * `FillConverter <../pysnt/fillconverter.html>`_ (``sc.fiji.snt``) - Map filled nodes from a ``Collection`` of `FillerThread`s to and between `RandomAccessible`s.
 * `FillerThread <../pysnt/tracing/fillerthread.html>`_ (``sc.fiji.snt.tracing``) - Seeded-volume segmentation via single-source shortest paths.

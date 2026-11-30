@@ -61,14 +61,14 @@ Example:
 ::
 
     List<PathFitter> fitters = paths.stream()
-         .map(p -> new PathFitter(img, p))
-         .collect(Collectors.toList());
-     <p>
-     // Parallel fitting
-     fitters.parallelStream().forEach(PathFitter::call);
-     <p>
-     // Sequential application
-     fitters.forEach(PathFitter::applyFit);
+        .map(p -> new PathFitter(img, p))
+        .collect(Collectors.toList());
+    <p>
+    // Parallel fitting
+    fitters.parallelStream().forEach(PathFitter::call);
+    <p>
+    // Sequential application
+    fitters.forEach(PathFitter::applyFit);
 
 
 

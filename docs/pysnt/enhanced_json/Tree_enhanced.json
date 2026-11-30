@@ -1,9 +1,9 @@
 {
   "class_name": "Tree",
   "package": "sc.fiji.snt",
-  "extracted_at": "2026-11-02T00:24:01.748505",
+  "extracted_at": "2026-11-29T22:33:20.372544",
   "extractor_version": "2.0.0",
-  "enhancement_timestamp": "2026-11-05T07:43:36.830913",
+  "enhancement_timestamp": "2026-11-29T22:39:43.137321",
   "enhancement_version": "1.0.0",
   "methods": [
     {
@@ -377,7 +377,7 @@
         }
       ],
       "documentation": "Java method: fitRadii",
-      "javadoc_description": "Fits radii to all paths in this Tree by fitting circular cross-sections to the image signal. Paths are fitted in parallel; results are applied sequentially. This is the scripting equivalent of the UI's \"Fit Paths\" action. Node positions are not modified; only radii and tangent vectors are computed.",
+      "javadoc_description": "Fits radii to all paths in this Tree by fitting circular cross-sections to the image signal. Paths are fitted in parallel; results are applied sequentially. This is the scripting equivalent of the UI's \"Fit Path(s)\" action. Node positions are not modified; only radii and tangent vectors are computed.",
       "category": "Utilities",
       "deprecated": false,
       "since_version": null,
@@ -813,14 +813,14 @@
         }
       ],
       "documentation": "Java method: getProperties",
-      "javadoc_description": "Returns the Properties instance holding the persistent set of properties. Useful to associate metadata to this tree. E.g.\n\n\n```\ngetProperties().setProperty(Tree.KEY_SPATIAL_UNIT, \"um\");\n String unit = getProperties().getProperty(Tree.KEY_SPATIAL_UNIT);\n getProperties().setProperty(Tree.KEY_COMPARTMENT, Tree.DENDRITIC);\n```\n",
+      "javadoc_description": "Returns the Properties instance holding the persistent set of properties. Useful to associate metadata to this tree. E.g.\n\n\n```\ngetProperties().setProperty(Tree.KEY_SPATIAL_UNIT, \"um\");\nString unit = getProperties().getProperty(Tree.KEY_SPATIAL_UNIT);\ngetProperties().setProperty(Tree.KEY_COMPARTMENT, Tree.DENDRITIC);\n```\n",
       "category": "Getters",
       "deprecated": false,
       "since_version": null,
       "see_also": [],
       "examples": [
-        "getProperties().setProperty(Tree.KEY_SPATIAL_UNIT, \"um\");\n String unit = getProperties().getProperty(Tree.KEY_SPATIAL_UNIT);\n getProperties().setProperty(Tree.KEY_COMPARTMENT, Tree.DENDRITIC);",
-        "getProperties().setProperty(Tree.KEY_SPATIAL_UNIT, \"um\");\n String unit = getProperties().getProperty(Tree.KEY_SPATIAL_UNIT);\n getProperties().setProperty(Tree.KEY_COMPARTMENT, Tree.DENDRITIC);"
+        "getProperties().setProperty(Tree.KEY_SPATIAL_UNIT, \"um\");\nString unit = getProperties().getProperty(Tree.KEY_SPATIAL_UNIT);\ngetProperties().setProperty(Tree.KEY_COMPARTMENT, Tree.DENDRITIC);",
+        "getProperties().setProperty(Tree.KEY_SPATIAL_UNIT, \"um\");\nString unit = getProperties().getProperty(Tree.KEY_SPATIAL_UNIT);\ngetProperties().setProperty(Tree.KEY_COMPARTMENT, Tree.DENDRITIC);"
       ]
     },
     {
@@ -1294,16 +1294,16 @@
           "signature": "listFromFile(String) -> Collection",
           "params": [
             {
-              "name": "tracesOrJsonFile",
+              "name": "tracesOrJsonOrZipFile",
               "type": "str",
               "java_type": "String",
-              "description": "- the file containing the reconstructions (typically a .traces or .json extension). A directory is also supported, as is a remote URL: a single reconstruction file (SWC/.traces/.json/.ndf/Neurolucida) is streamed directly, while a",
-              "javadoc_name": "tracesOrJsonFile"
+              "description": "- the file containing the reconstructions (typically a .traces or .json extension). A directory is also supported, as is a local",
+              "javadoc_name": "tracesOrJsonOrZipFile"
             }
           ],
           "return_type": "List[Any]",
           "java_return_type": "Collection",
-          "return_description": "the collection of imported `Tree`s. An empty list is retrieved if `tracesOrJsonFile` is not a valid, readable file.",
+          "return_description": "the collection of imported `Tree`s. An empty list is retrieved if `tracesOrJsonOrZipFile` is not a valid, readable file.",
           "throws": {
             "IllegalArgumentException": ""
           }
@@ -1314,7 +1314,9 @@
       "category": "I/O Operations",
       "deprecated": false,
       "since_version": null,
-      "see_also": [],
+      "see_also": [
+        "streamFromFile(String)"
+      ],
       "examples": []
     },
     {
@@ -1920,6 +1922,80 @@
       "examples": []
     },
     {
+      "name": "streamFromDir",
+      "overloads": [
+        {
+          "signature": "streamFromDir(String, String, String[]) -> CloseableIterator",
+          "params": [
+            {
+              "name": "dir",
+              "type": "str",
+              "java_type": "String",
+              "description": "- the directory containing the reconstruction files (.(e)swc, .traces, .json extension)",
+              "javadoc_name": "dir"
+            },
+            {
+              "name": "pattern",
+              "type": "str",
+              "java_type": "String",
+              "description": "",
+              "javadoc_name": "param_1"
+            },
+            {
+              "name": "swcTypes",
+              "type": "List[str]",
+              "java_type": "String[]",
+              "description": "",
+              "javadoc_name": "param_2"
+            }
+          ],
+          "return_type": "Any",
+          "java_return_type": "CloseableIterator",
+          "return_description": "the trees, sorted by file name. Empty if `dir` is not a valid, readable directory",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: streamFromDir",
+      "javadoc_description": "Lazily reads the reconstruction files of a folder, one file at a time, see `streamFromFile(String)`. `listFromDir(String, String, String...)` returns the same trees, as a list. Files that cannot be read are skipped (see the Console).",
+      "category": "Utilities",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
+      "name": "streamFromFile",
+      "overloads": [
+        {
+          "signature": "streamFromFile(String) -> CloseableIterator",
+          "params": [
+            {
+              "name": "path",
+              "type": "str",
+              "java_type": "String",
+              "description": "- the path or URL of a reconstruction file, of a folder of reconstruction files, or of a zip archive of reconstruction files",
+              "javadoc_name": "path"
+            }
+          ],
+          "return_type": "Any",
+          "java_return_type": "CloseableIterator",
+          "return_description": "the trees, in file order. Folders are sorted by file name. Zip archives are read in archive order.",
+          "throws": {
+            "IllegalArgumentException": "- if",
+            "path": "is not a remote URL and does not exist (as in listFromFile(String))",
+            "listFromFile(String)": ""
+          }
+        }
+      ],
+      "documentation": "Java method: streamFromFile",
+      "javadoc_description": "Lazily reads the reconstructions of a file, a folder, a zip archive (local or remote) or a remote file, one file at a time: each file is parsed only when the iteration reaches it, so that a pipeline that processes a tree and discards it uses a constant amount of memory, whatever the size of the archive or folder. Zip archives are read in place, i.e., nothing is extracted to disk (remote archives are downloaded to a temporary file, which is deleted once the iteration ends). Files that cannot be read are skipped (see the Console). Folders are read as in `streamFromDir(String, String, String...)`. `listFromFile(String)` returns the same trees, as a collection.\n\nThe iterator releases its resources when its last tree has been retrieved. If the iteration may be left early, close it, e.g., using try-with-resources.",
+      "category": "I/O Operations",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
       "name": "subTree",
       "overloads": [
         {
@@ -2325,43 +2401,44 @@
   "deprecated": true,
   "since_version": null,
   "see_also": [
-    "TreeProperties",
-    "for the graph representation",
-    "getSkeleton()",
-    "skeletonize(ImagePlus, int)",
-    "Path.upsample(double)",
-    "SparseDirectedWeightedGraph",
+    "TreeToRaster",
     "Path.hasNodeColors()",
-    "Object",
-    "Path.getApproximatedVolume()",
-    "getAssignedValue()",
     "setLabel(String)",
     "assignValue(double)",
-    "applyCanvasOffset(double, double, double)",
-    "for integer SWC type flags",
-    "upsample(double)",
-    "for the conversion implementation",
-    "downsample(double)",
-    "getSkeleton(int)",
-    "getRoot()",
-    "for the version that includes soma by default",
-    "for individual path SWC types",
-    "TreeToRaster",
-    "PathDownsampler",
-    "Cloneable",
-    "Path.getApproximatedSurface()",
-    "for controlling path structure preservation",
-    "PathFitter",
+    "getAssignedValue()",
     "Constant Field Values",
+    "Path.getApproximatedSurface()",
+    "Path.fitRadii(ImagePlus)",
+    "Path.getApproximatedVolume()",
+    "downsample(double)",
+    "getRoot()",
+    "upsample(double)",
+    "for individual path SWC types",
+    "for the conversion implementation",
+    "applyCanvasOffset(double, double, double)",
+    "PathFitter",
+    "skeletonize(ImagePlus, int)",
+    "for integer SWC type flags",
+    "SparseDirectedWeightedGraph",
     "transform(Collection, String, boolean)",
-    "Path.fitRadii(ImagePlus)"
+    "for controlling path structure preservation",
+    "Cloneable",
+    "TreeProperties",
+    "for the graph representation",
+    "PathDownsampler",
+    "getSkeleton()",
+    "streamFromFile(String)",
+    "Path.upsample(double)",
+    "Object",
+    "getSkeleton(int)",
+    "for the version that includes soma by default"
   ],
   "enhancement_metadata": {
     "matching_statistics": {
-      "total_javadoc_methods": 88,
-      "total_json_methods": 71,
-      "total_matches": 87,
-      "exact_matches": 87,
+      "total_javadoc_methods": 90,
+      "total_json_methods": 73,
+      "total_matches": 89,
+      "exact_matches": 89,
       "signature_matches": 0,
       "fuzzy_matches": 0,
       "name_only_matches": 0,

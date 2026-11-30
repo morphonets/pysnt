@@ -1,9 +1,9 @@
 {
   "class_name": "PathAndFillManager",
   "package": "sc.fiji.snt",
-  "extracted_at": "2026-11-02T00:24:01.668245",
+  "extracted_at": "2026-11-29T22:33:20.275315",
   "extractor_version": "2.0.0",
-  "enhancement_timestamp": "2026-11-05T07:43:36.739002",
+  "enhancement_timestamp": "2026-11-29T22:39:43.055389",
   "enhancement_version": "1.0.0",
   "methods": [
     {
@@ -218,6 +218,34 @@
       ],
       "documentation": "Java method: addTrees",
       "javadoc_description": "Adds a collection of `Tree`s.",
+      "category": "Setters",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
+      "name": "addTreesTaggedByLabel",
+      "overloads": [
+        {
+          "signature": "addTreesTaggedByLabel(Collection) -> void",
+          "params": [
+            {
+              "name": "trees",
+              "type": "List[Any]",
+              "java_type": "Collection",
+              "description": "- the collection of trees to be added. Null and empty trees are skipped",
+              "javadoc_name": "trees"
+            }
+          ],
+          "return_type": "None",
+          "java_return_type": "void",
+          "return_description": "",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: addTreesTaggedByLabel",
+      "javadoc_description": "Adds a collection of `Tree`s, tagging the paths of each tree with its label. Equivalent to calling `addTree(Tree, String)` for every tree, but the listeners (e.g., Path Manager) are notified only once",
       "category": "Setters",
       "deprecated": false,
       "since_version": null,
@@ -941,7 +969,7 @@
         }
       ],
       "documentation": "Java method: getOrphanedFittedPaths",
-      "javadoc_description": "Returns the \"orphaned\" fitted paths currently registered with this manager: fitted-version paths (`Path.isFittedVersionOfAnotherPath()`) whose un-fitted original was never registered here (see `isDeFactoPath(Path)`). Their pre-fit geometry no longer exists in this session, and saving them (see `writeXML(java.lang.String, boolean)`) writes a `fittedversionof` reference to a path ID that is not present in the saved file.",
+      "javadoc_description": "Returns the \"orphaned\" fitted paths currently registered with this manager: fitted-version paths (`Path.isFittedVersionOfAnotherPath()`) whose un-fitted original was never registered here (see `isDeFactoPath(Path)`). Their pre-fit geometry no longer exists in this session, and saving them (see `writeXML(String, boolean)`) writes a `fittedversionof` reference to a path ID that is not present in the saved file.",
       "category": "Getters",
       "deprecated": false,
       "since_version": null,
@@ -1516,7 +1544,7 @@
               "name": "swcs",
               "type": "Dict[str, Any]",
               "java_type": "Map",
-              "description": "- the HashMap containing the absolute file paths (or URLs) of files to be imported as values and a file descriptor as keys.",
+              "description": "- the file descriptors (keys) and absolute file paths or URLs (values)",
               "javadoc_name": "swcs"
             },
             {
@@ -1529,20 +1557,46 @@
           ],
           "return_type": "List[Any]",
           "java_return_type": "List",
-          "return_description": "the List of imported `Tree`s labeled after the file descriptor. The returned list will not contain null elements: If a file was not successfully imported an empty Tree will be generated",
+          "return_description": "the List of imported `Tree`s, see `importSWCs(Map, ColorRGB)`",
+          "throws": {}
+        },
+        {
+          "signature": "importSWCs(Map, ColorRGB, ImportProgressListener) -> List",
+          "params": [
+            {
+              "name": "swcs",
+              "type": "Dict[str, Any]",
+              "java_type": "Map",
+              "description": "",
+              "javadoc_name": null
+            },
+            {
+              "name": "color",
+              "type": "Any",
+              "java_type": "ColorRGB",
+              "description": "",
+              "javadoc_name": null
+            },
+            {
+              "name": "progress",
+              "type": "Any",
+              "java_type": "ImportProgressListener",
+              "description": "",
+              "javadoc_name": null
+            }
+          ],
+          "return_type": "List[Any]",
+          "java_return_type": "List",
+          "return_description": "",
           "throws": {}
         }
       ],
       "documentation": "Java method: importSWCs",
-      "javadoc_description": "Imports a group of SWC files (Remote URLs supported).",
+      "javadoc_description": "Same as `importSWCs(Map, ColorRGB)`, but reports progress. UI updates (Path Manager, bounding box) are suppressed while the batch is imported and applied once at the end.",
       "category": "I/O Operations",
       "deprecated": false,
       "since_version": null,
-      "see_also": [
-        "Tree.isEmpty()",
-        "Tree.getLabel()",
-        "SNTColor.getDistinctColors(int)"
-      ],
+      "see_also": [],
       "examples": []
     },
     {
@@ -2269,7 +2323,7 @@
         }
       ],
       "documentation": "Java method: validateImageDimensions",
-      "javadoc_description": "Publicly triggers the same \"does the loaded image accommodate these nodes\" check that `load(java.io.InputStream)` and `addTrees(java.util.Collection<sc.fiji.snt.Tree>, java.lang.String)` perform automatically. Useful for callers (e.g. stream-mode importers) that add `Tree`s one at a time via `addTree(Tree, String)`, which intentionally skips this check since it assumes a currently-traced image is large enough to contain the tree",
+      "javadoc_description": "Publicly triggers the same \"does the loaded image accommodate these nodes\" check that `load(InputStream)` and `addTrees(Collection, String)` perform automatically. Useful for callers (e.g. stream-mode importers) that add `Tree`s one at a time via `addTree(Tree, String)`, which intentionally skips this check since it assumes a currently-traced image is large enough to contain the tree",
       "category": "Utilities",
       "deprecated": false,
       "since_version": null,
@@ -2328,43 +2382,44 @@
   },
   "nested_classes": [
     "PathAndFillManager.AllPointsIterator",
+    "PathAndFillManager.ImportProgressListener",
     "PathAndFillManager.NodeRef"
   ],
   "deprecated": true,
   "since_version": null,
   "see_also": [
-    "for parent-child relationships",
-    "Tree.isEmpty()",
-    "NeuroMorphoLoader",
-    "repairPhantomFittedPaths()",
-    "SNTColor.getDistinctColors(int)",
-    "getPaths()",
-    "Path.isFittedVersionOfAnotherPath()",
     "for branch point coordinates",
-    "Path.isDeFactoPath(Collection)",
-    "DefaultHandler",
     "for converting entire Tree objects",
+    "getTrees()",
+    "for parent-child relationships",
+    "repairPhantomFittedPaths()",
+    "importSWC(String, boolean)",
+    "NeuroMorphoLoader",
+    "isDeFactoPath(Path)",
+    "SNTColor.getDistinctColors(int)",
     "Tree.getLabel()",
     "for details on the SWC point data structure",
-    "importSWC(String, boolean)",
-    "isDeFactoPath(Path)",
-    "getTrees()"
+    "Tree.isEmpty()",
+    "Path.isDeFactoPath(Collection)",
+    "Path.isFittedVersionOfAnotherPath()",
+    "getPaths()",
+    "DefaultHandler"
   ],
   "enhancement_metadata": {
     "matching_statistics": {
-      "total_javadoc_methods": 112,
-      "total_json_methods": 65,
-      "total_matches": 86,
-      "exact_matches": 86,
+      "total_javadoc_methods": 114,
+      "total_json_methods": 66,
+      "total_matches": 88,
+      "exact_matches": 88,
       "signature_matches": 0,
       "fuzzy_matches": 0,
       "name_only_matches": 0,
       "unmatched_javadoc": 26,
-      "unmatched_json": -21,
-      "match_percentage": 76.8
+      "unmatched_json": -22,
+      "match_percentage": 77.2
     },
     "unmatched_javadoc_methods": 26,
     "unmatched_json_methods": 0,
-    "enhancement_quality_score": 0.922
+    "enhancement_quality_score": 0.926
   }
 }

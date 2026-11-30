@@ -219,7 +219,7 @@ Other Methods
 
    Merges a list of paths into a single path by appending nodes sequentially.
 
-   The paths should be pre-ordered and oriented using ``orderByEndpointProximity(java.util.Collection<sc.fiji.snt.Path>)`` and ``orientPathsForMerging(java.util.List<sc.fiji.snt.Path>)``.
+   The paths should be pre-ordered and oriented using ``orderByEndpointProximity(Collection)`` and ``orientPathsForMerging(List)``.
 
    This method handles:
 

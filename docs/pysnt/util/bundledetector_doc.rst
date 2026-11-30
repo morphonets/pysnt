@@ -70,15 +70,7 @@ Other Methods
 
 .. py:method:: find(Collection, Config)
 
-   Entry point: detect bundle events for a collection of paths using the given config. Internally constructs a ``CrossoverFinder.Config`` ith the inverted angle filter (``CrossoverFinder.Config.thetaMaxDeg`` set, ``CrossoverFinder.Config.thetaMinDeg`` disabled) and delegates to 
-
-
-   ::
-
-       CrossoverFinder.find(java.util.Collection<sc.fiji.snt.Path>, sc.fiji.snt.util.CrossoverFinder.Config)
-
-
-   .
+   Entry point: detect bundle events for a collection of paths using the given config. Internally constructs a ``CrossoverFinder.Config`` ith the inverted angle filter (``CrossoverFinder.Config.thetaMaxDeg`` set, ``CrossoverFinder.Config.thetaMinDeg`` disabled) and delegates to ``CrossoverFinder.find(Collection, CrossoverFinder.Config)``.
 
 
 See Also

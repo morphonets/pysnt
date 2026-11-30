@@ -1,9 +1,9 @@
 {
   "class_name": "SomaUtils",
   "package": "sc.fiji.snt.tracing.auto",
-  "extracted_at": "2026-11-02T00:24:01.736972",
+  "extracted_at": "2026-11-29T22:33:20.360652",
   "extractor_version": "2.0.0",
-  "enhancement_timestamp": "2026-11-05T07:43:36.771377",
+  "enhancement_timestamp": "2026-11-29T22:39:43.083882",
   "enhancement_version": "1.0.0",
   "methods": [
     {
@@ -348,6 +348,50 @@
               "name": "minSomaDistance",
               "type": "float",
               "java_type": "double",
+              "description": "",
+              "javadoc_name": null
+            }
+          ],
+          "return_type": "List[Any]",
+          "java_return_type": "List",
+          "return_description": "",
+          "throws": {}
+        },
+        {
+          "signature": "detectAllSomas(RandomAccessibleInterval, double, double, double, BooleanSupplier) -> List",
+          "params": [
+            {
+              "name": "source",
+              "type": "Any",
+              "java_type": "RandomAccessibleInterval",
+              "description": "",
+              "javadoc_name": null
+            },
+            {
+              "name": "threshold",
+              "type": "float",
+              "java_type": "double",
+              "description": "",
+              "javadoc_name": null
+            },
+            {
+              "name": "minRadius",
+              "type": "float",
+              "java_type": "double",
+              "description": "",
+              "javadoc_name": null
+            },
+            {
+              "name": "minSomaDistance",
+              "type": "float",
+              "java_type": "double",
+              "description": "",
+              "javadoc_name": null
+            },
+            {
+              "name": "cancelled",
+              "type": "Any",
+              "java_type": "BooleanSupplier",
               "description": "",
               "javadoc_name": null
             }

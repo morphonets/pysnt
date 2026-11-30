@@ -66,15 +66,7 @@ Getters Methods
 
 .. py:method:: getMultiFrameProfile(List, int, int, boolean)
 
-   Builds a multi-frame intensity profile matrix from a list of matched paths (one per time frame, ordered by frame number), suitable for kymograph-style visualization via 
-
-
-   ::
-
-       SNTChart.showHeatmap(double[][], net.imglib2.display.ColorTable, java.lang.String...)
-
-
-   .
+   Builds a multi-frame intensity profile matrix from a list of matched paths (one per time frame, ordered by frame number), suitable for kymograph-style visualization via ``SNTChart.showHeatmap(double[][], ColorTable, String...)``.
 
    The returned matrix has dimensions [nPaths][nSamples], where ``matrix[i][j]`` is the interpolated intensity at distance sample j for the i-th path. Entries beyond a path's actual length are ``Double.NaN``.
 

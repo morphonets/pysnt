@@ -3,7 +3,7 @@ I/O Operations Methods
 
 Methods that handle input/output operations, file loading, and data import/export.
 
-Total methods in this category: **92**
+Total methods in this category: **100**
 
 .. contents:: Classes in this Category
    :local:
@@ -63,11 +63,65 @@ Bdv
 
    **Returns:** ``Any``
 
+.. method:: saveSnapshot(filePath)
+
+   **Signature:** ``saveSnapshot(String) -> boolean``
+
+   **Parameters:**
+
+   * **filePath** (``str``)
+
+   **Returns:** ``bool``
+
 .. method:: syncPathManagerList()
 
    **Signature:** ``syncPathManagerList() -> boolean``
 
    **Returns:** ``bool``
+
+
+BigDataUtils
+------------
+
+.. method:: resolvePathToSource(filePathOrUrl)
+
+   Resolves a file path to an `AbstractSpimData` (for `.ims` and `.xml` files), an `BigDataUtils.N5Sources` (for `.n5`/`.zarr` containers), or an `ImgPlus` (fallback).
+
+   **Signature:** ``resolvePathToSource(String) -> Object``
+
+   **Parameters:**
+
+   * **filePathOrUrl** (``str``): - path or URL to the image file
+
+   **Returns:** (``Any``) an `AbstractSpimData`, `BigDataUtils.N5Sources`, or `ImgPlus`
+
+.. method:: toPathString(f)
+
+   Converts a (possibly user-typed) `File` back to the string form expected by this class's methods (e.g., `describe(String)`, `openChannel(String, int, int)` and `resolvePathToSource(String)`). Intended for SciJava `File` parameters (e.g., `#@File(style="both", persist=false)`) that accept both local paths and remote URLs. `File#getAbsolutePath()` mangles remote URLs (e.g., `https://.../dataset.ome.zarr`) by prepending the current working directory, since a URL scheme is not a recognized absolute-path prefix. Even `File#getPath()` is not a clean escape hatch: by the time the typed text becomes a `File`, its constructor has already collapsed the "://" of the URL to ":/" (consecutive slashes are merged), which is repaired by `restoreUrlScheme(String)`.
+
+   **Signature:** ``toPathString(File) -> String``
+
+   **Parameters:**
+
+   * **f** (``str``): - the file (local path or URL)
+
+   **Returns:** (``str``) the absolute path of a local file, or the (repaired) URL of a remote one. Null if `f` is null
+
+.. method:: writeBdvN5Xml(xmlFile, n5DirName, levelDims, voxelSize, unit, nTimepoints, setupName)
+
+   **Signature:** ``writeBdvN5Xml(File, String, long[][], double[], String, int, String) -> void``
+
+   **Parameters:**
+
+   * **xmlFile** (``str``)
+   * **n5DirName** (``str``)
+   * **levelDims** (``List[List[int]]``)
+   * **voxelSize** (``List[float]``)
+   * **unit** (``str``)
+   * **nTimepoints** (``int``)
+   * **setupName** (``str``)
+
+   **Returns:** ``None``
 
 
 Bvv
@@ -99,15 +153,13 @@ Bvv
 
 .. method:: saveSnapshot(filePath)
 
-   Saves a snapshot of current scene as a PNG image to the specified path.
-
    **Signature:** ``saveSnapshot(String) -> boolean``
 
    **Parameters:**
 
-   * **filePath** (``str``): - the absolute path of the destination file
+   * **filePath** (``str``)
 
-   **Returns:** (``bool``) true, if file was successfully saved
+   **Returns:** ``bool``
 
 .. method:: syncPathManagerList()
 
@@ -227,23 +279,64 @@ Fill
    **Returns:** ``None``
 
 
+IOUtils
+-------
+
+.. method:: listFiles(maxFiles, filter, files)
+
+   Flattens files and directories (searched recursively) into a list of files accepted by a filter. The search stops once `maxFiles` files have been found, does not descend more than 16 levels below the specified items, and does not follow symbolic links to folders below the specified items (which guards against cycles). Null entries and unreadable directories are skipped. May block on slow file systems: do not call it from the Event Dispatch Thread
+
+   **Signature:** ``listFiles(int, Predicate, File[]) -> List``
+
+   **Parameters:**
+
+   * **maxFiles** (``int``): - the maximum number of files to return
+   * **filter** (``Any``)
+   * **files** (``List[str]``)
+
+   **Returns:** (``List[Any]``) the files found (empty if none)
+
+.. method:: listReconstructionFiles(files)
+
+   Flattens files and directories (searched recursively) into a list of reconstruction files, as defined by `isReconstructionFile(File, boolean)` with `sniffXml` set to true. The search stops once `maxFiles` files have been found, does not descend more than 16 levels below the specified items, and does not follow symbolic links to folders below the specified items (which guards against cycles). Null entries, unreadable directories and non-reconstruction files are skipped. May block on slow file systems: do not call it from the Event Dispatch Thread
+
+   **Signature:** ``listReconstructionFiles(File[]) -> List``
+
+   **Parameters:**
+
+   * **files** (``List[str]``): - the maximum number of files to return
+
+   **Returns:** (``List[Any]``) the reconstruction files found (empty if none)
+
+.. method:: listTopLevelReconstructionFiles(dir, maxFiles)
+
+   Lists the reconstruction files at the top level of a folder (not recursive), as defined by `isReconstructionFile(File, boolean)` with `sniffXml` set to true. Unlike `listReconstructionFiles(File...)`, the search is bounded: at most `maxFiles` files are returned (the first ones by name), and at most 10,000 folder entries are examined. Hidden files are skipped, symbolic links are not followed into folders, and an unreadable folder yields the files found so far. May block on slow file systems: do not call it from the Event Dispatch Thread
+
+   **Signature:** ``listTopLevelReconstructionFiles(File, int) -> List``
+
+   **Parameters:**
+
+   * **dir** (``str``): - the folder to be searched
+   * **maxFiles** (``int``)
+
+   **Returns:** (``List[Any]``) the reconstruction files found, sorted by name (empty if none)
+
+
 ImgUtils
 --------
 
-.. method:: saveAsOmeZarr(img, zarrDir, nThreads, progress)
+.. method:: saveAsOmeZarr(img, zarrDir)
 
    Writes an image as a multiscale OME-Zarr (OME-NGFF v0.5, Zarr v3) directory. Level 0 is streamed from `img` one slab of Z planes at a time (so every plane is read once), and each coarser level is computed from the previous one, one block at a time, by averaging 2x2x2 neighborhoods. Peak memory is therefore a single slab plus the blocks in flight, regardless of image size. Chunks are zstd-compressed and, for larger levels, grouped into shards (one file per shard)
 
 Levels are halved along X, Y and Z until a level fits a 3D texture (2048 voxels per side, and `BvvUtils.MAX_SINGLE_TEXTURE_VOXELS`), with a minimum of 3 levels
 
-   **Signature:** ``saveAsOmeZarr(ImgPlus, File, int, Consumer) -> void``
+   **Signature:** ``saveAsOmeZarr(ImgPlus, File) -> void``
 
    **Parameters:**
 
-   * **img** (``Any``): - image with X, Y, Z leading, followed by an optional channel axis and an optional time axis (see normalizeToXYZ(net.imagej.ImgPlus<T>))
+   * **img** (``Any``): - image with X, Y, Z leading, followed by an optional channel axis and an optional time axis (see normalizeToXYZ(ImgPlus))
    * **zarrDir** (``str``)
-   * **nThreads** (``int``)
-   * **progress** (``Any``)
 
    **Returns:** ``None``
 
@@ -429,16 +522,16 @@ PathAndFillManager
 
 .. method:: importSWCs(swcs, color)
 
-   Imports a group of SWC files (Remote URLs supported).
+   Same as `importSWCs(Map, ColorRGB)`, but reports progress. UI updates (Path Manager, bounding box) are suppressed while the batch is imported and applied once at the end.
 
    **Signature:** ``importSWCs(Map, ColorRGB) -> List``
 
    **Parameters:**
 
-   * **swcs** (``Dict[str, Any]``): - the HashMap containing the absolute file paths (or URLs) of files to be imported as values and a file descriptor as keys.
+   * **swcs** (``Dict[str, Any]``): - the file descriptors (keys) and absolute file paths or URLs (values)
    * **color** (``Any``)
 
-   **Returns:** (``List[Any]``) the List of imported `Tree`s labeled after the file descriptor. The returned list will not contain null elements: If a file was not successfully imported an empty Tree will be generated
+   **Returns:** (``List[Any]``) the List of imported `Tree`s, see `importSWCs(Map, ColorRGB)`
 
 .. method:: loadGuessingType(filePathOrURL)
 
@@ -961,7 +1054,7 @@ Tree
 
    **Returns:** (``Tree``) the Tree instance, or null if file could not be imported
 
-.. method:: listFromFile(tracesOrJsonFile)
+.. method:: listFromFile(tracesOrJsonOrZipFile)
 
    Retrieves a list of `Tree`s from a single file.
 
@@ -969,9 +1062,9 @@ Tree
 
    **Parameters:**
 
-   * **tracesOrJsonFile** (``str``): - the file containing the reconstructions (typically a .traces or .json extension). A directory is also supported, as is a remote URL: a single reconstruction file (SWC/.traces/.json/.ndf/Neurolucida) is streamed directly, while a
+   * **tracesOrJsonOrZipFile** (``str``): - the file containing the reconstructions (typically a .traces or .json extension). A directory is also supported, as is a local
 
-   **Returns:** (``List[Any]``) the collection of imported `Tree`s. An empty list is retrieved if `tracesOrJsonFile` is not a valid, readable file.
+   **Returns:** (``List[Any]``) the collection of imported `Tree`s. An empty list is retrieved if `tracesOrJsonOrZipFile` is not a valid, readable file.
 
 .. method:: saveAsSWC(filePath)
 
@@ -984,6 +1077,20 @@ Tree
    * **filePath** (``str``): - the absolute path of the output file.
 
    **Returns:** (``bool``) true, if file successfully saved.
+
+.. method:: streamFromFile(path)
+
+   Lazily reads the reconstructions of a file, a folder, a zip archive (local or remote) or a remote file, one file at a time: each file is parsed only when the iteration reaches it, so that a pipeline that processes a tree and discards it uses a constant amount of memory, whatever the size of the archive or folder. Zip archives are read in place, i.e., nothing is extracted to disk (remote archives are downloaded to a temporary file, which is deleted once the iteration ends). Files that cannot be read are skipped (see the Console). Folders are read as in `streamFromDir(String, String, String...)`. `listFromFile(String)` returns the same trees, as a collection.
+
+The iterator releases its resources when its last tree has been retrieved. If the iteration may be left early, close it, e.g., using try-with-resources.
+
+   **Signature:** ``streamFromFile(String) -> CloseableIterator``
+
+   **Parameters:**
+
+   * **path** (``str``): - the path or URL of a reconstruction file, of a folder of reconstruction files, or of a zip archive of reconstruction files
+
+   **Returns:** (``Any``) the trees, in file order. Folders are sorted by file name. Zip archives are read in archive order.
 
 
 TreeToRaster
@@ -1051,7 +1158,7 @@ A path should be reversed if its end node is closer to the root than its start n
 **Example:** A traced axon might be split into 5 paths at 4 branch points: 
 ```
 Before: P1 → P2 → P3 → P4 → P5  (with side branches B1, B2, B3, B4)
- After:  P1 (merged trunk) with children B1, B2, B3, B4
+After:  P1 (merged trunk) with children B1, B2, B3, B4
 ```
 
 
@@ -1073,13 +1180,13 @@ Use 0 or negative to disable merging.
    .. code-block:: java
 
       Before: P1 → P2 → P3 → P4 → P5  (with side branches B1, B2, B3, B4)
-       After:  P1 (merged trunk) with children B1, B2, B3, B4
+      After:  P1 (merged trunk) with children B1, B2, B3, B4
 
 .. method:: mergePaths(orderedPaths, reparentChildren)
 
    Merges a list of paths into a single path by appending nodes sequentially.
 
-The paths should be pre-ordered and oriented using `orderByEndpointProximity(java.util.Collection<sc.fiji.snt.Path>)` and `orientPathsForMerging(java.util.List<sc.fiji.snt.Path>)`.
+The paths should be pre-ordered and oriented using `orderByEndpointProximity(Collection)` and `orientPathsForMerging(List)`.
 
 This method handles:
 
@@ -1110,7 +1217,7 @@ Paths are reversed in-place as needed.
 
    **Parameters:**
 
-   * **orderedPaths** (``List[Any]``): - list of paths previously ordered by orderByEndpointProximity(java.util.Collection<sc.fiji.snt.Path>)
+   * **orderedPaths** (``List[Any]``): - list of paths previously ordered by orderByEndpointProximity(Collection)
 
    **Returns:** ``None``
 
@@ -1201,4 +1308,4 @@ Viewer3D
 
 ----
 
-*Category index generated on 2026-11-05 07:43:37*
+*Category index generated on 2026-11-29 22:39:43*

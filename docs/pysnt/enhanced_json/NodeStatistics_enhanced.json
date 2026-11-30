@@ -1,9 +1,9 @@
 {
   "class_name": "NodeStatistics",
   "package": "sc.fiji.snt.analysis",
-  "extracted_at": "2026-11-02T00:24:01.659285",
+  "extracted_at": "2026-11-29T22:33:20.264590",
   "extractor_version": "2.0.0",
-  "enhancement_timestamp": "2026-11-05T07:43:36.715638",
+  "enhancement_timestamp": "2026-11-29T22:39:43.035087",
   "enhancement_version": "1.0.0",
   "methods": [
     {
@@ -28,6 +28,76 @@
       ],
       "documentation": "Java method: assignBranches",
       "javadoc_description": "Associates the nodes being analyzed to the branches of the specified tree",
+      "category": "Utilities",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
+      "name": "centroid",
+      "overloads": [
+        {
+          "signature": "centroid(Collection) -> double[]",
+          "params": [
+            {
+              "name": "points",
+              "type": "List[Any]",
+              "java_type": "Collection",
+              "description": "- the points (at least one)",
+              "javadoc_name": "points"
+            }
+          ],
+          "return_type": "List[float]",
+          "java_return_type": "double[]",
+          "return_description": "the centroid [x, y, z] of the points",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: centroid",
+      "javadoc_description": "",
+      "category": "Utilities",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
+      "name": "clusterByProximity",
+      "overloads": [
+        {
+          "signature": "clusterByProximity(Collection, double, Function) -> List",
+          "params": [
+            {
+              "name": "points",
+              "type": "List[Any]",
+              "java_type": "Collection",
+              "description": "- the points to be clustered",
+              "javadoc_name": "points"
+            },
+            {
+              "name": "threshold",
+              "type": "float",
+              "java_type": "double",
+              "description": "",
+              "javadoc_name": "param_1"
+            },
+            {
+              "name": "partitionKey",
+              "type": "Any",
+              "java_type": "Function",
+              "description": "",
+              "javadoc_name": "param_2"
+            }
+          ],
+          "return_type": "List[Any]",
+          "java_return_type": "List",
+          "return_description": "the groups, each with at least two members, in a deterministic order. Points that were not grouped are not returned",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: clusterByProximity",
+      "javadoc_description": "Groups points that lie within `threshold` of each other using agglomerative clustering with centroid linkage: the globally closest pair of clusters is merged first, and the process is repeated (with distances measured between cluster centroids) until no pair is closer than `threshold`. Unlike a seed-based greedy approach, the outcome does not depend on the order of the input, and a single call suffices: clustering the centroids of the returned groups, together with the ungrouped points, is a no-op.",
       "category": "Utilities",
       "deprecated": false,
       "since_version": null,
@@ -229,14 +299,14 @@
               "type": "int",
               "java_type": "int",
               "description": "",
-              "javadoc_name": "param_0"
+              "javadoc_name": null
             },
             {
               "name": "tree",
               "type": "Tree",
               "java_type": "Tree",
               "description": "",
-              "javadoc_name": "param_1"
+              "javadoc_name": null
             }
           ],
           "return_type": "Dict[str, Any]",
@@ -450,6 +520,62 @@
       "examples": []
     },
     {
+      "name": "matchAcrossPartitions",
+      "overloads": [
+        {
+          "signature": "matchAcrossPartitions(Collection, double, Function, Function, int) -> List",
+          "params": [
+            {
+              "name": "points",
+              "type": "List[Any]",
+              "java_type": "Collection",
+              "description": "- the points",
+              "javadoc_name": "points"
+            },
+            {
+              "name": "threshold",
+              "type": "float",
+              "java_type": "double",
+              "description": "",
+              "javadoc_name": "param_1"
+            },
+            {
+              "name": "partitionKey",
+              "type": "Any",
+              "java_type": "Function",
+              "description": "",
+              "javadoc_name": "param_2"
+            },
+            {
+              "name": "compatibilityKey",
+              "type": "Any",
+              "java_type": "Function",
+              "description": "",
+              "javadoc_name": "param_3"
+            },
+            {
+              "name": "minMembers",
+              "type": "int",
+              "java_type": "int",
+              "description": "",
+              "javadoc_name": "param_4"
+            }
+          ],
+          "return_type": "List[Any]",
+          "java_return_type": "List",
+          "return_description": "the groups, with the reference point first, in the order of the references",
+          "throws": {}
+        }
+      ],
+      "documentation": "Java method: matchAcrossPartitions",
+      "javadoc_description": "Matches points across partitions (e.g., channels): the points of the first partition are the references, and each is grouped with the closest unmatched point of every other partition that lies within the threshold. A point is used at most once.",
+      "category": "Utilities",
+      "deprecated": false,
+      "since_version": null,
+      "see_also": [],
+      "examples": []
+    },
+    {
       "name": "setLabel",
       "overloads": [
         {
@@ -527,25 +653,25 @@
   "deprecated": false,
   "since_version": null,
   "see_also": [
-    "AllenCompartment.getOntologyDepth()",
     "Constant Field Values",
-    "Object"
+    "Object",
+    "AllenCompartment.getOntologyDepth()"
   ],
   "enhancement_metadata": {
     "matching_statistics": {
-      "total_javadoc_methods": 22,
-      "total_json_methods": 13,
-      "total_matches": 18,
-      "exact_matches": 18,
+      "total_javadoc_methods": 25,
+      "total_json_methods": 16,
+      "total_matches": 20,
+      "exact_matches": 20,
       "signature_matches": 0,
       "fuzzy_matches": 0,
       "name_only_matches": 0,
-      "unmatched_javadoc": 4,
-      "unmatched_json": -5,
-      "match_percentage": 81.8
+      "unmatched_javadoc": 5,
+      "unmatched_json": -4,
+      "match_percentage": 80.0
     },
-    "unmatched_javadoc_methods": 4,
-    "unmatched_json_methods": 0,
-    "enhancement_quality_score": 0.982
+    "unmatched_javadoc_methods": 5,
+    "unmatched_json_methods": 1,
+    "enhancement_quality_score": 0.96
   }
 }

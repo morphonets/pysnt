@@ -71,7 +71,7 @@ Utilities Methods
 
 .. py:method:: estimateLocalCopyBytes(Source)
 
-   Estimates the heap needed to copy level 0 of ``source`` into memory (see ``synthesizeMipmapPyramid(bdv.viewer.Source<T>, int, boolean)``)
+   Estimates the heap needed to copy level 0 of ``source`` into memory (see ``synthesizeMipmapPyramid(Source, int, boolean)``)
 
 
 Getters Methods
@@ -147,7 +147,7 @@ Other Methods
 
 .. py:method:: buildTiledPyramid(ImgPlus, int)
 
-   Builds one pyramid-backed ``Source`` per channel of an in-memory image, such that BVV renders it with its tile-streaming path (``MultiResolutionStack3D``) instead of uploading the whole volume as a single 3D texture, which is capped by ``GL_MAX_3D_TEXTURE_SIZE``. Level 0 and every coarser level is copied into its own ``CellImg``, because BVV only streams sources backed by cell images. Level 0 is copied in memory (see ``ImgUtils.materializeTiled(net.imglib2.RandomAccessibleInterval<T>, int)``), which costs the full volume in heap (see ``estimateTiledPyramidBytes(net.imagej.ImgPlus<?>)``). Coarser levels (step 2, 4, 8...) are averaged from the previous level (see ``averagedLevel(net.imglib2.RandomAccessibleInterval<T>)``) and computed lazily, on demand
+   Builds one pyramid-backed ``Source`` per channel of an in-memory image, such that BVV renders it with its tile-streaming path (``MultiResolutionStack3D``) instead of uploading the whole volume as a single 3D texture, which is capped by ``GL_MAX_3D_TEXTURE_SIZE``. Level 0 and every coarser level is copied into its own ``CellImg``, because BVV only streams sources backed by cell images. Level 0 is copied in memory (see ``ImgUtils.materializeTiled(RandomAccessibleInterval, int)``), which costs the full volume in heap (see ``estimateTiledPyramidBytes(ImgPlus)``). Coarser levels (step 2, 4, 8...) are averaged from the previous level (see ``averagedLevel(RandomAccessibleInterval)``) and computed lazily, on demand
 
    Meant for view-only sessions: the returned sources are independent copies, so an image also held for tracing would be stored twice
 
@@ -164,7 +164,7 @@ Other Methods
 
 .. py:method:: estimateTiledPyramidBytes(ImgPlus)
 
-   Estimates the heap needed by ``buildTiledPyramid(net.imagej.ImgPlus<T>, int)``: the full XYZ volume of every channel, plus ~15% for the coarser levels. Doubled if ``img`` is not lazily loaded, since it stays in memory during the copy
+   Estimates the heap needed by ``buildTiledPyramid(ImgPlus, int)``: the full XYZ volume of every channel, plus ~15% for the coarser levels. Doubled if ``img`` is not lazily loaded, since it stays in memory during the copy
 
 
 .. py:method:: fetcherThreads(boolean)
@@ -205,26 +205,26 @@ Other Methods
 
    Wraps a single-resolution ``Source`` in a synthetic mipmap pyramid. BVV's ``VolumeRenderer`` requires multiple resolution levels to pick a LOD; without one it throws on every repaint. Use this for non-pyramidal N5/Zarr sources that cannot be re-exported with a real pyramid.
 
-   Level 0 is either a local, cell-based copy of the source (see ``ImgUtils.materializeTiled(net.imglib2.RandomAccessibleInterval<T>, int)``), or, if ``copyLocally`` is false, the source itself (as a zero-min view: a non-zero min of the source is moved into the returned source's transform, so its position in world space is unchanged). Each extra level doubles the previous step size along X/Y/Z, matching how a real N5/Zarr multiscale pyramid is laid out. Extra levels are averaged (2x2x2) from the previous level (see ``averagedLevel(net.imglib2.RandomAccessibleInterval<T>)``) and computed lazily, on demand, so they cost no heap up front
+   Level 0 is either a local, cell-based copy of the source (see ``ImgUtils.materializeTiled(RandomAccessibleInterval, int)``), or, if ``copyLocally`` is false, the source itself (as a zero-min view: a non-zero min of the source is moved into the returned source's transform, so its position in world space is unchanged). Each extra level doubles the previous step size along X/Y/Z, matching how a real N5/Zarr multiscale pyramid is laid out. Extra levels are averaged (2x2x2) from the previous level (see ``averagedLevel(RandomAccessibleInterval)``) and computed lazily, on demand, so they cost no heap up front
 
 
 .. py:method:: trackQueue(CacheControl)
 
-   Makes ``syncQueuesWithViewer(bvv.vistools.BvvHandle)`` aware of a fetch queue that feeds BVV
+   Makes ``syncQueuesWithViewer(BvvHandle)`` aware of a fetch queue that feeds BVV
 
 
 .. py:method:: warnIfLikelyRemoteImgPlus(ImgPlus, String)
 
-   Diagnostic-only warning for the plain ``ImgPlus`` fallback path (see ``SpimDataUtils.resolvePathToSource(String)``). Unlike ``preferMultiResolutionIfSafe(bdv.viewer.Source<?>, int)``/ ``warnIfLikelySimpleStack(bdv.viewer.Source<?>, int)``, an ``ImgPlus`` always has a single mipmap level, so BVV always renders it via the non-pyramid-aware ``SimpleStack3D`` path regardless of pixel type or backing storage - there is no "is it structurally eligible for MULTIRESOLUTION" question to ask here the way there is for ``AbstractSpimData``/``N5Sources``.
+   Diagnostic-only warning for the plain ``ImgPlus`` fallback path (see ``BigDataUtils.resolvePathToSource(String)``). Unlike ``preferMultiResolutionIfSafe(Source, int)``/ ``warnIfLikelySimpleStack(Source, int)``, an ``ImgPlus`` always has a single mipmap level, so BVV always renders it via the non-pyramid-aware ``SimpleStack3D`` path regardless of pixel type or backing storage - there is no "is it structurally eligible for MULTIRESOLUTION" question to ask here the way there is for ``AbstractSpimData``/``N5Sources``.
 
    ``resolvePathToSource`` already knows this at resolution time - a remote ``ImgPlus`` is only ever produced by its own URL fallback branch (``ImgUtils.open(url)``) - so this simply carries that signal forward rather than trying to re-derive it by introspecting the RAI (which, for a lazily-opened remote image, may not even be a recognizable cache type)
 
 
 .. py:method:: warnIfLikelySimpleStack(Source, int)
 
-   Read-only counterpart to ``preferMultiResolutionIfSafe(bdv.viewer.Source<?>, int)`` for ``AbstractSpimData`` sources (BDV-XML/HDF5, IMS): logs a warning if ``source`` looks likely to fall back to BVV's non-pyramid-aware ``SimpleStack3D`` renderer, without attempting to prevent it.
+   Read-only counterpart to ``preferMultiResolutionIfSafe(Source, int)`` for ``AbstractSpimData`` sources (BDV-XML/HDF5, IMS): logs a warning if ``source`` looks likely to fall back to BVV's non-pyramid-aware ``SimpleStack3D`` renderer, without attempting to prevent it.
 
-   Unlike the ``SpimDataUtils.N5Sources`` path, 
+   Unlike the ``BigDataUtils.N5Sources`` path, 
 
 
    ::
@@ -233,9 +233,9 @@ Other Methods
        BvvOptions)
 
 
-    builds its own ``Source`` instances internally (via ``BigDataViewer#initSetups``), so there is no hook to call ``preferMultiResolutionIfSafe(bdv.viewer.Source<?>, int)`` on the actual instance before it first renders. ``inferSourceStackType``'s check is a pure function of the source's structural properties (pixel type, whether level 0 is an ``AbstractCellImg``), not of instance identity or any per-instance cached state, so running the same check here - on the ``Source`` SNT already has a handle to after ``show()`` returns - still gives an accurate answer; it just can't change the outcome
+    builds its own ``Source`` instances internally (via ``BigDataViewer#initSetups``), so there is no hook to call ``preferMultiResolutionIfSafe(Source, int)`` on the actual instance before it first renders. ``inferSourceStackType``'s check is a pure function of the source's structural properties (pixel type, whether level 0 is an ``AbstractCellImg``), not of instance identity or any per-instance cached state, so running the same check here - on the ``Source`` SNT already has a handle to after ``show()`` returns - still gives an accurate answer; it just can't change the outcome
 
-   This is diagnostic only: it neither prefetches nor forces a stack type, so it carries none of ``preferMultiResolutionIfSafe(bdv.viewer.Source<?>, int)``/``prefetchForShow(bdv.viewer.Source<T>, int)``'s risk of misbehaving on a source shape this hasn't been exercised against - it only makes a slow first paint traceable in the log after the fact, for whichever ``AbstractSpimData`` backend produced it
+   This is diagnostic only: it neither prefetches nor forces a stack type, so it carries none of ``preferMultiResolutionIfSafe(Source, int)``/``prefetchForShow(Source, int)``'s risk of misbehaving on a source shape this hasn't been exercised against - it only makes a slow first paint traceable in the log after the fact, for whichever ``AbstractSpimData`` backend produced it
 
 
 See Also

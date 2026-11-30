@@ -771,7 +771,7 @@ Other Methods
 
 .. py:method:: fitRadii(ImagePlus)
 
-   Fits radii to this Path by fitting circular cross-sections to the image signal. This is the scripting equivalent of the UI's "Fit Path" action. Node positions are not modified; only radii and tangent vectors are computed.
+   Fits radii to this Path by fitting circular cross-sections to the image signal. This is the scripting equivalent of the UI's "Fit Path(s)" action. Node positions are not modified; only radii and tangent vectors are computed.
 
 
 .. py:method:: indexNearestTo(double, double, double, double)

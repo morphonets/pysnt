@@ -3,7 +3,7 @@ Utilities Methods
 
 General utility methods and helper functions.
 
-Total methods in this category: **916**
+Total methods in this category: **967**
 
 .. contents:: Classes in this Category
    :local:
@@ -441,6 +441,12 @@ Bdv
 
    **Returns:** ``None``
 
+.. method:: ensureActiveSourceSynced()
+
+   **Signature:** ``ensureActiveSourceSynced() -> void``
+
+   **Returns:** ``None``
+
 .. method:: flyTo(box)
 
    **Signature:** ``flyTo(BoundingBox) -> boolean``
@@ -456,6 +462,16 @@ Bdv
    Description copied from class: `AbstractBigViewer`
 
    **Signature:** ``hideSecondaryData() -> void``
+
+   **Returns:** ``None``
+
+.. method:: notePicked(bookmark)
+
+   **Signature:** ``notePicked(boolean) -> void``
+
+   **Parameters:**
+
+   * **bookmark** (``bool``)
 
    **Returns:** ``None``
 
@@ -476,6 +492,8 @@ Bdv
    **Returns:** ``None``
 
 .. method:: playback(keyframes)
+
+   Description copied from class: `AbstractBigViewer`
 
    **Signature:** ``playback(List) -> void``
 
@@ -559,7 +577,7 @@ Bdv
 
 .. method:: show(spimData)
 
-   Opens sources loaded from an N5 or OME-Zarr container (see `SpimDataUtils.resolvePathToSource(String)`). Unlike `show(AbstractSpimData)`, there is no BDV-XML descriptor or `AbstractSpimData` involved: sources are built directly from the container's own N5/OME-NGFF metadata via `n5-viewer_fiji`.
+   Opens sources loaded from an N5 or OME-Zarr container (see `BigDataUtils.resolvePathToSource(String)`). Unlike `show(AbstractSpimData)`, there is no BDV-XML descriptor or `AbstractSpimData` involved: sources are built directly from the container's own N5/OME-NGFF metadata via `n5-viewer_fiji`.
 
    **Signature:** ``show(AbstractSpimData) -> List``
 
@@ -569,11 +587,25 @@ Bdv
 
    **Returns:** (``List[Any]``) list of BdvStackSources, one per setup
 
+.. method:: snapshot()
+
+   Retrieves the current scene as an image.
+
+   **Signature:** ``snapshot() -> ImagePlus``
+
+   **Returns:** (``Any``) the bitmap image of the current scene, or `null` if the viewer is not initialized
+
 .. method:: stopPlayback()
 
    **Signature:** ``stopPlayback() -> void``
 
    **Returns:** ``None``
+
+.. method:: suspendTracing()
+
+   **Signature:** ``suspendTracing() -> Runnable``
+
+   **Returns:** ``Any``
 
 .. method:: syncOverlays()
 
@@ -700,6 +732,163 @@ BiSearchNode
    **Returns:** ``None``
 
 
+BigDataUtils
+------------
+
+.. method:: countSources(source)
+
+   **Signature:** ``countSources(Object) -> int``
+
+   **Parameters:**
+
+   * **source** (``Any``): - an
+
+   **Returns:** (``int``) the number of sources (channels/setups) that displaying it would add, or 0 if unsupported
+
+.. method:: describe(path)
+
+   Describes a dataset without reading its pixels: channels, timepoints, chunking and the dimensions and voxel size of each resolution level. Supports N5/OME-Zarr containers (local or remote), Imaris (.ims) and BDV XML datasets, and single-level images (reported as one level).
+
+   **Signature:** ``describe(String) -> DatasetInfo``
+
+   **Parameters:**
+
+   * **path** (``str``): - path or URL of the dataset
+
+   **Returns:** (``Any``) the dataset summary
+
+.. method:: geometryOf(source)
+
+   **Signature:** ``geometryOf(Object) -> Geometry``
+
+   **Parameters:**
+
+   * **source** (``Any``): - an
+
+   **Returns:** (``Any``) the geometry of its first source, or null if it could not be determined
+
+.. method:: hdf5LockingCommand()
+
+   Returns the single-line command that disables HDF5 file locking on the current platform (to be run in a terminal, before restarting Fiji). Plain ASCII and without quotes, so that it can be pasted in any shell (zsh, bash, Command Prompt) as is
+
+   **Signature:** ``hdf5LockingCommand() -> String``
+
+   **Returns:** (``str``) the command
+
+.. method:: hdf5LockingInstructions()
+
+   Describes where `hdf5LockingCommand()` should be run
+
+   **Signature:** ``hdf5LockingInstructions() -> String``
+
+   **Returns:** (``str``) a short, platform-specific instruction
+
+.. method:: levelOrigin(src, timepoint, level)
+
+   World position of voxel (0, 0, 0) of a resolution level of a source
+
+   **Signature:** ``levelOrigin(Source, int, int) -> double[]``
+
+   **Parameters:**
+
+   * **src** (``Any``)
+   * **timepoint** (``int``)
+   * **level** (``int``)
+
+   **Returns:** ``List[float]``
+
+.. method:: lockImarisReads(spimData)
+
+   Serializes all HDF5 reads of an Imaris-backed `spimData`. BDV's `HDF5AccessHack` only synchronizes its byte reads: the short and float reads share a mutable hyperslab selection, so concurrent cell loads (e.g., a parallel crop copy plus viewer fetcher threads) can return cells holding data from the wrong chunk. The loader opens lazily and captures its array loader when an image is first requested, so this must be called before any image is obtained from `spimData`. Does nothing for other loaders, and leaves `spimData` untouched if reflection fails
+
+   **Signature:** ``lockImarisReads(AbstractSpimData) -> AbstractSpimData``
+
+   **Parameters:**
+
+   * **spimData** (``Any``): - the dataset (typically freshly opened)
+
+   **Returns:** (``Any``) `spimData`, for chaining
+
+.. method:: openChannel(path, channelIdx, timepoint)
+
+   Opens one channel of a dataset at the specified resolution level. See `openChannel(String, int, int)`.
+
+   **Signature:** ``openChannel(String, int, int) -> ChannelData``
+
+   **Parameters:**
+
+   * **path** (``str``): - path or URL of the dataset
+   * **channelIdx** (``int``)
+   * **timepoint** (``int``)
+
+   **Returns:** (``Any``) the channel, with the voxel size of the requested level
+
+.. method:: patchImsXml(xmlPath, base)
+
+   Patches an IMS XML sidecar file, replacing all `"(name not specified)"` placeholders with sequential channel names derived from the base name.
+
+   **Signature:** ``patchImsXml(String, String) -> void``
+
+   **Parameters:**
+
+   * **xmlPath** (``str``): - path to the XML sidecar
+   * **base** (``str``)
+
+   **Returns:** ``None``
+
+.. method:: resolveN5Selection(selection, name)
+
+   Builds `BigDataUtils.N5Sources` from a user-made `DataSelection` (e.g. from an interactive `DatasetSelectorDialog`), reusing the same source-building logic as the automatic discovery in `resolvePathToSource(String)`. Intended as a fallback UI for containers whose structure `resolvePathToSource(String)` could not resolve on its own.
+
+   **Signature:** ``resolveN5Selection(DataSelection, String) -> N5Sources``
+
+   **Parameters:**
+
+   * **selection** (``Any``): - the user's dataset selection
+   * **name** (``str``)
+
+   **Returns:** (``Any``) the resolved sources
+
+.. method:: restoreUrlScheme(url)
+
+   Restores a URL's "://" scheme separator if `File`'s path normalization collapsed it to a single slash (see `isRemoteUrl(String)`). A no-op if the separator is already intact.
+
+   **Signature:** ``restoreUrlScheme(String) -> String``
+
+   **Parameters:**
+
+   * **url** (``str``)
+
+   **Returns:** ``str``
+
+.. method:: similar(a, b)
+
+   Compares two calibration values.
+
+   **Signature:** ``similar(double, double) -> boolean``
+
+   **Parameters:**
+
+   * **a** (``float``)
+   * **b** (``float``)
+
+   **Returns:** (``bool``) true if the values differ by no more than 0.1% of the largest one
+
+.. method:: transformScale(src, timepoint, level)
+
+   Scale of the transform of a resolution level of a source, per axis: the length of each column of the source-to-world matrix (rotation/shear independent).
+
+   **Signature:** ``transformScale(Source, int, int) -> double[]``
+
+   **Parameters:**
+
+   * **src** (``Any``): - the source
+   * **timepoint** (``int``)
+   * **level** (``int``)
+
+   **Returns:** (``List[float]``) the scale of {x, y, z}, in world units per voxel
+
+
 BinaryTracer
 ------------
 
@@ -759,6 +948,14 @@ BookmarkManager
    * **commonLabel** (``str``)
 
    **Returns:** ``None``
+
+.. method:: deleteSelected()
+
+   Deletes the entries currently selected in the table (nothing is deleted if there is no selection)
+
+   **Signature:** ``deleteSelected() -> int``
+
+   **Returns:** (``int``) the number of entries deleted
 
 .. method:: dispose()
 
@@ -1037,11 +1234,7 @@ BundleDetector
 
 .. method:: find(paths, cfg)
 
-   Entry point: detect bundle events for a collection of paths using the given config. Internally constructs a `CrossoverFinder.Config` ith the inverted angle filter (`CrossoverFinder.Config.thetaMaxDeg` set, `CrossoverFinder.Config.thetaMinDeg` disabled) and delegates to 
-```
-CrossoverFinder.find(java.util.Collection<sc.fiji.snt.Path>, sc.fiji.snt.util.CrossoverFinder.Config)
-```
-.
+   Entry point: detect bundle events for a collection of paths using the given config. Internally constructs a `CrossoverFinder.Config` ith the inverted angle filter (`CrossoverFinder.Config.thetaMaxDeg` set, `CrossoverFinder.Config.thetaMinDeg` disabled) and delegates to `CrossoverFinder.find(Collection, CrossoverFinder.Config)`.
 
    **Signature:** ``find(Collection, Config) -> List``
 
@@ -1088,6 +1281,12 @@ Bvv
 
    **Returns:** ``None``
 
+.. method:: ensureActiveSourceSynced()
+
+   **Signature:** ``ensureActiveSourceSynced() -> void``
+
+   **Returns:** ``None``
+
 .. method:: findCenterRay()
 
    Returns the world-space endpoints of the perspective ray through the center of the viewer's display (its optical axis). Unlike `findClickRay()`, this does not depend on the mouse cursor.
@@ -1100,7 +1299,7 @@ Bvv
 
    Returns the world-space endpoints of the perspective ray through the current mouse cursor position: result[0] = near-clip world point, result[1] = far-clip world point. Returns null if the mouse is outside the display or the viewer is not initialized.
 
-The ray correctly accounts for BVV's perspective projection (`pf = dCam/(dCam+viewerZ)`), giving a well-defined 3D ray for every screen pixel regardless of where the volume's focal plane sits. Use this instead of `getGlobalMouseCoordinates(net.imglib2.RealPoint)` when the Z coordinate of the picked point is important (e.g. landmark placement).
+The ray correctly accounts for BVV's perspective projection (`pf = dCam/(dCam+viewerZ)`), giving a well-defined 3D ray for every screen pixel regardless of where the volume's focal plane sits. Use this instead of `getGlobalMouseCoordinates(RealPoint)` when the Z coordinate of the picked point is important (e.g. landmark placement).
 
    **Signature:** ``findClickRay() -> double[][]``
 
@@ -1139,6 +1338,16 @@ Casts a ray from the near clip plane to the far clip plane, samples the active s
    Description copied from class: `AbstractBigViewer`
 
    **Signature:** ``hideSecondaryData() -> void``
+
+   **Returns:** ``None``
+
+.. method:: notePicked(bookmark)
+
+   **Signature:** ``notePicked(boolean) -> void``
+
+   **Parameters:**
+
+   * **bookmark** (``bool``)
 
    **Returns:** ``None``
 
@@ -1187,6 +1396,8 @@ Typical Groovy/PySNT usage: `def bvv = Bvv.open("/path/to/reference.xml", "/path
       def bvv = Bvv.open("/path/to/reference.xml", "/path/to/moving.ims")
 
 .. method:: playback(keyframes)
+
+   Description copied from class: `AbstractBigViewer`
 
    **Signature:** ``playback(List) -> void``
 
@@ -1294,6 +1505,12 @@ Typical Groovy/PySNT usage: `def bvv = Bvv.open("/path/to/reference.xml", "/path
 
    **Returns:** ``None``
 
+.. method:: suspendTracing()
+
+   **Signature:** ``suspendTracing() -> Runnable``
+
+   **Returns:** ``Any``
+
 .. method:: syncOverlays()
 
    Updates the viewer display to reflect changes in rendered trees and paths. This method should be called after modifying the collection of rendered objects to ensure the display is synchronized.
@@ -1380,7 +1597,7 @@ BvvUtils
 
 .. method:: buildTiledPyramid(img, nLevels)
 
-   Builds one pyramid-backed `Source` per channel of an in-memory image, such that BVV renders it with its tile-streaming path (`MultiResolutionStack3D`) instead of uploading the whole volume as a single 3D texture, which is capped by `GL_MAX_3D_TEXTURE_SIZE`. Level 0 and every coarser level is copied into its own `CellImg`, because BVV only streams sources backed by cell images. Level 0 is copied in memory (see `ImgUtils.materializeTiled(net.imglib2.RandomAccessibleInterval<T>, int)`), which costs the full volume in heap (see `estimateTiledPyramidBytes(net.imagej.ImgPlus<?>)`). Coarser levels (step 2, 4, 8...) are averaged from the previous level (see `averagedLevel(net.imglib2.RandomAccessibleInterval<T>)`) and computed lazily, on demand
+   Builds one pyramid-backed `Source` per channel of an in-memory image, such that BVV renders it with its tile-streaming path (`MultiResolutionStack3D`) instead of uploading the whole volume as a single 3D texture, which is capped by `GL_MAX_3D_TEXTURE_SIZE`. Level 0 and every coarser level is copied into its own `CellImg`, because BVV only streams sources backed by cell images. Level 0 is copied in memory (see `ImgUtils.materializeTiled(RandomAccessibleInterval, int)`), which costs the full volume in heap (see `estimateTiledPyramidBytes(ImgPlus)`). Coarser levels (step 2, 4, 8...) are averaged from the previous level (see `averagedLevel(RandomAccessibleInterval)`) and computed lazily, on demand
 
 Meant for view-only sessions: the returned sources are independent copies, so an image also held for tracing would be stored twice
 
@@ -1388,10 +1605,10 @@ Meant for view-only sessions: the returned sources are independent copies, so an
 
    **Parameters:**
 
-   * **img** (``Any``): - image with X, Y, Z leading, an optional channel axis, and no time axis (see ImgUtils.normalizeToXYZ(net.imagej.ImgPlus<T>))
+   * **img** (``Any``): - image with X, Y, Z leading, an optional channel axis, and no time axis (see ImgUtils.normalizeToXYZ(ImgPlus))
    * **nLevels** (``int``)
 
-   **Returns:** (``Any``) one source per channel, ready for `Bvv.show(SpimDataUtils.N5Sources)`
+   **Returns:** (``Any``) one source per channel, ready for `Bvv.show(BigDataUtils.N5Sources)`
 
 .. method:: effectiveCacheMB(nChannels, streaming)
 
@@ -1418,7 +1635,7 @@ Meant for view-only sessions: the returned sources are independent copies, so an
 
 .. method:: estimateLocalCopyBytes(source)
 
-   Estimates the heap needed to copy level 0 of `source` into memory (see `synthesizeMipmapPyramid(bdv.viewer.Source<T>, int, boolean)`)
+   Estimates the heap needed to copy level 0 of `source` into memory (see `synthesizeMipmapPyramid(Source, int, boolean)`)
 
    **Signature:** ``estimateLocalCopyBytes(Source) -> long``
 
@@ -1430,7 +1647,7 @@ Meant for view-only sessions: the returned sources are independent copies, so an
 
 .. method:: estimateTiledPyramidBytes(img)
 
-   Estimates the heap needed by `buildTiledPyramid(net.imagej.ImgPlus<T>, int)`: the full XYZ volume of every channel, plus ~15% for the coarser levels. Doubled if `img` is not lazily loaded, since it stays in memory during the copy
+   Estimates the heap needed by `buildTiledPyramid(ImgPlus, int)`: the full XYZ volume of every channel, plus ~15% for the coarser levels. Doubled if `img` is not lazily loaded, since it stays in memory during the copy
 
    **Signature:** ``estimateTiledPyramidBytes(ImgPlus) -> long``
 
@@ -1525,7 +1742,7 @@ This mirrors BVV's own `inferSourceStackType` check before overriding it, so it 
 
    Wraps a single-resolution `Source` in a synthetic mipmap pyramid. BVV's `VolumeRenderer` requires multiple resolution levels to pick a LOD; without one it throws on every repaint. Use this for non-pyramidal N5/Zarr sources that cannot be re-exported with a real pyramid.
 
-Level 0 is either a local, cell-based copy of the source (see `ImgUtils.materializeTiled(net.imglib2.RandomAccessibleInterval<T>, int)`), or, if `copyLocally` is false, the source itself (as a zero-min view: a non-zero min of the source is moved into the returned source's transform, so its position in world space is unchanged). Each extra level doubles the previous step size along X/Y/Z, matching how a real N5/Zarr multiscale pyramid is laid out. Extra levels are averaged (2x2x2) from the previous level (see `averagedLevel(net.imglib2.RandomAccessibleInterval<T>)`) and computed lazily, on demand, so they cost no heap up front
+Level 0 is either a local, cell-based copy of the source (see `ImgUtils.materializeTiled(RandomAccessibleInterval, int)`), or, if `copyLocally` is false, the source itself (as a zero-min view: a non-zero min of the source is moved into the returned source's transform, so its position in world space is unchanged). Each extra level doubles the previous step size along X/Y/Z, matching how a real N5/Zarr multiscale pyramid is laid out. Extra levels are averaged (2x2x2) from the previous level (see `averagedLevel(RandomAccessibleInterval)`) and computed lazily, on demand, so they cost no heap up front
 
    **Signature:** ``synthesizeMipmapPyramid(Source, int, boolean) -> Source``
 
@@ -1539,7 +1756,7 @@ Level 0 is either a local, cell-based copy of the source (see `ImgUtils.material
 
 .. method:: trackQueue(queue)
 
-   Makes `syncQueuesWithViewer(bvv.vistools.BvvHandle)` aware of a fetch queue that feeds BVV
+   Makes `syncQueuesWithViewer(BvvHandle)` aware of a fetch queue that feeds BVV
 
    **Signature:** ``trackQueue(CacheControl) -> void``
 
@@ -1551,7 +1768,7 @@ Level 0 is either a local, cell-based copy of the source (see `ImgUtils.material
 
 .. method:: warnIfLikelyRemoteImgPlus(img, pathOrUrl)
 
-   Diagnostic-only warning for the plain `ImgPlus` fallback path (see `SpimDataUtils.resolvePathToSource(String)`). Unlike `preferMultiResolutionIfSafe(bdv.viewer.Source<?>, int)`/ `warnIfLikelySimpleStack(bdv.viewer.Source<?>, int)`, an `ImgPlus` always has a single mipmap level, so BVV always renders it via the non-pyramid-aware `SimpleStack3D` path regardless of pixel type or backing storage - there is no "is it structurally eligible for MULTIRESOLUTION" question to ask here the way there is for `AbstractSpimData`/`N5Sources`.
+   Diagnostic-only warning for the plain `ImgPlus` fallback path (see `BigDataUtils.resolvePathToSource(String)`). Unlike `preferMultiResolutionIfSafe(Source, int)`/ `warnIfLikelySimpleStack(Source, int)`, an `ImgPlus` always has a single mipmap level, so BVV always renders it via the non-pyramid-aware `SimpleStack3D` path regardless of pixel type or backing storage - there is no "is it structurally eligible for MULTIRESOLUTION" question to ask here the way there is for `AbstractSpimData`/`N5Sources`.
 
 `resolvePathToSource` already knows this at resolution time - a remote `ImgPlus` is only ever produced by its own URL fallback branch (`ImgUtils.open(url)`) - so this simply carries that signal forward rather than trying to re-derive it by introspecting the RAI (which, for a lazily-opened remote image, may not even be a recognizable cache type)
 
@@ -1566,16 +1783,16 @@ Level 0 is either a local, cell-based copy of the source (see `ImgUtils.material
 
 .. method:: warnIfLikelySimpleStack(source, timepoint)
 
-   Read-only counterpart to `preferMultiResolutionIfSafe(bdv.viewer.Source<?>, int)` for `AbstractSpimData` sources (BDV-XML/HDF5, IMS): logs a warning if `source` looks likely to fall back to BVV's non-pyramid-aware `SimpleStack3D` renderer, without attempting to prevent it.
+   Read-only counterpart to `preferMultiResolutionIfSafe(Source, int)` for `AbstractSpimData` sources (BDV-XML/HDF5, IMS): logs a warning if `source` looks likely to fall back to BVV's non-pyramid-aware `SimpleStack3D` renderer, without attempting to prevent it.
 
-Unlike the `SpimDataUtils.N5Sources` path, 
+Unlike the `BigDataUtils.N5Sources` path, 
 ```
 BvvFunctions.show(AbstractSpimData,
- BvvOptions)
+BvvOptions)
 ```
- builds its own `Source` instances internally (via `BigDataViewer#initSetups`), so there is no hook to call `preferMultiResolutionIfSafe(bdv.viewer.Source<?>, int)` on the actual instance before it first renders. `inferSourceStackType`'s check is a pure function of the source's structural properties (pixel type, whether level 0 is an `AbstractCellImg`), not of instance identity or any per-instance cached state, so running the same check here - on the `Source` SNT already has a handle to after `show()` returns - still gives an accurate answer; it just can't change the outcome
+ builds its own `Source` instances internally (via `BigDataViewer#initSetups`), so there is no hook to call `preferMultiResolutionIfSafe(Source, int)` on the actual instance before it first renders. `inferSourceStackType`'s check is a pure function of the source's structural properties (pixel type, whether level 0 is an `AbstractCellImg`), not of instance identity or any per-instance cached state, so running the same check here - on the `Source` SNT already has a handle to after `show()` returns - still gives an accurate answer; it just can't change the outcome
 
-This is diagnostic only: it neither prefetches nor forces a stack type, so it carries none of `preferMultiResolutionIfSafe(bdv.viewer.Source<?>, int)`/`prefetchForShow(bdv.viewer.Source<T>, int)`'s risk of misbehaving on a source shape this hasn't been exercised against - it only makes a slow first paint traceable in the log after the fact, for whichever `AbstractSpimData` backend produced it
+This is diagnostic only: it neither prefetches nor forces a stack type, so it carries none of `preferMultiResolutionIfSafe(Source, int)`/`prefetchForShow(Source, int)`'s risk of misbehaving on a source shape this hasn't been exercised against - it only makes a slow first paint traceable in the log after the fact, for whichever `AbstractSpimData` backend produced it
 
    **Signature:** ``warnIfLikelySimpleStack(Source, int) -> void``
 
@@ -2379,6 +2596,51 @@ Euclidean
    **Returns:** ``float``
 
 
+FigureUtils
+-----------
+
+.. method:: montage(renderingTrees, renderOptions, display)
+
+   Renders trees in a multi-panel montage (1 cell/pane). Trees are used as is, i.e., no transformations are applied (see `render(Collection, String)` for a version that handles transformation flags).
+
+   **Signature:** ``montage(Collection, String, boolean) -> Object``
+
+   **Parameters:**
+
+   * **renderingTrees** (``List[Any]``): - the (already transformed) trees to be rendered
+   * **renderOptions** (``str``)
+   * **display** (``bool``)
+
+   **Returns:** (``Any``) an `ImagePlus`, `MultiViewer2D` or `MultiViewer3D`
+
+.. method:: render(trees, renderOptions)
+
+   Convenience method to quickly display a collection of `Tree`s
+
+   **Signature:** ``render(Collection, String) -> Object``
+
+   **Parameters:**
+
+   * **trees** (``List[Any]``): - the collection of trees to be rendered
+   * **renderOptions** (``str``)
+
+   **Returns:** (``Any``) a reference to the viewer. Either an `ImagePlus`, `Viewer2D`, `Viewer3D`, `MultiViewer2D` or `MultiViewer3D`
+
+.. method:: singleScene(renderingTrees, renderOptions, display)
+
+   Renders trees in a single scene. Trees are used as is, i.e., no transformations are applied (see `render(Collection, String)` for a version that handles transformation flags).
+
+   **Signature:** ``singleScene(Collection, String, boolean) -> Object``
+
+   **Parameters:**
+
+   * **renderingTrees** (``List[Any]``): - the (already transformed) trees to be rendered
+   * **renderOptions** (``str``)
+   * **display** (``bool``)
+
+   **Returns:** (``Any``) an `ImagePlus`, `Viewer2D` or `Viewer3D`
+
+
 Fill
 ----
 
@@ -2871,6 +3133,30 @@ Heuristic
 IOUtils
 -------
 
+.. method:: countReconstructionEntries(zip)
+
+   Counts the entries of a zip archive that may be reconstruction files, see `isReconstructionEntry(String)`. May block on slow file systems: do not call it from the Event Dispatch Thread
+
+   **Signature:** ``countReconstructionEntries(File) -> int``
+
+   **Parameters:**
+
+   * **zip** (``str``): - the archive
+
+   **Returns:** (``int``) the number of entries (0 if the archive cannot be read)
+
+.. method:: deleteRecursively(file)
+
+   Deletes a file or folder, including its contents. Failures are ignored (best effort)
+
+   **Signature:** ``deleteRecursively(File) -> void``
+
+   **Parameters:**
+
+   * **file** (``str``): - the file or folder to be deleted. Null allowed
+
+   **Returns:** ``None``
+
 .. method:: detectFormat(file)
 
    Guesses the format of a reconstruction file from its first bytes. See `detectFormat(InputStream, boolean)`
@@ -2882,6 +3168,72 @@ IOUtils
    * **file** (``str``): - the file to be inspected
 
    **Returns:** (``Any``) the detected format
+
+.. method:: disposeHttpClient()
+
+   Releases the resources (idle connections and their threads) of the client returned by `httpClient()`. It is safe to call at any time: requests in progress are not interrupted and a new client is created on the next request
+
+   **Signature:** ``disposeHttpClient() -> void``
+
+   **Returns:** ``None``
+
+.. method:: extractZip(zipFile, entryFilter)
+
+   Extracts the entries of a local zip archive accepted by a filter into a new temporary directory. Same safeguards as `extractZip(File, boolean)`.
+
+   **Signature:** ``extractZip(File, Predicate) -> File``
+
+   **Parameters:**
+
+   * **zipFile** (``str``): - the archive
+   * **entryFilter** (``Any``)
+
+   **Returns:** (``str``) the temporary directory holding the extracted contents
+
+.. method:: httpClient()
+
+   Gets the HTTP client shared by SNT's remote loaders (NeuroMorpho, MouseLight, etc.), creating it if needed. Sharing a single client reuses connections and avoids leaving a connection pool, with its background daemon threads for every request. Release it with `disposeHttpClient()`
+
+   **Signature:** ``httpClient() -> OkHttpClient``
+
+   **Returns:** (``Any``) the shared client
+
+.. method:: latestSession(sessionsDir)
+
+   Returns the most recent session folder in a folder of sessions
+
+   **Signature:** ``latestSession(File) -> File``
+
+   **Parameters:**
+
+   * **sessionsDir** (``str``): - the folder holding "SNT_Session_" folders. Null allowed
+
+   **Returns:** (``str``) the latest session (by name), or null if none exists or the folder is missing/unreadable
+
+.. method:: listReconstructionSources(files)
+
+   Flattens files and directories (searched recursively) into a list of sources that `Tree.listFromFile(String)` can read: reconstruction files (see `isReconstructionFile(File, boolean)` with `sniffXml` set to true) and zip archives of reconstructions (see `isReconstructionZip(File)`). Same limits as `listReconstructionFiles(File...)`. May block on slow file systems: do not call it from the Event Dispatch Thread
+
+   **Signature:** ``listReconstructionSources(File[]) -> List``
+
+   **Parameters:**
+
+   * **files** (``List[str]``): - the files and/or directories to be flattened. Null allowed
+
+   **Returns:** (``List[Any]``) the sources found (empty if none)
+
+.. method:: sniffZip(zip, maxEntries)
+
+   Sniffs a zip archive: only the names of its first `maxEntries` entries are examined (the archive's central directory is read, but nothing is extracted). May block on slow file systems: do not call it from the Event Dispatch Thread
+
+   **Signature:** ``sniffZip(File, int) -> ZipContents``
+
+   **Parameters:**
+
+   * **zip** (``str``): - the archive
+   * **maxEntries** (``int``)
+
+   **Returns:** (``Any``) the contents of the archive
 
 
 ImageParser2D
@@ -2979,6 +3331,18 @@ ImgUtils
 
    **Returns:** (``str``) a human-readable axis summary, e.g. `"Axes: [X 512 (1.0µm)] [Y 512 (1.0µm)] [Z 60 (2.0µm)] [Channel 3 (1.0)]"`
 
+.. method:: copyToMemory(rai)
+
+   Copies a `RandomAccessibleInterval` into memory (e.g., to detach it from a lazy or remote source)
+
+   **Signature:** ``copyToMemory(RandomAccessibleInterval) -> RandomAccessibleInterval``
+
+   **Parameters:**
+
+   * **rai** (``Any``): - the source rai
+
+   **Returns:** (``Any``) the in-memory copy, with the same dimensions (zero-min)
+
 .. method:: createIntervals(sourceDimensions, blockDimensions)
 
    Partition the source dimensions into a list of `Interval`s with given dimensions. If the block dimensions are not multiples of the image dimensions, some blocks will have slightly different dimensions.
@@ -2992,7 +3356,7 @@ ImgUtils
 
    **Returns:** (``List[Any]``) the list of Intervals
 
-.. method:: crop(img, bboxMin, bboxMax, materialize)
+.. method:: crop(img, box, padding, materialize)
 
    Crop a region from a RandomAccessibleInterval using (x, y, z) pixel coordinates.
 
@@ -3000,13 +3364,13 @@ For RAIs without axis metadata, assumes ZYX dimension order. Returns a view (no 
 
 **Important:** This method assumes ZYX dimension order (dim0=Z, dim1=Y, dim2=X), which is common for OME-ZARR and N5 datasets. For images with different axis orders, wrap as ImgPlus with proper axis metadata and use `crop(ImgPlus, long[], long[], boolean)`.
 
-   **Signature:** ``crop(ImgPlus, long[], long[], boolean) -> ImgPlus``
+   **Signature:** ``crop(ImgPlus, BoundingBox, double, boolean) -> ImgPlus``
 
    **Parameters:**
 
    * **img** (``Any``)
-   * **bboxMin** (``List[int]``)
-   * **bboxMax** (``List[int]``)
+   * **box** (``BoundingBox``)
+   * **padding** (``float``)
    * **materialize** (``bool``)
 
    **Returns:** ``Any``
@@ -3132,7 +3496,7 @@ For example, given a 2D, multichannel imp, the dimensions of the result rai are 
 
 .. method:: materializeTiled(source, cellSize)
 
-   Copies a (possibly lazy/remote) view into a local `CellImg`. Unlike `materialize(net.imglib2.RandomAccessibleInterval<T>)`, the result is an `AbstractCellImg`, which is what BVV requires to stream tiles through its GPU cache instead of uploading the whole volume as a single 3D texture. It also avoids the 2^31 elements limit of `ArrayImg`
+   Copies a (possibly lazy/remote) view into a local `CellImg`. Unlike `materialize(RandomAccessibleInterval)`, the result is an `AbstractCellImg`, which is what BVV requires to stream tiles through its GPU cache instead of uploading the whole volume as a single 3D texture. It also avoids the 2^31 elements limit of `ArrayImg`
 
    **Signature:** ``materializeTiled(RandomAccessibleInterval, int) -> Img``
 
@@ -3309,8 +3673,8 @@ The image is materialized into a concrete in-memory `Img` of the requested type,
 Typical usage: 
 ```
 ImgUtils.save(rai, "/path/to/out.tif", new UnsignedShortType());
-   ImgUtils.save(rai, "/path/to/out.tif", new UnsignedByteType());
-   ImgUtils.save(rai, "/path/to/out.tif", new FloatType());
+  ImgUtils.save(rai, "/path/to/out.tif", new UnsignedByteType());
+  ImgUtils.save(rai, "/path/to/out.tif", new FloatType());
 ```
 
 
@@ -3328,8 +3692,8 @@ ImgUtils.save(rai, "/path/to/out.tif", new UnsignedShortType());
    .. code-block:: java
 
       ImgUtils.save(rai, "/path/to/out.tif", new UnsignedShortType());
-         ImgUtils.save(rai, "/path/to/out.tif", new UnsignedByteType());
-         ImgUtils.save(rai, "/path/to/out.tif", new FloatType());
+        ImgUtils.save(rai, "/path/to/out.tif", new UnsignedByteType());
+        ImgUtils.save(rai, "/path/to/out.tif", new FloatType());
 
 .. method:: spatialNgffUnit(img)
 
@@ -3399,7 +3763,7 @@ Coordinates are in XYZ order. If the input is 2D, a singleton dimension is added
    Returns a new `ImgPlus` with two axes swapped. The underlying data is a lazy permuted view (no pixel data is copied). Axis metadata (type, scale, unit) is reordered to match the new dimension order. Example: swap Z and Channel in an XYZCT image: 
 ```
 ImgPlus<?> xyzct = ImgUtils.open("image.tif");
-   ImgPlus<?> xyczT = ImgUtils.swapAxes(xyzct, Axes.Z, Axes.CHANNEL);
+  ImgPlus<?> xyczT = ImgUtils.swapAxes(xyzct, Axes.Z, Axes.CHANNEL);
 ```
 
 
@@ -3418,7 +3782,7 @@ ImgPlus<?> xyzct = ImgUtils.open("image.tif");
    .. code-block:: java
 
       ImgPlus<?> xyzct = ImgUtils.open("image.tif");
-         ImgPlus<?> xyczT = ImgUtils.swapAxes(xyzct, Axes.Z, Axes.CHANNEL);
+        ImgPlus<?> xyczT = ImgUtils.swapAxes(xyzct, Axes.Z, Axes.CHANNEL);
 
 .. method:: toImagePlus(img)
 
@@ -3443,6 +3807,20 @@ ImgPlus<?> xyzct = ImgUtils.open("image.tif");
    * **rai** (``Any``): - the source image
 
    **Returns:** (``Any``) a 16-bit RAI, or the original RAI if not float
+
+.. method:: worldToVoxelBounds(box, origin, spacing)
+
+   Converts a bounding box in calibrated (world) coordinates to voxel indices of a grid defined by its origin and spacing: `voxel = (world - origin) / spacing`. The lower corner is floored and the upper corner ceiled, so the returned interval always contains the box. The result is not clamped to any image extent.
+
+   **Signature:** ``worldToVoxelBounds(BoundingBox, double[], double[]) -> long[][]``
+
+   **Parameters:**
+
+   * **box** (``BoundingBox``): - the box, in world coordinates
+   * **origin** (``List[float]``)
+   * **spacing** (``List[float]``)
+
+   **Returns:** (``List[List[int]]``) {min, max} where each is {x, y, z} (inclusive voxel indices)
 
 .. method:: wrapWithAxes(rai, source, name)
 
@@ -3644,6 +4022,19 @@ ImpUtils
 
    **Returns:** ``Any``
 
+.. method:: fromComponent(title, component)
+
+   Paints a Swing/AWT component into an `ImagePlus` (RGB). See `paintToBufferedImage(Component)`.
+
+   **Signature:** ``fromComponent(String, Component) -> ImagePlus``
+
+   **Parameters:**
+
+   * **title** (``str``): - the title of the returned image
+   * **component** (``Any``)
+
+   **Returns:** (``Any``) the image, or `null` if the component could not be painted
+
 .. method:: imageTypeToString(type)
 
    **Signature:** ``imageTypeToString(int) -> String``
@@ -3764,6 +4155,18 @@ ImpUtils
    * **filePath** (``str``)
 
    **Returns:** ``None``
+
+.. method:: snapshot(imp)
+
+   Renders the canvas of an image as currently displayed (zoom, overlays and custom painting included) into a new RGB image.
+
+   **Signature:** ``snapshot(ImagePlus) -> ImagePlus``
+
+   **Parameters:**
+
+   * **imp** (``Any``): - the displayed image
+
+   **Returns:** (``Any``) the snapshot, at the resolution of the screen, or `null` if the image has no visible canvas or it could not be rendered
 
 .. method:: toDataset(imp)
 
@@ -3989,14 +4392,16 @@ MouseLightLoader
 
 .. method:: extractNodes(jsonFile, compartment)
 
+   Extracts reconstruction(s) from a JSON file.
+
    **Signature:** ``extractNodes(File, String) -> Map``
 
    **Parameters:**
 
-   * **jsonFile** (``str``)
+   * **jsonFile** (``str``): - the JSON file to be parsed
    * **compartment** (``str``)
 
-   **Returns:** ``Dict[str, Any]``
+   **Returns:** (``Dict[str, Any]``) the map containing the reconstruction nodes as `SWCPoint`s
 
 .. method:: extractTrees(jsonFile, compartment)
 
@@ -4242,9 +4647,7 @@ NeuroMorphoLoader
 
    **Parameters:**
 
-   * **cellId** (``str``): - the ID of the cell to be retrieved (case-sensitive). It may be the neuron name or its qualified filename. E.g., "cnic_002" or "cnic_002.swc" or "cnic_002.CNG.swc". By default, the standardized (CNG) version is assumed. Examples:
-
-"cnic_002" -> CNG version of neuron cnic_002 is retrieved "cnic_002.CNG.swc" -> CNG version of neuron cnic_002 is retrieved "cnic_002.swc" -> Source version of neuron cnic_002 is retrieved
+   * **cellId** (``str``): - the ID of the cell to be retrieved (case-sensitive). It may be the neuron name or its qualified filename. E.g., "cnic_002" or "cnic_002.swc" or "cnic_002.CNG.swc". Examples: "cnic_002" -> CCF version of neuron cnic_002 is retrieved (CNG if no CCF version exists) "cnic_002.CNG.CCF.swc" -> same as above "cnic_002.CNG.swc" -> CNG version of neuron cnic_002 is retrieved "cnic_002.swc" -> Source version of neuron cnic_002 is retrieved
 
    **Returns:** (``Tree``) the specified neuron as a `Tree` object, or null if data could not be retrieved
 
@@ -4301,6 +4704,30 @@ NodeStatistics
 
    **Returns:** ``None``
 
+.. method:: centroid(points)
+
+   **Signature:** ``centroid(Collection) -> double[]``
+
+   **Parameters:**
+
+   * **points** (``List[Any]``): - the points (at least one)
+
+   **Returns:** (``List[float]``) the centroid [x, y, z] of the points
+
+.. method:: clusterByProximity(points, threshold, partitionKey)
+
+   Groups points that lie within `threshold` of each other using agglomerative clustering with centroid linkage: the globally closest pair of clusters is merged first, and the process is repeated (with distances measured between cluster centroids) until no pair is closer than `threshold`. Unlike a seed-based greedy approach, the outcome does not depend on the order of the input, and a single call suffices: clustering the centroids of the returned groups, together with the ungrouped points, is a no-op.
+
+   **Signature:** ``clusterByProximity(Collection, double, Function) -> List``
+
+   **Parameters:**
+
+   * **points** (``List[Any]``): - the points to be clustered
+   * **threshold** (``float``)
+   * **partitionKey** (``Any``)
+
+   **Returns:** (``List[Any]``) the groups, each with at least two members, in a deterministic order. Points that were not grouped are not returned
+
 .. method:: filter(metric, lowerBound, upperBound)
 
    Filters the current pool of nodes matching a measurement-based criterion.
@@ -4326,6 +4753,22 @@ NodeStatistics
    * **compartment** (``Any``): - the query compartment (null not allowed)
 
    **Returns:** (``List[Any]``) the list of filtered nodes
+
+.. method:: matchAcrossPartitions(points, threshold, partitionKey, compatibilityKey, minMembers)
+
+   Matches points across partitions (e.g., channels): the points of the first partition are the references, and each is grouped with the closest unmatched point of every other partition that lies within the threshold. A point is used at most once.
+
+   **Signature:** ``matchAcrossPartitions(Collection, double, Function, Function, int) -> List``
+
+   **Parameters:**
+
+   * **points** (``List[Any]``): - the points
+   * **threshold** (``float``)
+   * **partitionKey** (``Any``)
+   * **compatibilityKey** (``Any``)
+   * **minMembers** (``int``)
+
+   **Returns:** (``List[Any]``) the groups, with the reference point first, in the order of the references
 
 
 NormalizedProfileStats
@@ -4577,7 +5020,7 @@ The method operates on the segments flanked by anchor points (junctions, start, 
 
 .. method:: fitRadii(imp)
 
-   Fits radii to this Path by fitting circular cross-sections to the image signal. This is the scripting equivalent of the UI's "Fit Path" action. Node positions are not modified; only radii and tangent vectors are computed.
+   Fits radii to this Path by fitting circular cross-sections to the image signal. This is the scripting equivalent of the UI's "Fit Path(s)" action. Node positions are not modified; only radii and tangent vectors are computed.
 
    **Signature:** ``fitRadii(ImagePlus) -> boolean``
 
@@ -4923,7 +5366,7 @@ PathAndFillManager
 
 .. method:: validateImageDimensions()
 
-   Publicly triggers the same "does the loaded image accommodate these nodes" check that `load(java.io.InputStream)` and `addTrees(java.util.Collection<sc.fiji.snt.Tree>, java.lang.String)` perform automatically. Useful for callers (e.g. stream-mode importers) that add `Tree`s one at a time via `addTree(Tree, String)`, which intentionally skips this check since it assumes a currently-traced image is large enough to contain the tree
+   Publicly triggers the same "does the loaded image accommodate these nodes" check that `load(InputStream)` and `addTrees(Collection, String)` perform automatically. Useful for callers (e.g. stream-mode importers) that add `Tree`s one at a time via `addTree(Tree, String)`, which intentionally skips this check since it assumes a currently-traced image is large enough to contain the tree
 
    **Signature:** ``validateImageDimensions() -> void``
 
@@ -5695,16 +6138,17 @@ Reciprocal
 RemoteSWCLoader
 ---------------
 
-.. method:: download(urlString, destinationFile)
+.. method:: openReader(url)
 
-   **Signature:** ``download(String, File) -> boolean``
+   Opens a character stream to a remote text resource using the shared HTTP client. Transient failures (HTTP 429 and 5xx) are retried a couple of times with increasing delays. Closing the reader releases the connection
+
+   **Signature:** ``openReader(String) -> BufferedReader``
 
    **Parameters:**
 
-   * **urlString** (``str``)
-   * **destinationFile** (``str``)
+   * **url** (``str``): - the resource URL
 
-   **Returns:** ``bool``
+   **Returns:** (``Any``) the reader. The caller is responsible for closing it
 
 
 RootAngleAnalyzer
@@ -5842,6 +6286,16 @@ SNT
 
    **Returns:** ``None``
 
+.. method:: consumeMaterializedCropNoticeSuppression(command)
+
+   **Signature:** ``consumeMaterializedCropNoticeSuppression(Class) -> boolean``
+
+   **Parameters:**
+
+   * **command** (``type``): - the command that is checking
+
+   **Returns:** (``bool``) true if the notice is currently suppressed for the command, in which case it will not be anymore
+
 .. method:: createCanvas(imagePlus, plane)
 
    **Signature:** ``createCanvas(ImagePlus, int) -> InteractiveTracerCanvas``
@@ -5852,6 +6306,18 @@ SNT
    * **plane** (``int``)
 
    **Returns:** ``Any``
+
+.. method:: cropFromImage(imp)
+
+   Recognizes an image saved from a materialized crop (see `ImpUtils.getCropMetadata(ImagePlus)`) as a crop of this Stream-mode session's source. Nothing is installed: see `installMaterializedCrop(MaterializedCrop)`.
+
+   **Signature:** ``cropFromImage(ImagePlus) -> MaterializedCrop``
+
+   **Parameters:**
+
+   * **imp** (``Any``): - the image (e.g., opened from a TIFF file)
+
+   **Returns:** (``Any``) the crop, ready to be installed
 
 .. method:: editModeAllowed()
 
@@ -6083,11 +6549,13 @@ Useful when multiple files are imported and imported paths 'fall off' the dimens
 
 .. method:: reloadImage(channel, frame)
 
+   (Re)loads the pixel data of the image associated with this instance for the specified position. Does not require display canvases, so it is safe to call in headless mode (e.g., to load the data of an instance created with `SNT(ImagePlus)`).
+
    **Signature:** ``reloadImage(int, int) -> void``
 
    **Parameters:**
 
-   * **channel** (``int``)
+   * **channel** (``int``): - the channel to be traced (1-based)
    * **frame** (``int``)
 
    **Returns:** ``None``
@@ -6108,6 +6576,19 @@ Useful when multiple files are imported and imported paths 'fall off' the dimens
 
    **Returns:** ``None``
 
+.. method:: requireMaterializationFits(worldBox, secondaryLayer)
+
+   Checks that a region can be materialized: that it overlaps the loaded data, and that its (trimmed) size fits in the memory available
+
+   **Signature:** ``requireMaterializationFits(BoundingBox, boolean) -> long``
+
+   **Parameters:**
+
+   * **worldBox** (``BoundingBox``): - the region, in calibrated coordinates
+   * **secondaryLayer** (``bool``)
+
+   **Returns:** (``int``) the estimated number of bytes the region occupies, or -1 if unknown
+
 .. method:: resolveVoxelBounds(worldBox, cal)
 
    As `resolveVoxelBounds(BoundingBox, Calibration)`, but resolving against either this session's main streamed source or its secondary (filtered) image - see `buildMaterializedCrop(BoundingBox, boolean)`.
@@ -6123,7 +6604,7 @@ Useful when multiple files are imported and imported paths 'fall off' the dimens
 
 .. method:: sameXYZDimensionsAsTracingData(imp)
 
-   RAI-based overload of `sameXYZDimensionsAsTracingData(ImagePlus)`, for candidate sources that never go through an `ImagePlus` at all (e.g. a big-data secondary layer resolved via `SpimDataUtils.resolvePathToSource(String)`). Compares XYZ dimensions directly against `getLoadedData()`, so unlike the `ImagePlus` overload this works the same regardless of whether `MultiDThreePanes.xy` exists.
+   RAI-based overload of `sameXYZDimensionsAsTracingData(ImagePlus)`, for candidate sources that never go through an `ImagePlus` at all (e.g. a big-data secondary layer resolved via `BigDataUtils.resolvePathToSource(String)`). Compares XYZ dimensions directly against `getLoadedData()`, so unlike the `ImagePlus` overload this works the same regardless of whether `MultiDThreePanes.xy` exists.
 
    **Signature:** ``sameXYZDimensionsAsTracingData(ImagePlus) -> boolean``
 
@@ -6189,6 +6670,26 @@ Useful when multiple files are imported and imported paths 'fall off' the dimens
 .. method:: startUI()
 
    **Signature:** ``startUI() -> void``
+
+   **Returns:** ``None``
+
+.. method:: suppressMaterializedCropNotice(command)
+
+   Suppresses, once and for a few seconds, the notice that a command runs on the materialized crop only (see `consumeMaterializedCropNoticeSuppression(Class)`), for workflows that materialize a crop for the very command they launch next, for which the notice would only confuse. Other commands are not affected
+
+   **Signature:** ``suppressMaterializedCropNotice(Class) -> void``
+
+   **Parameters:**
+
+   * **command** (``type``): - the command that is about to run
+
+   **Returns:** ``None``
+
+.. method:: syncWithActiveSource()
+
+   In Stream mode, makes sure the channel/frame and pixel data held by this instance reflect the source currently active in the Bdv/Bvv viewer. Cheap if nothing changed since the last sync. No-op in other modes or if no viewer is active
+
+   **Signature:** ``syncWithActiveSource() -> void``
 
    **Returns:** ``None``
 
@@ -6661,16 +7162,16 @@ SNTPrefs
 
 .. method:: get(key, defaultValue)
 
-   Gets a string preference value.
+   Gets a persisted key as a `String`.
 
    **Signature:** ``get(String, String) -> String``
 
    **Parameters:**
 
-   * **key** (``str``): - the preference key
+   * **key** (``str``): - The class with which the key is associated.
    * **defaultValue** (``str``)
 
-   **Returns:** (``str``) the string preference value
+   **Returns:** (``str``) The value of the key as a `String`.
 
 .. method:: is2DDisplayCanvas()
 
@@ -6685,6 +7186,20 @@ SNTPrefs
    **Signature:** ``lastKnownDir() -> File``
 
    **Returns:** ``str``
+
+.. method:: put(c, key, value)
+
+   Saves a key/value pair in persistent storage.
+
+   **Signature:** ``put(Class, String, String) -> void``
+
+   **Parameters:**
+
+   * **c** (``type``): - The class with which the key/value pair is associated.
+   * **key** (``str``)
+   * **value** (``str``)
+
+   **Returns:** ``None``
 
 .. method:: set(key, value)
 
@@ -6784,6 +7299,8 @@ SNTService
 .. method:: initialize(startUI)
 
    Initializes SNT from an `ImgPlus` image. This is the imglib2 counterpart of `initialize(ImagePlus, boolean)`.
+
+Headless operation: in headless mode no display canvases are assembled, but the image data is still loaded so that tracing functions that do not require a GUI (e.g., `SNT.autoTraceSync(java.util.List, sc.fiji.snt.util.PointInImage)` or `AStarRefiner`) can be used. Note that instantiating `SNT` directly (e.g., `new SNT(imp)`) does *not* load pixel data: call `SNT.reloadImage(int, int)` afterwards.
 
    **Signature:** ``initialize(boolean) -> SNT``
 
@@ -7142,15 +7659,23 @@ SNTUI
 
    **Returns:** (``bool``) true if the reset completed; false if it was aborted (e.g. the current image has unsaved changes and the user did not resolve ImageJ's own "Save Changes?" prompt), in which case nothing else was changed
 
+.. method:: runAutotracingWithConfig(multiCell, learned, newCrop)
+
+   Opens the prompt of the (intensity) auto-tracer pre-populated with a learned configuration, replacing any such prompt that is already open
+
+   **Signature:** ``runAutotracingWithConfig(boolean, AutoTraceConfig, boolean) -> void``
+
+   **Parameters:**
+
+   * **multiCell** (``bool``): - whether the multi-cell tracer is to be used instead of the single-cell one
+   * **learned** (``AutoTraceConfig``)
+   * **newCrop** (``bool``)
+
+   **Returns:** ``None``
+
 .. method:: runAutotracingWizard()
 
-   Launches the autotracing wizard for the active image.
-
-The tracer implementation is selected based on image type:
-
-- **Binary images** : `BinaryTracerCmd` (topology-based skeletonization)
-
-- **Grayscale images** : `GWDTTracerCmd` (intensity-weighted distance transform)
+   Same as `runAutotracingWizard()`
 
    **Signature:** ``runAutotracingWizard() -> void``
 
@@ -7202,6 +7727,14 @@ SNTUtils
    * **o** (``Any``)
 
    **Returns:** ``None``
+
+.. method:: doctorHint()
+
+   Hint pointing at the SNT Doctor, adapted to how SNT is running
+
+   **Signature:** ``doctorHint() -> String``
+
+   **Returns:** (``str``) the hint, without trailing period
 
 .. method:: downloadAndExtractZip(zipUrl)
 
@@ -7289,7 +7822,7 @@ SNTUtils
 
 .. method:: openRemoteStream(url)
 
-   Opens an `InputStream` to `url` with explicit connect/read timeouts, so a stalled or unreachable remote host fails with a clear `IOException` instead of hanging indefinitely - the default behavior of `URL.openStream()`, whose underlying `URLConnection` has no timeout at all unless one is set explicitly. Used for remote reconstruction/marker/demo files (e.g. `https://.../autotracings.traces`), which are typically small enough that a single bounded connection (rather than `runWithTimeout(java.util.concurrent.Callable<T>, long, java.lang.String)`'s background-thread wrapper) is enough.
+   Opens an `InputStream` to `url` with explicit connect/read timeouts, so a stalled or unreachable remote host fails with a clear `IOException` instead of hanging indefinitely - the default behavior of `URL.openStream()`, whose underlying `URLConnection` has no timeout at all unless one is set explicitly. Used for remote reconstruction/marker/demo files (e.g. `https://.../autotracings.traces`), which are typically small enough that a single bounded connection (rather than `runWithTimeout(Callable, long, String)`'s background-thread wrapper) is enough.
 
    **Signature:** ``openRemoteStream(String) -> InputStream``
 
@@ -7298,6 +7831,20 @@ SNTUtils
    * **url** (``str``): - the URL to open (e.g. a remote .traces/.csv file, or a .zip archive)
 
    **Returns:** (``Any``) an InputStream ready to be read
+
+.. method:: reportOutOfMemory(task, advice, t)
+
+   Logs an out-of-memory failure (including the heap state) and builds the message to be displayed to the user. Meant to be called from `catch (OutOfMemoryError)` blocks: it never throws, so that the caller's own clean up is not skipped. It does not display dialogs
+
+   **Signature:** ``reportOutOfMemory(String, String, Throwable) -> String``
+
+   **Parameters:**
+
+   * **task** (``str``): - what was being done when memory ran out, e.g., "searching for a path"
+   * **advice** (``str``)
+   * **t** (``Any``)
+
+   **Returns:** (``str``) the message for the user
 
 .. method:: runWithTimeout(task, timeoutSeconds, description)
 
@@ -7337,7 +7884,7 @@ On timeout, the background thread is best-effort interrupted via `ExecutorServic
 
 .. method:: submitBackground(task, threadName)
 
-   Submits `task` to a bounded background (daemon) thread and returns immediately with a handle to it, instead of waiting for it like `runWithTimeout(java.util.concurrent.Callable<T>, long, java.lang.String)` does. Use this when a caller needs to wait on the same operation more than once - e.g. a retry-prompt loop with a growing timeout budget - without restarting the operation from scratch on every attempt, which is what looping calls to `runWithTimeout(java.util.concurrent.Callable<T>, long, java.lang.String)` would do: each call submits a fresh task to a fresh executor and best-effort cancels it as soon as that call's own wait times out.
+   Submits `task` to a bounded background (daemon) thread and returns immediately with a handle to it, instead of waiting for it like `runWithTimeout(Callable, long, String)` does. Use this when a caller needs to wait on the same operation more than once - e.g. a retry-prompt loop with a growing timeout budget - without restarting the operation from scratch on every attempt, which is what looping calls to `runWithTimeout(Callable, long, String)` would do: each call submits a fresh task to a fresh executor and best-effort cancels it as soon as that call's own wait times out.
 
    **Signature:** ``submitBackground(Callable, String) -> BackgroundTask``
 
@@ -7668,6 +8215,30 @@ SeedManager
 Must be called when this panel is removed from its parent: `overlay.addListener(overlayListener)` pins this panel to the overlay's lifetime, so skipping `dispose()` leaks the panel and its table model until SNT shuts down.
 
    **Signature:** ``dispose() -> void``
+
+   **Returns:** ``None``
+
+.. method:: requirementProblem(detector)
+
+   Checks whether a detector can run in the current state of the session, without any prompts
+
+   **Signature:** ``requirementProblem(Detector) -> String``
+
+   **Parameters:**
+
+   * **detector** (``Any``): - the detector
+
+   **Returns:** (``str``) null if the detector can run, otherwise a message describing what is missing
+
+.. method:: run(detector)
+
+   Runs a detector, after notifying the user of unmet requirements (see `requirementProblem(Detector)`). Detectors that operate on traced paths scan the ones selected in the Path Manager or, if none is selected, all of them. Swellings and maxima are pre-set to be added as seeds, so that the harvester only prompts for the detection settings that matter here
+
+   **Signature:** ``run(Detector) -> void``
+
+   **Parameters:**
+
+   * **detector** (``Any``): - the detector
 
    **Returns:** ``None``
 
@@ -8904,7 +9475,7 @@ Note that 1) upsampling is not supported (cf. `Path.upsample(double)`), and 2) t
 
 .. method:: fitRadii(imp)
 
-   Fits radii to all paths in this Tree by fitting circular cross-sections to the image signal. Paths are fitted in parallel; results are applied sequentially. This is the scripting equivalent of the UI's "Fit Paths" action. Node positions are not modified; only radii and tangent vectors are computed.
+   Fits radii to all paths in this Tree by fitting circular cross-sections to the image signal. Paths are fitted in parallel; results are applied sequentially. This is the scripting equivalent of the UI's "Fit Path(s)" action. Node positions are not modified; only radii and tangent vectors are computed.
 
    **Signature:** ``fitRadii(ImagePlus) -> int``
 
@@ -9085,6 +9656,20 @@ Note that 1) upsampling is not supported (cf. `Path.upsample(double)`), and 2) t
    * **value** (``int``)
 
    **Returns:** ``None``
+
+.. method:: streamFromDir(dir, pattern, swcTypes)
+
+   Lazily reads the reconstruction files of a folder, one file at a time, see `streamFromFile(String)`. `listFromDir(String, String, String...)` returns the same trees, as a list. Files that cannot be read are skipped (see the Console).
+
+   **Signature:** ``streamFromDir(String, String, String[]) -> CloseableIterator``
+
+   **Parameters:**
+
+   * **dir** (``str``): - the directory containing the reconstruction files (.(e)swc, .traces, .json extension)
+   * **pattern** (``str``)
+   * **swcTypes** (``List[str]``)
+
+   **Returns:** (``Any``) the trees, sorted by file name. Empty if `dir` is not a valid, readable directory
 
 .. method:: subTree(swcTypes)
 
@@ -9902,4 +10487,4 @@ ZBAtlasUtils
 
 ----
 
-*Category index generated on 2026-11-05 07:43:37*
+*Category index generated on 2026-11-29 22:39:43*

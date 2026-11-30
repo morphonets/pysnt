@@ -2,7 +2,7 @@ Filtered Method Index
 ====================
 
 Methods filtered by: category 'Setters'
-Total matching methods: **696**
+Total matching methods: **703**
 
 Matching Methods
 ----------------
@@ -171,6 +171,10 @@ Matching Methods
      - :class:`PathAndFillManager`
      - ``None``
      - Adds a collection of `Tree`s.
+   * - :meth:`PathAndFillManager.addTreesTaggedByLabel`
+     - :class:`PathAndFillManager`
+     - ``None``
+     - Adds a collection of `Tree`s, tagging the paths of each tree with its label. Equivalent to calling `addTree(Tree,...
    * - :meth:`DirectedWeightedGraph.addVertex`
      - :class:`DirectedWeightedGraph`
      - ``SWCPoint``
@@ -239,6 +243,10 @@ Matching Methods
      - :class:`SeedOverlay`
      - ``None``
      - No description available
+   * - :meth:`Bvv.clearSlab`
+     - :class:`Bvv`
+     - ``None``
+     - Removes the slab set by `setSlab(double)` (restoring the camera clipping in place before the slab was set). Must be...
    * - :meth:`TracerCanvas.disableEvents`
      - :class:`TracerCanvas`
      - ``None``
@@ -267,10 +275,6 @@ Matching Methods
      - :class:`SNT`
      - ``None``
      - Enables SNT's XYZ snap cursor feature. Does nothing if no image data is available or currently loaded image is binary
-   * - :meth:`NeuroMorphoLoader.enableSourceVersion`
-     - :class:`NeuroMorphoLoader`
-     - ``None``
-     - Enables or disables the use of source version URLs.
    * - :meth:`Bdv.enableTracing`
      - :class:`Bdv`
      - ``None``
@@ -395,6 +399,10 @@ Matching Methods
      - :class:`SNTColor`
      - ``None``
      - Re-assigns an AWT color.
+   * - :meth:`SNTUI.setAbortHook`
+     - :class:`SNTUI`
+     - ``None``
+     - Registers (or clears, if null) an action to be run once when the user aborts the current operation (Cancel/Esc), e.g.,...
    * - :meth:`BvvMultiSource.setActive`
      - :class:`BvvMultiSource`
      - ``None``
@@ -815,6 +823,10 @@ Matching Methods
      - :class:`SNT`
      - ``None``
      - No description available
+   * - :meth:`ImpUtils.setCropMetadata`
+     - :class:`ImpUtils`
+     - ``None``
+     - Stores where a materialized crop comes from as image properties (see `ImagePlus.setProp(String, String)`), so that the...
    * - :meth:`PathFitter.setCrossSectionRadius`
      - :class:`PathFitter`
      - ``None``
@@ -1349,6 +1361,14 @@ Matching Methods
      - No description available
    * - :meth:`ImpUtils.setLut`
      - :class:`ImpUtils`
+     - ``None``
+     - No description available
+   * - :meth:`Bdv.setMarkMode`
+     - :class:`Bdv`
+     - ``None``
+     - No description available
+   * - :meth:`Bvv.setMarkMode`
+     - :class:`Bvv`
      - ``None``
      - No description available
    * - :meth:`BinaryTracer.setMaxConnectDist`
@@ -2175,6 +2195,10 @@ Matching Methods
      - :class:`TreeParser`
      - ``None``
      - No description available
+   * - :meth:`Bvv.setSlab`
+     - :class:`Bvv`
+     - ``None``
+     - Restricts rendering to a slab of the specified thickness centered on a position along the current viewing axis. The...
    * - :meth:`ImpUtils.setSliceLabels`
      - :class:`ImpUtils`
      - ``None``
@@ -2571,6 +2595,10 @@ Matching Methods
      - :class:`SparseGWDTTracer`
      - ``None``
      - No description available
+   * - :meth:`NeuroMorphoLoader.setVersion`
+     - :class:`NeuroMorphoLoader`
+     - ``None``
+     - Sets the version of the SWC files to be retrieved
    * - :meth:`AnnotationGraph.setVertexColor`
      - :class:`AnnotationGraph`
      - ``None``
@@ -2802,4 +2830,4 @@ Matching Methods
 
 ----
 
-*Filtered index generated on 2026-11-05 07:43:37*
+*Filtered index generated on 2026-11-29 22:39:43*

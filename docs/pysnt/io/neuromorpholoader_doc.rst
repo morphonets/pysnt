@@ -53,7 +53,9 @@
 
 **Package:** ``sc.fiji.snt.io``
 
-Importer for retrieving SWC data from neuromorpho.org.
+Importer for retrieving SWC data from neuromorpho.org. Besides downloading reconstructions, it exposes the metadata, morphometry and query endpoints of the NeuroMorpho REST API.
+
+Three versions of a reconstruction can be retrieved, see ``NeuroMorphoLoader.Version``. By default, ``NeuroMorphoLoader.Version.CCF`` is requested, falling back to ``NeuroMorphoLoader.Version.CNG`` for cells without a CCF registration.
 
 
 Methods
@@ -69,14 +71,44 @@ Getters Methods
    Convenience method for retrieving SWC data,
 
 
+.. py:method:: getFieldValues(String)
+
+   Lists the values present in the database for a neuron field.
+
+
+.. py:method:: getFields()
+
+   Lists the neuron fields that can be used in queries.
+
+
+.. py:method:: getMorphometry(String)
+
+   Gets the morphometry of a neuron as computed by NeuroMorpho.org.
+
+
+.. py:method:: getNeuronInfo(String)
+
+   Gets the metadata of a neuron.
+
+
+.. py:method:: getNeuronNames(Map)
+
+   Same as ``getNeuronNames(Map)``, but stops after retrieving the specified number of names.
+
+
+.. py:method:: getPartition(String)
+
+   Counts neurons per value of a neuron field.
+
+
 .. py:method:: getReader(String)
 
-   Gets the SWC data ('CNG version') associated with the specified cell ID as a reader
+   Gets the SWC data associated with the specified cell ID as a reader
 
 
 .. py:method:: getReconstructionURL(String)
 
-   Gets the URL of the SWC file ('CNG version') associated with the specified cell ID.
+   Gets the URL of the SWC file associated with the specified cell ID. If the CCF version is requested but not available, the URL of the CNG version is returned.
 
 
 .. py:method:: getTree(String)
@@ -84,9 +116,28 @@ Getters Methods
    Gets the collection of Paths for the specified cell ID
 
 
+.. py:method:: getTrees(Collection)
+
+   Retrieves multiple neurons concurrently, see ``RemoteRetriever``.
+
+
+.. py:method:: getVersion()
+
+   Gets the version of the SWC files to be retrieved
+
+
 .. py:method:: isDatabaseAvailable()
 
    Checks whether a connection to the NeuroMorpho database can be established.
+
+
+Setters Methods
+~~~~~~~~~~~~~~~
+
+
+.. py:method:: setVersion(Version)
+
+   Sets the version of the SWC files to be retrieved
 
 
 Other Methods
