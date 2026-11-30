@@ -65,6 +65,8 @@ Notes:
 - Deprecated SNT members are emitted as `@deprecated` in the stubs so IDEs flag them.
 
 ### Cutting a PySNT release
+Full checklist (sync, tag, build, PyPI, GitHub release): [RELEASING.md](RELEASING.md). Summary:
+
 1. Publish (or pick) the SNT release being targeted and set `DEFAULT_SNT_VERSION` to it (no `-SNAPSHOT`: CI and
    users resolve it from Maven, snapshots would skip the JVM tests)
 2. Run the sync workflow above, then `python -m pytest tests`
