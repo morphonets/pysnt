@@ -5,8 +5,8 @@
   "kind": "class",
   "deprecated": false,
   "for_removal": false,
-  "snt_version": "5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3",
-  "extracted_at": "2026-11-02T00:24:01.584008",
+  "snt_version": "5.0.90",
+  "extracted_at": "2026-11-29T22:33:20.160228",
   "extractor_version": "2.0.0",
   "methods": [
     {
@@ -156,6 +156,20 @@
         }
       ],
       "documentation": "Java method: enableTracing"
+    },
+    {
+      "name": "ensureActiveSourceSynced",
+      "overloads": [
+        {
+          "signature": "ensureActiveSourceSynced() -> void",
+          "params": [],
+          "return_type": "None",
+          "java_return_type": "void",
+          "is_static": false,
+          "inherited_from": "AbstractBigViewer"
+        }
+      ],
+      "documentation": "Java method: ensureActiveSourceSynced"
     },
     {
       "name": "flyTo",
@@ -395,6 +409,26 @@
       "documentation": "Java method: getInstance"
     },
     {
+      "name": "getMarkMode",
+      "overloads": [
+        {
+          "signature": "getMarkMode(SNT) -> MarkMode",
+          "params": [
+            {
+              "name": "snt",
+              "type": "SNT",
+              "java_type": "SNT"
+            }
+          ],
+          "return_type": "Any",
+          "java_return_type": "MarkMode",
+          "is_static": true,
+          "inherited_from": "AbstractBigViewer"
+        }
+      ],
+      "documentation": "Java method: getMarkMode"
+    },
+    {
       "name": "getMarkerManager",
       "overloads": [
         {
@@ -526,8 +560,36 @@
       "documentation": "Java method: getSceneCenter"
     },
     {
+      "name": "getSourceCount",
+      "overloads": [
+        {
+          "signature": "getSourceCount() -> int",
+          "params": [],
+          "return_type": "int",
+          "java_return_type": "int",
+          "is_static": false,
+          "inherited_from": "AbstractBigViewer"
+        }
+      ],
+      "documentation": "Java method: getSourceCount"
+    },
+    {
       "name": "getSourceData",
       "overloads": [
+        {
+          "signature": "getSourceData(int) -> RandomAccessibleInterval",
+          "params": [
+            {
+              "name": "index",
+              "type": "int",
+              "java_type": "int"
+            }
+          ],
+          "return_type": "Any",
+          "java_return_type": "RandomAccessibleInterval",
+          "is_static": false,
+          "inherited_from": "AbstractBigViewer"
+        },
         {
           "signature": "getSourceData(int, int) -> RandomAccessibleInterval",
           "params": [
@@ -549,6 +611,26 @@
         }
       ],
       "documentation": "Java method: getSourceData"
+    },
+    {
+      "name": "getSourceLevels",
+      "overloads": [
+        {
+          "signature": "getSourceLevels(int) -> List",
+          "params": [
+            {
+              "name": "index",
+              "type": "int",
+              "java_type": "int"
+            }
+          ],
+          "return_type": "List[Any]",
+          "java_return_type": "List",
+          "is_static": false,
+          "inherited_from": "AbstractBigViewer"
+        }
+      ],
+      "documentation": "Java method: getSourceLevels"
     },
     {
       "name": "getSourceName",
@@ -583,6 +665,36 @@
         }
       ],
       "documentation": "Java method: getSourcePaths"
+    },
+    {
+      "name": "getSourcesAsImg",
+      "overloads": [
+        {
+          "signature": "getSourcesAsImg(boolean, double[], String) -> ImgPlus",
+          "params": [
+            {
+              "name": "includeTime",
+              "type": "bool",
+              "java_type": "boolean"
+            },
+            {
+              "name": "spacing",
+              "type": "List[float]",
+              "java_type": "double[]"
+            },
+            {
+              "name": "unit",
+              "type": "str",
+              "java_type": "String"
+            }
+          ],
+          "return_type": "Any",
+          "java_return_type": "ImgPlus",
+          "is_static": false,
+          "inherited_from": "AbstractBigViewer"
+        }
+      ],
+      "documentation": "Java method: getSourcesAsImg"
     },
     {
       "name": "getViewerCanvas",
@@ -757,6 +869,26 @@
         }
       ],
       "documentation": "Java method: isTracingEnabled"
+    },
+    {
+      "name": "notePicked",
+      "overloads": [
+        {
+          "signature": "notePicked(boolean) -> void",
+          "params": [
+            {
+              "name": "bookmark",
+              "type": "bool",
+              "java_type": "boolean"
+            }
+          ],
+          "return_type": "None",
+          "java_return_type": "void",
+          "is_static": false,
+          "inherited_from": "AbstractBigViewer"
+        }
+      ],
+      "documentation": "Java method: notePicked"
     },
     {
       "name": "onSntActiveNodeChanged",
@@ -1093,6 +1225,26 @@
       "documentation": "Java method: runContextItem"
     },
     {
+      "name": "saveSnapshot",
+      "overloads": [
+        {
+          "signature": "saveSnapshot(String) -> boolean",
+          "params": [
+            {
+              "name": "filePath",
+              "type": "str",
+              "java_type": "String"
+            }
+          ],
+          "return_type": "bool",
+          "java_return_type": "boolean",
+          "is_static": false,
+          "inherited_from": "AbstractBigViewer"
+        }
+      ],
+      "documentation": "Java method: saveSnapshot"
+    },
+    {
       "name": "setCalibration",
       "overloads": [
         {
@@ -1154,6 +1306,31 @@
         }
       ],
       "documentation": "Java method: setDisplayRadii"
+    },
+    {
+      "name": "setMarkMode",
+      "overloads": [
+        {
+          "signature": "setMarkMode(SNT, MarkMode) -> void",
+          "params": [
+            {
+              "name": "snt",
+              "type": "SNT",
+              "java_type": "SNT"
+            },
+            {
+              "name": "mode",
+              "type": "Any",
+              "java_type": "MarkMode"
+            }
+          ],
+          "return_type": "None",
+          "java_return_type": "void",
+          "is_static": true,
+          "inherited_from": "AbstractBigViewer"
+        }
+      ],
+      "documentation": "Java method: setMarkMode"
     },
     {
       "name": "setPathOverlayOffset",
@@ -1447,6 +1624,19 @@
       "documentation": "Java method: showViewerMessage"
     },
     {
+      "name": "snapshot",
+      "overloads": [
+        {
+          "signature": "snapshot() -> ImagePlus",
+          "params": [],
+          "return_type": "Any",
+          "java_return_type": "ImagePlus",
+          "is_static": false
+        }
+      ],
+      "documentation": "Java method: snapshot"
+    },
+    {
       "name": "stopPlayback",
       "overloads": [
         {
@@ -1459,6 +1649,20 @@
         }
       ],
       "documentation": "Java method: stopPlayback"
+    },
+    {
+      "name": "suspendTracing",
+      "overloads": [
+        {
+          "signature": "suspendTracing() -> Runnable",
+          "params": [],
+          "return_type": "Any",
+          "java_return_type": "Runnable",
+          "is_static": false,
+          "inherited_from": "AbstractBigViewer"
+        }
+      ],
+      "documentation": "Java method: suspendTracing"
     },
     {
       "name": "syncOverlays",

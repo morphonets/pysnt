@@ -5,8 +5,8 @@
   "kind": "class",
   "deprecated": false,
   "for_removal": false,
-  "snt_version": "5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3",
-  "extracted_at": "2026-11-02T00:24:01.692034",
+  "snt_version": "5.0.90",
+  "extracted_at": "2026-11-29T22:33:20.309198",
   "extractor_version": "2.0.0",
   "methods": [
     {
@@ -456,6 +456,25 @@
       "documentation": "Java method: confirmTemporary"
     },
     {
+      "name": "consumeMaterializedCropNoticeSuppression",
+      "overloads": [
+        {
+          "signature": "consumeMaterializedCropNoticeSuppression(Class) -> boolean",
+          "params": [
+            {
+              "name": "command",
+              "type": "type",
+              "java_type": "Class"
+            }
+          ],
+          "return_type": "bool",
+          "java_return_type": "boolean",
+          "is_static": false
+        }
+      ],
+      "documentation": "Java method: consumeMaterializedCropNoticeSuppression"
+    },
+    {
       "name": "createCanvas",
       "overloads": [
         {
@@ -478,6 +497,25 @@
         }
       ],
       "documentation": "Java method: createCanvas"
+    },
+    {
+      "name": "cropFromImage",
+      "overloads": [
+        {
+          "signature": "cropFromImage(ImagePlus) -> MaterializedCrop",
+          "params": [
+            {
+              "name": "imp",
+              "type": "Any",
+              "java_type": "ImagePlus"
+            }
+          ],
+          "return_type": "Any",
+          "java_return_type": "MaterializedCrop",
+          "is_static": false
+        }
+      ],
+      "documentation": "Java method: cropFromImage"
     },
     {
       "name": "deselectLastPath",
@@ -855,6 +893,19 @@
       "documentation": "Java method: getChannel"
     },
     {
+      "name": "getChannelCount",
+      "overloads": [
+        {
+          "signature": "getChannelCount() -> int",
+          "params": [],
+          "return_type": "int",
+          "java_return_type": "int",
+          "is_static": false
+        }
+      ],
+      "documentation": "Java method: getChannelCount"
+    },
+    {
       "name": "getContext",
       "overloads": [
         {
@@ -1100,6 +1151,19 @@
         {
           "signature": "getFullSourceData() -> RandomAccessibleInterval",
           "params": [],
+          "return_type": "Any",
+          "java_return_type": "RandomAccessibleInterval",
+          "is_static": false
+        },
+        {
+          "signature": "getFullSourceData(int) -> RandomAccessibleInterval",
+          "params": [
+            {
+              "name": "channel",
+              "type": "int",
+              "java_type": "int"
+            }
+          ],
           "return_type": "Any",
           "java_return_type": "RandomAccessibleInterval",
           "is_static": false
@@ -1844,6 +1908,19 @@
       "documentation": "Java method: isOnlySelectedPathsVisible"
     },
     {
+      "name": "isPathInProgress",
+      "overloads": [
+        {
+          "signature": "isPathInProgress() -> boolean",
+          "params": [],
+          "return_type": "bool",
+          "java_return_type": "boolean",
+          "is_static": false
+        }
+      ],
+      "documentation": "Java method: isPathInProgress"
+    },
+    {
       "name": "isSecondaryDataAvailable",
       "overloads": [
         {
@@ -2433,6 +2510,30 @@
         }
       ],
       "documentation": "Java method: repaintAllPanes"
+    },
+    {
+      "name": "requireMaterializationFits",
+      "overloads": [
+        {
+          "signature": "requireMaterializationFits(BoundingBox, boolean) -> long",
+          "params": [
+            {
+              "name": "worldBox",
+              "type": "BoundingBox",
+              "java_type": "BoundingBox"
+            },
+            {
+              "name": "secondaryLayer",
+              "type": "bool",
+              "java_type": "boolean"
+            }
+          ],
+          "return_type": "int",
+          "java_return_type": "long",
+          "is_static": false
+        }
+      ],
+      "documentation": "Java method: requireMaterializationFits"
     },
     {
       "name": "resolveVoxelBounds",
@@ -3516,6 +3617,38 @@
         }
       ],
       "documentation": "Java method: startUI"
+    },
+    {
+      "name": "suppressMaterializedCropNotice",
+      "overloads": [
+        {
+          "signature": "suppressMaterializedCropNotice(Class) -> void",
+          "params": [
+            {
+              "name": "command",
+              "type": "type",
+              "java_type": "Class"
+            }
+          ],
+          "return_type": "None",
+          "java_return_type": "void",
+          "is_static": false
+        }
+      ],
+      "documentation": "Java method: suppressMaterializedCropNotice"
+    },
+    {
+      "name": "syncWithActiveSource",
+      "overloads": [
+        {
+          "signature": "syncWithActiveSource() -> void",
+          "params": [],
+          "return_type": "None",
+          "java_return_type": "void",
+          "is_static": false
+        }
+      ],
+      "documentation": "Java method: syncWithActiveSource"
     },
     {
       "name": "threadStatus",

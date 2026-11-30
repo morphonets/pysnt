@@ -5,10 +5,48 @@
   "kind": "class",
   "deprecated": false,
   "for_removal": false,
-  "snt_version": "5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3",
-  "extracted_at": "2026-11-02T00:24:01.631874",
+  "snt_version": "5.0.90",
+  "extracted_at": "2026-11-29T22:33:20.221464",
   "extractor_version": "2.0.0",
   "methods": [
+    {
+      "name": "countReconstructionEntries",
+      "overloads": [
+        {
+          "signature": "countReconstructionEntries(File) -> int",
+          "params": [
+            {
+              "name": "zip",
+              "type": "str",
+              "java_type": "File"
+            }
+          ],
+          "return_type": "int",
+          "java_return_type": "int",
+          "is_static": true
+        }
+      ],
+      "documentation": "Java method: countReconstructionEntries"
+    },
+    {
+      "name": "deleteRecursively",
+      "overloads": [
+        {
+          "signature": "deleteRecursively(File) -> void",
+          "params": [
+            {
+              "name": "file",
+              "type": "str",
+              "java_type": "File"
+            }
+          ],
+          "return_type": "None",
+          "java_return_type": "void",
+          "is_static": true
+        }
+      ],
+      "documentation": "Java method: deleteRecursively"
+    },
     {
       "name": "detectFormat",
       "overloads": [
@@ -47,6 +85,74 @@
       "documentation": "Java method: detectFormat"
     },
     {
+      "name": "disposeHttpClient",
+      "overloads": [
+        {
+          "signature": "disposeHttpClient() -> void",
+          "params": [],
+          "return_type": "None",
+          "java_return_type": "void",
+          "is_static": true
+        }
+      ],
+      "documentation": "Java method: disposeHttpClient"
+    },
+    {
+      "name": "extractZip",
+      "overloads": [
+        {
+          "signature": "extractZip(File, Predicate) -> File",
+          "params": [
+            {
+              "name": "zipFile",
+              "type": "str",
+              "java_type": "File"
+            },
+            {
+              "name": "entryFilter",
+              "type": "Any",
+              "java_type": "Predicate"
+            }
+          ],
+          "return_type": "str",
+          "java_return_type": "File",
+          "is_static": true
+        },
+        {
+          "signature": "extractZip(File, boolean) -> File",
+          "params": [
+            {
+              "name": "zipFile",
+              "type": "str",
+              "java_type": "File"
+            },
+            {
+              "name": "reconstructionsOnly",
+              "type": "bool",
+              "java_type": "boolean"
+            }
+          ],
+          "return_type": "str",
+          "java_return_type": "File",
+          "is_static": true
+        }
+      ],
+      "documentation": "Java method: extractZip"
+    },
+    {
+      "name": "getImageExtensions",
+      "overloads": [
+        {
+          "signature": "getImageExtensions() -> String[]",
+          "params": [],
+          "return_type": "List[str]",
+          "java_return_type": "String[]",
+          "is_static": true
+        }
+      ],
+      "documentation": "Java method: getImageExtensions"
+    },
+    {
       "name": "getReconstructionExtensions",
       "overloads": [
         {
@@ -55,9 +161,105 @@
           "return_type": "List[str]",
           "java_return_type": "String[]",
           "is_static": true
+        },
+        {
+          "signature": "getReconstructionExtensions(boolean) -> String[]",
+          "params": [
+            {
+              "name": "includeXml",
+              "type": "bool",
+              "java_type": "boolean"
+            }
+          ],
+          "return_type": "List[str]",
+          "java_return_type": "String[]",
+          "is_static": true
         }
       ],
       "documentation": "Java method: getReconstructionExtensions"
+    },
+    {
+      "name": "getType",
+      "overloads": [
+        {
+          "signature": "getType(File) -> FileType",
+          "params": [
+            {
+              "name": "file",
+              "type": "str",
+              "java_type": "File"
+            }
+          ],
+          "return_type": "Any",
+          "java_return_type": "FileType",
+          "is_static": true
+        },
+        {
+          "signature": "getType(String) -> FileType",
+          "params": [
+            {
+              "name": "name",
+              "type": "str",
+              "java_type": "String"
+            }
+          ],
+          "return_type": "Any",
+          "java_return_type": "FileType",
+          "is_static": true
+        }
+      ],
+      "documentation": "Java method: getType"
+    },
+    {
+      "name": "httpClient",
+      "overloads": [
+        {
+          "signature": "httpClient() -> OkHttpClient",
+          "params": [],
+          "return_type": "Any",
+          "java_return_type": "OkHttpClient",
+          "is_static": true
+        }
+      ],
+      "documentation": "Java method: httpClient"
+    },
+    {
+      "name": "isImageFile",
+      "overloads": [
+        {
+          "signature": "isImageFile(File) -> boolean",
+          "params": [
+            {
+              "name": "file",
+              "type": "str",
+              "java_type": "File"
+            }
+          ],
+          "return_type": "bool",
+          "java_return_type": "boolean",
+          "is_static": true
+        }
+      ],
+      "documentation": "Java method: isImageFile"
+    },
+    {
+      "name": "isReconstructionEntry",
+      "overloads": [
+        {
+          "signature": "isReconstructionEntry(String) -> boolean",
+          "params": [
+            {
+              "name": "entryName",
+              "type": "str",
+              "java_type": "String"
+            }
+          ],
+          "return_type": "bool",
+          "java_return_type": "boolean",
+          "is_static": true
+        }
+      ],
+      "documentation": "Java method: isReconstructionEntry"
     },
     {
       "name": "isReconstructionFile",
@@ -97,6 +299,44 @@
       "documentation": "Java method: isReconstructionFile"
     },
     {
+      "name": "isReconstructionZip",
+      "overloads": [
+        {
+          "signature": "isReconstructionZip(File) -> boolean",
+          "params": [
+            {
+              "name": "zip",
+              "type": "str",
+              "java_type": "File"
+            }
+          ],
+          "return_type": "bool",
+          "java_return_type": "boolean",
+          "is_static": true
+        }
+      ],
+      "documentation": "Java method: isReconstructionZip"
+    },
+    {
+      "name": "isSWCEntry",
+      "overloads": [
+        {
+          "signature": "isSWCEntry(String) -> boolean",
+          "params": [
+            {
+              "name": "entryName",
+              "type": "str",
+              "java_type": "String"
+            }
+          ],
+          "return_type": "bool",
+          "java_return_type": "boolean",
+          "is_static": true
+        }
+      ],
+      "documentation": "Java method: isSWCEntry"
+    },
+    {
       "name": "isSWCFile",
       "overloads": [
         {
@@ -114,9 +354,182 @@
         }
       ],
       "documentation": "Java method: isSWCFile"
+    },
+    {
+      "name": "latestSession",
+      "overloads": [
+        {
+          "signature": "latestSession(File) -> File",
+          "params": [
+            {
+              "name": "sessionsDir",
+              "type": "str",
+              "java_type": "File"
+            }
+          ],
+          "return_type": "str",
+          "java_return_type": "File",
+          "is_static": true
+        }
+      ],
+      "documentation": "Java method: latestSession"
+    },
+    {
+      "name": "listFiles",
+      "overloads": [
+        {
+          "signature": "listFiles(int, Predicate, File[]) -> List",
+          "params": [
+            {
+              "name": "maxFiles",
+              "type": "int",
+              "java_type": "int"
+            },
+            {
+              "name": "filter",
+              "type": "Any",
+              "java_type": "Predicate"
+            },
+            {
+              "name": "files",
+              "type": "List[str]",
+              "java_type": "File[]",
+              "varargs": true
+            }
+          ],
+          "return_type": "List[Any]",
+          "java_return_type": "List",
+          "is_static": true
+        }
+      ],
+      "documentation": "Java method: listFiles"
+    },
+    {
+      "name": "listReconstructionFiles",
+      "overloads": [
+        {
+          "signature": "listReconstructionFiles(File[]) -> List",
+          "params": [
+            {
+              "name": "files",
+              "type": "List[str]",
+              "java_type": "File[]",
+              "varargs": true
+            }
+          ],
+          "return_type": "List[Any]",
+          "java_return_type": "List",
+          "is_static": true
+        },
+        {
+          "signature": "listReconstructionFiles(int, File[]) -> List",
+          "params": [
+            {
+              "name": "maxFiles",
+              "type": "int",
+              "java_type": "int"
+            },
+            {
+              "name": "files",
+              "type": "List[str]",
+              "java_type": "File[]",
+              "varargs": true
+            }
+          ],
+          "return_type": "List[Any]",
+          "java_return_type": "List",
+          "is_static": true
+        }
+      ],
+      "documentation": "Java method: listReconstructionFiles"
+    },
+    {
+      "name": "listReconstructionSources",
+      "overloads": [
+        {
+          "signature": "listReconstructionSources(File[]) -> List",
+          "params": [
+            {
+              "name": "files",
+              "type": "List[str]",
+              "java_type": "File[]",
+              "varargs": true
+            }
+          ],
+          "return_type": "List[Any]",
+          "java_return_type": "List",
+          "is_static": true
+        }
+      ],
+      "documentation": "Java method: listReconstructionSources"
+    },
+    {
+      "name": "listTopLevelReconstructionFiles",
+      "overloads": [
+        {
+          "signature": "listTopLevelReconstructionFiles(File, int) -> List",
+          "params": [
+            {
+              "name": "dir",
+              "type": "str",
+              "java_type": "File"
+            },
+            {
+              "name": "maxFiles",
+              "type": "int",
+              "java_type": "int"
+            }
+          ],
+          "return_type": "List[Any]",
+          "java_return_type": "List",
+          "is_static": true
+        }
+      ],
+      "documentation": "Java method: listTopLevelReconstructionFiles"
+    },
+    {
+      "name": "sniffZip",
+      "overloads": [
+        {
+          "signature": "sniffZip(File, int) -> ZipContents",
+          "params": [
+            {
+              "name": "zip",
+              "type": "str",
+              "java_type": "File"
+            },
+            {
+              "name": "maxEntries",
+              "type": "int",
+              "java_type": "int"
+            }
+          ],
+          "return_type": "Any",
+          "java_return_type": "ZipContents",
+          "is_static": true
+        }
+      ],
+      "documentation": "Java method: sniffZip"
     }
   ],
   "constructors": [],
   "fields": [],
-  "static_fields": []
+  "static_fields": [
+    {
+      "name": "SESSION_MANIFEST",
+      "type": "str",
+      "java_type": "String",
+      "is_static": true,
+      "is_final": true,
+      "documentation": "Field SESSION_MANIFEST of type String"
+    },
+    {
+      "name": "SESSION_PREFIX",
+      "type": "str",
+      "java_type": "String",
+      "is_static": true,
+      "is_final": true,
+      "documentation": "Field SESSION_PREFIX of type String"
+    }
+  ]
 }

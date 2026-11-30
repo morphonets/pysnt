@@ -5,8 +5,8 @@
   "kind": "class",
   "deprecated": false,
   "for_removal": false,
-  "snt_version": "5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3",
-  "extracted_at": "2026-11-02T00:24:01.712265",
+  "snt_version": "5.0.90",
+  "extracted_at": "2026-11-29T22:33:20.333237",
   "extractor_version": "2.0.0",
   "methods": [
     {
@@ -339,6 +339,19 @@
       "documentation": "Java method: getTracingCanvasPopupMenu"
     },
     {
+      "name": "isBusy",
+      "overloads": [
+        {
+          "signature": "isBusy() -> boolean",
+          "params": [],
+          "return_type": "bool",
+          "java_return_type": "boolean",
+          "is_static": false
+        }
+      ],
+      "documentation": "Java method: isBusy"
+    },
+    {
       "name": "isOtherBigViewerEditing",
       "overloads": [
         {
@@ -429,6 +442,43 @@
       "documentation": "Java method: launchSigmaPaletteAroundStreamed"
     },
     {
+      "name": "materializeRegionInViewer",
+      "overloads": [
+        {
+          "signature": "materializeRegionInViewer(Runnable) -> void",
+          "params": [
+            {
+              "name": "onMaterialized",
+              "type": "Any",
+              "java_type": "Runnable"
+            }
+          ],
+          "return_type": "None",
+          "java_return_type": "void",
+          "is_static": false
+        },
+        {
+          "signature": "materializeRegionInViewer(Runnable, Runnable) -> void",
+          "params": [
+            {
+              "name": "onMaterialized",
+              "type": "Any",
+              "java_type": "Runnable"
+            },
+            {
+              "name": "onEnded",
+              "type": "Any",
+              "java_type": "Runnable"
+            }
+          ],
+          "return_type": "None",
+          "java_return_type": "void",
+          "is_static": false
+        }
+      ],
+      "documentation": "Java method: materializeRegionInViewer"
+    },
+    {
       "name": "pause",
       "overloads": [
         {
@@ -512,11 +562,53 @@
       "documentation": "Java method: resetUI"
     },
     {
+      "name": "runAutotracingWithConfig",
+      "overloads": [
+        {
+          "signature": "runAutotracingWithConfig(boolean, AutoTraceConfig, boolean) -> void",
+          "params": [
+            {
+              "name": "multiCell",
+              "type": "bool",
+              "java_type": "boolean"
+            },
+            {
+              "name": "learned",
+              "type": "AutoTraceConfig",
+              "java_type": "AutoTraceConfig"
+            },
+            {
+              "name": "newCrop",
+              "type": "bool",
+              "java_type": "boolean"
+            }
+          ],
+          "return_type": "None",
+          "java_return_type": "void",
+          "is_static": false
+        }
+      ],
+      "documentation": "Java method: runAutotracingWithConfig"
+    },
+    {
       "name": "runAutotracingWizard",
       "overloads": [
         {
           "signature": "runAutotracingWizard() -> void",
           "params": [],
+          "return_type": "None",
+          "java_return_type": "void",
+          "is_static": false
+        },
+        {
+          "signature": "runAutotracingWizard(boolean) -> void",
+          "params": [
+            {
+              "name": "newCrop",
+              "type": "bool",
+              "java_type": "boolean"
+            }
+          ],
           "return_type": "None",
           "java_return_type": "void",
           "is_static": false
@@ -629,6 +721,25 @@
         }
       ],
       "documentation": "Java method: selectTab"
+    },
+    {
+      "name": "setAbortHook",
+      "overloads": [
+        {
+          "signature": "setAbortHook(Runnable) -> void",
+          "params": [
+            {
+              "name": "hook",
+              "type": "Any",
+              "java_type": "Runnable"
+            }
+          ],
+          "return_type": "None",
+          "java_return_type": "void",
+          "is_static": false
+        }
+      ],
+      "documentation": "Java method: setAbortHook"
     },
     {
       "name": "setBdv",
@@ -815,6 +926,19 @@
         }
       ],
       "documentation": "Java method: showStatus"
+    },
+    {
+      "name": "traceRegionInViewer",
+      "overloads": [
+        {
+          "signature": "traceRegionInViewer() -> void",
+          "params": [],
+          "return_type": "None",
+          "java_return_type": "void",
+          "is_static": false
+        }
+      ],
+      "documentation": "Java method: traceRegionInViewer"
     }
   ],
   "constructors": [

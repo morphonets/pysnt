@@ -5,8 +5,8 @@
   "kind": "class",
   "deprecated": false,
   "for_removal": false,
-  "snt_version": "5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3",
-  "extracted_at": "2026-11-02T00:24:01.668245",
+  "snt_version": "5.0.90",
+  "extracted_at": "2026-11-29T22:33:20.275315",
   "extractor_version": "2.0.0",
   "methods": [
     {
@@ -166,6 +166,25 @@
         }
       ],
       "documentation": "Java method: addTrees"
+    },
+    {
+      "name": "addTreesTaggedByLabel",
+      "overloads": [
+        {
+          "signature": "addTreesTaggedByLabel(Collection) -> void",
+          "params": [
+            {
+              "name": "trees",
+              "type": "List[Any]",
+              "java_type": "Collection"
+            }
+          ],
+          "return_type": "None",
+          "java_return_type": "void",
+          "is_static": false
+        }
+      ],
+      "documentation": "Java method: addTreesTaggedByLabel"
     },
     {
       "name": "allPointsIterator",
@@ -1054,6 +1073,29 @@
               "name": "color",
               "type": "Any",
               "java_type": "ColorRGB"
+            }
+          ],
+          "return_type": "List[Any]",
+          "java_return_type": "List",
+          "is_static": false
+        },
+        {
+          "signature": "importSWCs(Map, ColorRGB, ImportProgressListener) -> List",
+          "params": [
+            {
+              "name": "swcs",
+              "type": "Dict[str, Any]",
+              "java_type": "Map"
+            },
+            {
+              "name": "color",
+              "type": "Any",
+              "java_type": "ColorRGB"
+            },
+            {
+              "name": "progress",
+              "type": "Any",
+              "java_type": "ImportProgressListener"
             }
           ],
           "return_type": "List[Any]",

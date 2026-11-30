@@ -1,0 +1,516 @@
+{
+  "class_name": "BigDataUtils",
+  "package": "sc.fiji.snt.util",
+  "java_name": "sc.fiji.snt.util.BigDataUtils",
+  "kind": "class",
+  "deprecated": false,
+  "for_removal": false,
+  "snt_version": "5.0.90",
+  "extracted_at": "2026-11-29T22:33:20.168163",
+  "extractor_version": "2.0.0",
+  "methods": [
+    {
+      "name": "countSources",
+      "overloads": [
+        {
+          "signature": "countSources(Object) -> int",
+          "params": [
+            {
+              "name": "source",
+              "type": "Any",
+              "java_type": "Object"
+            }
+          ],
+          "return_type": "int",
+          "java_return_type": "int",
+          "is_static": true
+        }
+      ],
+      "documentation": "Java method: countSources"
+    },
+    {
+      "name": "describe",
+      "overloads": [
+        {
+          "signature": "describe(String) -> DatasetInfo",
+          "params": [
+            {
+              "name": "path",
+              "type": "str",
+              "java_type": "String"
+            }
+          ],
+          "return_type": "Any",
+          "java_return_type": "DatasetInfo",
+          "is_static": true
+        }
+      ],
+      "documentation": "Java method: describe"
+    },
+    {
+      "name": "geometryOf",
+      "overloads": [
+        {
+          "signature": "geometryOf(Object) -> Geometry",
+          "params": [
+            {
+              "name": "source",
+              "type": "Any",
+              "java_type": "Object"
+            }
+          ],
+          "return_type": "Any",
+          "java_return_type": "Geometry",
+          "is_static": true
+        }
+      ],
+      "documentation": "Java method: geometryOf"
+    },
+    {
+      "name": "hdf5LockingCommand",
+      "overloads": [
+        {
+          "signature": "hdf5LockingCommand() -> String",
+          "params": [],
+          "return_type": "str",
+          "java_return_type": "String",
+          "is_static": true
+        }
+      ],
+      "documentation": "Java method: hdf5LockingCommand"
+    },
+    {
+      "name": "hdf5LockingInstructions",
+      "overloads": [
+        {
+          "signature": "hdf5LockingInstructions() -> String",
+          "params": [],
+          "return_type": "str",
+          "java_return_type": "String",
+          "is_static": true
+        }
+      ],
+      "documentation": "Java method: hdf5LockingInstructions"
+    },
+    {
+      "name": "isHdf5LockingFailure",
+      "overloads": [
+        {
+          "signature": "isHdf5LockingFailure(Throwable) -> boolean",
+          "params": [
+            {
+              "name": "t",
+              "type": "Any",
+              "java_type": "Throwable"
+            }
+          ],
+          "return_type": "bool",
+          "java_return_type": "boolean",
+          "is_static": true
+        }
+      ],
+      "documentation": "Java method: isHdf5LockingFailure"
+    },
+    {
+      "name": "isRemoteUrl",
+      "overloads": [
+        {
+          "signature": "isRemoteUrl(String) -> boolean",
+          "params": [
+            {
+              "name": "path",
+              "type": "str",
+              "java_type": "String"
+            }
+          ],
+          "return_type": "bool",
+          "java_return_type": "boolean",
+          "is_static": true
+        }
+      ],
+      "documentation": "Java method: isRemoteUrl"
+    },
+    {
+      "name": "isSpimDataXml",
+      "overloads": [
+        {
+          "signature": "isSpimDataXml(File) -> boolean",
+          "params": [
+            {
+              "name": "file",
+              "type": "str",
+              "java_type": "File"
+            }
+          ],
+          "return_type": "bool",
+          "java_return_type": "boolean",
+          "is_static": true
+        }
+      ],
+      "documentation": "Java method: isSpimDataXml"
+    },
+    {
+      "name": "levelOrigin",
+      "overloads": [
+        {
+          "signature": "levelOrigin(Source, int, int) -> double[]",
+          "params": [
+            {
+              "name": "src",
+              "type": "Any",
+              "java_type": "Source"
+            },
+            {
+              "name": "timepoint",
+              "type": "int",
+              "java_type": "int"
+            },
+            {
+              "name": "level",
+              "type": "int",
+              "java_type": "int"
+            }
+          ],
+          "return_type": "List[float]",
+          "java_return_type": "double[]",
+          "is_static": true
+        }
+      ],
+      "documentation": "Java method: levelOrigin"
+    },
+    {
+      "name": "lockImarisReads",
+      "overloads": [
+        {
+          "signature": "lockImarisReads(AbstractSpimData) -> AbstractSpimData",
+          "params": [
+            {
+              "name": "spimData",
+              "type": "Any",
+              "java_type": "AbstractSpimData"
+            }
+          ],
+          "return_type": "Any",
+          "java_return_type": "AbstractSpimData",
+          "is_static": true
+        }
+      ],
+      "documentation": "Java method: lockImarisReads"
+    },
+    {
+      "name": "openChannel",
+      "overloads": [
+        {
+          "signature": "openChannel(String, int, int) -> ChannelData",
+          "params": [
+            {
+              "name": "path",
+              "type": "str",
+              "java_type": "String"
+            },
+            {
+              "name": "channelIdx",
+              "type": "int",
+              "java_type": "int"
+            },
+            {
+              "name": "timepoint",
+              "type": "int",
+              "java_type": "int"
+            }
+          ],
+          "return_type": "Any",
+          "java_return_type": "ChannelData",
+          "is_static": true
+        },
+        {
+          "signature": "openChannel(String, int, int, int) -> ChannelData",
+          "params": [
+            {
+              "name": "path",
+              "type": "str",
+              "java_type": "String"
+            },
+            {
+              "name": "channelIdx",
+              "type": "int",
+              "java_type": "int"
+            },
+            {
+              "name": "timepoint",
+              "type": "int",
+              "java_type": "int"
+            },
+            {
+              "name": "level",
+              "type": "int",
+              "java_type": "int"
+            }
+          ],
+          "return_type": "Any",
+          "java_return_type": "ChannelData",
+          "is_static": true
+        }
+      ],
+      "documentation": "Java method: openChannel"
+    },
+    {
+      "name": "patchImsXml",
+      "overloads": [
+        {
+          "signature": "patchImsXml(String, String) -> void",
+          "params": [
+            {
+              "name": "xmlPath",
+              "type": "str",
+              "java_type": "String"
+            },
+            {
+              "name": "base",
+              "type": "str",
+              "java_type": "String"
+            }
+          ],
+          "return_type": "None",
+          "java_return_type": "void",
+          "is_static": true
+        }
+      ],
+      "documentation": "Java method: patchImsXml"
+    },
+    {
+      "name": "resolveN5Selection",
+      "overloads": [
+        {
+          "signature": "resolveN5Selection(DataSelection, String) -> N5Sources",
+          "params": [
+            {
+              "name": "selection",
+              "type": "Any",
+              "java_type": "DataSelection"
+            },
+            {
+              "name": "name",
+              "type": "str",
+              "java_type": "String"
+            }
+          ],
+          "return_type": "Any",
+          "java_return_type": "N5Sources",
+          "is_static": true
+        }
+      ],
+      "documentation": "Java method: resolveN5Selection"
+    },
+    {
+      "name": "resolvePathToSource",
+      "overloads": [
+        {
+          "signature": "resolvePathToSource(String) -> Object",
+          "params": [
+            {
+              "name": "filePathOrUrl",
+              "type": "str",
+              "java_type": "String"
+            }
+          ],
+          "return_type": "Any",
+          "java_return_type": "Object",
+          "is_static": true
+        }
+      ],
+      "documentation": "Java method: resolvePathToSource"
+    },
+    {
+      "name": "restoreUrlScheme",
+      "overloads": [
+        {
+          "signature": "restoreUrlScheme(String) -> String",
+          "params": [
+            {
+              "name": "url",
+              "type": "str",
+              "java_type": "String"
+            }
+          ],
+          "return_type": "str",
+          "java_return_type": "String",
+          "is_static": true
+        }
+      ],
+      "documentation": "Java method: restoreUrlScheme"
+    },
+    {
+      "name": "similar",
+      "overloads": [
+        {
+          "signature": "similar(double, double) -> boolean",
+          "params": [
+            {
+              "name": "a",
+              "type": "float",
+              "java_type": "double"
+            },
+            {
+              "name": "b",
+              "type": "float",
+              "java_type": "double"
+            }
+          ],
+          "return_type": "bool",
+          "java_return_type": "boolean",
+          "is_static": true
+        }
+      ],
+      "documentation": "Java method: similar"
+    },
+    {
+      "name": "toPathString",
+      "overloads": [
+        {
+          "signature": "toPathString(File) -> String",
+          "params": [
+            {
+              "name": "f",
+              "type": "str",
+              "java_type": "File"
+            }
+          ],
+          "return_type": "str",
+          "java_return_type": "String",
+          "is_static": true
+        }
+      ],
+      "documentation": "Java method: toPathString"
+    },
+    {
+      "name": "transformScale",
+      "overloads": [
+        {
+          "signature": "transformScale(Source, int, int) -> double[]",
+          "params": [
+            {
+              "name": "src",
+              "type": "Any",
+              "java_type": "Source"
+            },
+            {
+              "name": "timepoint",
+              "type": "int",
+              "java_type": "int"
+            },
+            {
+              "name": "level",
+              "type": "int",
+              "java_type": "int"
+            }
+          ],
+          "return_type": "List[float]",
+          "java_return_type": "double[]",
+          "is_static": true
+        }
+      ],
+      "documentation": "Java method: transformScale"
+    },
+    {
+      "name": "writeBdvN5Xml",
+      "overloads": [
+        {
+          "signature": "writeBdvN5Xml(File, String, long[][], double[], String, int, String) -> void",
+          "params": [
+            {
+              "name": "xmlFile",
+              "type": "str",
+              "java_type": "File"
+            },
+            {
+              "name": "n5DirName",
+              "type": "str",
+              "java_type": "String"
+            },
+            {
+              "name": "levelDims",
+              "type": "List[List[int]]",
+              "java_type": "long[][]"
+            },
+            {
+              "name": "voxelSize",
+              "type": "List[float]",
+              "java_type": "double[]"
+            },
+            {
+              "name": "unit",
+              "type": "str",
+              "java_type": "String"
+            },
+            {
+              "name": "nTimepoints",
+              "type": "int",
+              "java_type": "int"
+            },
+            {
+              "name": "setupName",
+              "type": "str",
+              "java_type": "String"
+            }
+          ],
+          "return_type": "None",
+          "java_return_type": "void",
+          "is_static": true
+        },
+        {
+          "signature": "writeBdvN5Xml(File, String, long[][], double[], String, int, String, int) -> void",
+          "params": [
+            {
+              "name": "xmlFile",
+              "type": "str",
+              "java_type": "File"
+            },
+            {
+              "name": "n5DirName",
+              "type": "str",
+              "java_type": "String"
+            },
+            {
+              "name": "levelDims",
+              "type": "List[List[int]]",
+              "java_type": "long[][]"
+            },
+            {
+              "name": "voxelSize",
+              "type": "List[float]",
+              "java_type": "double[]"
+            },
+            {
+              "name": "unit",
+              "type": "str",
+              "java_type": "String"
+            },
+            {
+              "name": "nTimepoints",
+              "type": "int",
+              "java_type": "int"
+            },
+            {
+              "name": "setupName",
+              "type": "str",
+              "java_type": "String"
+            },
+            {
+              "name": "nChannels",
+              "type": "int",
+              "java_type": "int"
+            }
+          ],
+          "return_type": "None",
+          "java_return_type": "void",
+          "is_static": true
+        }
+      ],
+      "documentation": "Java method: writeBdvN5Xml"
+    }
+  ],
+  "constructors": [],
+  "fields": [],
+  "static_fields": []
+}
