@@ -23,7 +23,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_ENDPOINT = "org.morphonets:SNT:5.0.24-SNAPSHOT"
+DEFAULT_ENDPOINT = "org.morphonets:SNT:5.0.90"
 DEFAULT_SKIP = ["sc.fiji.snt.gui.cmds", "sc.fiji.snt.plugin", "sc.fiji.snt.plugin.ij1"]
 BASE = "sc.fiji.snt"
 

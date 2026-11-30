@@ -295,7 +295,7 @@ Related options of `initialize()`:
 |---|---|
 | `source="maven"` (alias `"remote"`) | Ignore any configured Fiji and use Maven |
 | `source="fiji"` (alias `"local"`) | Require a local Fiji: if none is configured, common install locations are searched and, when `interactive=True`, you are asked for the path |
-| `snt_version="5.0.24"` | Maven only: SNT version to download (also settable with the `SNT_VERSION` environment variable) |
+| `snt_version="5.0.90"` | Maven only: SNT version to download (also settable with the `SNT_VERSION` environment variable) |
 | `extras=[...]` | Maven only: additional Maven endpoints; `[]` skips the defaults (BigVolumeViewer). The JogAmp natives for your platform (needed by `Viewer3D`) are always added |
 
 The Fiji location can also be configured from the command line:

@@ -14,7 +14,7 @@ from ._platform import python_arch
 SNT_GROUP_ARTIFACT = "org.morphonets:SNT"
 
 # SNT version resolved from Maven Central/SciJava when none is requested.
-DEFAULT_SNT_VERSION = "5.0.24"
+DEFAULT_SNT_VERSION = "5.0.90"
 
 # Optional runtime dependencies that are not declared by SNT's pom (provided by
 # Fiji when running against a Fiji install). Bvv/Bdv curated classes need them.
