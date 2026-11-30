@@ -103,6 +103,10 @@ Next time, activate the environment again before using PySNT. Notes:
   retry.
 - `pysnt[all]` includes all optional features except `napari` (heavy, Qt-based). For the basic, core install, use
   `pysnt` instead. Or pick extras individually: `display`, `gui`, `java`, `info`, `napari`.
+- The `napari` extra pulls PyQt6. Its newest wheels need macOS 14+ (PyQt6 6.12) or Linux with glibc 2.34+ (PyQt6 6.10+,
+  e.g., Ubuntu 22.04+). On older systems pip falls back to compiling PyQt6 from source, which is very slow and may
+  fail. In this case, install an older PyQt6 first, then the extra: `pip install "PyQt6<6.12"` (macOS 11-13) or
+  `pip install "PyQt6<6.10"` (older Linux), followed by `pip install "pysnt[napari]"`.
 - [uv](https://docs.astral.sh/uv/) users can run the same commands with `uv venv` and `uv pip install`.
 
 ```{note}
