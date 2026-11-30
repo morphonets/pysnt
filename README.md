@@ -143,6 +143,13 @@ python -m pytest tests -q
 
 # 5. Have a look at ./dev/README.md for common workflows
 ```
+Prefer [pixi](https://pixi.sh)? The repository ships a workspace (JDK 21, Python 3.12, cairo; see `pixi.lock`), so no
+manual setup is needed:
+```bash
+pixi run -e test pytest tests -q   # tests
+pixi run -e dev python             # everything, incl. napari (needs macOS 14+ on Apple Silicon)
+pixi shell -e docs                 # docs tools; use any extra name as environment (all, display, gui, ...)
+```
 Prefer conda/mamba? `mamba env create -f environment-dev.yml && mamba activate pysnt-dev && pip install -e .[dev]`
 does the same. Select the resulting interpreter in your IDE (see the
 [install docs](https://pysnt.readthedocs.io/en/latest/install.html#choosing-an-interpreter-ides-and-notebooks)).
@@ -160,7 +167,8 @@ pysnt/
 ├── dev/                 # development utilities and templates (see dev/README.md)
 ├── dev/scripts/         # SNT sync, stub generation, and documentation scripts
 ├── .github/workflows/   # CI: tests, lowest-dependency tests, docs build
-├── pyproject.toml       # packaging metadata, dependency floors, and extras
+├── pyproject.toml       # packaging metadata, dependency floors, extras, and pixi workspace
+├── pixi.lock            # locked pixi environments (osx-arm64, linux-64, win-64)
 ├── requirements*.txt    # pip equivalents (core, optional features, development)
 └── environment*.yml     # conda-compatible equivalents (min, full, development)
 ```
