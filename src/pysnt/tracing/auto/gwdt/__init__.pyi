@@ -4,7 +4,7 @@ from typing import Any, List, Dict, Optional, Union, overload, Set, Callable, Tu
 from typing_extensions import deprecated
 
 class ArrayStorageBackend:
-    """sc.fiji.snt.tracing.auto.gwdt.ArrayStorageBackend  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.tracing.auto.gwdt.ArrayStorageBackend  (SNT 5.0.90)"""
     def __init__(self, dims: List[int], /) -> None: ...
     def buildGraph(self, dims: List[int], spacing: List[float], threshold: float, /) -> DirectedWeightedGraph: ...
     def computeGWDT(self, source: Any, threshold: float, spacing: List[float], minIntensity: float, maxIntensity: float, /) -> None: ...
@@ -30,7 +30,7 @@ class ArrayStorageBackend:
 
 
 class DiskBackedStorageBackend:
-    """sc.fiji.snt.tracing.auto.gwdt.DiskBackedStorageBackend  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.tracing.auto.gwdt.DiskBackedStorageBackend  (SNT 5.0.90)"""
     @overload
     def __init__(self, dims: List[int], /) -> None: ...
     @overload
@@ -58,7 +58,7 @@ class DiskBackedStorageBackend:
 
 
 class SparseStorageBackend:
-    """sc.fiji.snt.tracing.auto.gwdt.SparseStorageBackend  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.tracing.auto.gwdt.SparseStorageBackend  (SNT 5.0.90)"""
     def __init__(self, dims: List[int], /) -> None: ...
     def buildGraph(self, dims: List[int], spacing: List[float], threshold: float, /) -> DirectedWeightedGraph: ...
     def computeGWDT(self, source: Any, threshold: float, spacing: List[float], minIntensity: float, maxIntensity: float, /) -> None: ...

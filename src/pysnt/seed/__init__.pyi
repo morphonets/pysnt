@@ -4,7 +4,7 @@ from typing import Any, List, Dict, Optional, Union, overload, Set, Callable, Tu
 from typing_extensions import deprecated
 
 class LabelsToSeeds:
-    """sc.fiji.snt.seed.LabelsToSeeds  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.seed.LabelsToSeeds  (SNT 5.0.90)"""
     def __init__(self, *args: Any, **kwargs: Any) -> None: ...
     @staticmethod
     def compute(imp: Any, minConfidence: float, type: str, source: str, /) -> List[Any]: ...
@@ -16,7 +16,7 @@ class LabelsToSeeds:
 
 
 class SeedConfidence:
-    """sc.fiji.snt.seed.SeedConfidence  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.seed.SeedConfidence  (SNT 5.0.90)"""
     def __init__(self, *args: Any, **kwargs: Any) -> None: ...
     @staticmethod
     def percentileClipNormalize(scores: List[float], clipPercent: float, /) -> List[float]: ...
@@ -24,7 +24,7 @@ class SeedConfidence:
 
 
 class SeedOverlay:
-    """sc.fiji.snt.seed.SeedOverlay  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.seed.SeedOverlay  (SNT 5.0.90)"""
     DEFAULT_COLOR_TABLE_NAME: ClassVar[str]
     def __init__(self) -> None: ...
     def add(self, seed: SeedPoint, /) -> None: ...
@@ -84,7 +84,7 @@ class SeedOverlay:
 
 
 class SeedPoint:
-    """sc.fiji.snt.seed.SeedPoint  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.seed.SeedPoint  (SNT 5.0.90)"""
     CT_UNSET: ClassVar[int]
     TAG_UNSET: ClassVar[str]
     channel: int
@@ -119,7 +119,7 @@ class SeedPoint:
 
 
 class SeedRois:
-    """sc.fiji.snt.seed.SeedRois  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.seed.SeedRois  (SNT 5.0.90)"""
     def __init__(self, *args: Any, **kwargs: Any) -> None: ...
     @overload
     @staticmethod

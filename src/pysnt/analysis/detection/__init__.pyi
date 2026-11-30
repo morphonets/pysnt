@@ -4,7 +4,7 @@ from typing import Any, List, Dict, Optional, Union, overload, Set, Callable, Tu
 from typing_extensions import deprecated
 
 class AlongPathDetector:
-    """sc.fiji.snt.analysis.detection.AlongPathDetector  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.analysis.detection.AlongPathDetector  (SNT 5.0.90)"""
     def __init__(self, *args: Any, **kwargs: Any) -> None: ...
     @overload
     @staticmethod
@@ -16,7 +16,7 @@ class AlongPathDetector:
 
 
 class Detection:
-    """sc.fiji.snt.analysis.detection.Detection  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.analysis.detection.Detection  (SNT 5.0.90)"""
     distanceFromSkeleton: float
     intensity: float
     labelValue: int
@@ -39,7 +39,7 @@ class Detection:
 
 
 class DetectorUtils:
-    """sc.fiji.snt.analysis.detection.DetectorUtils  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.analysis.detection.DetectorUtils  (SNT 5.0.90)"""
     def __init__(self, *args: Any, **kwargs: Any) -> None: ...
     @staticmethod
     def assignToNearestPaths(detections: List[Any], allPaths: List[Any], /) -> List[Any]: ...
@@ -59,7 +59,7 @@ class DetectorUtils:
 
 
 class LabelProximityDetector:
-    """sc.fiji.snt.analysis.detection.LabelProximityDetector  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.analysis.detection.LabelProximityDetector  (SNT 5.0.90)"""
     def __init__(self, *args: Any, **kwargs: Any) -> None: ...
     @staticmethod
     def detect(paths: List[Any], labelImg: Any, config: Any, /) -> List[Any]: ...
@@ -67,7 +67,7 @@ class LabelProximityDetector:
 
 
 class PeripathDetector:
-    """sc.fiji.snt.analysis.detection.PeripathDetector  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.analysis.detection.PeripathDetector  (SNT 5.0.90)"""
     def __init__(self, *args: Any, **kwargs: Any) -> None: ...
     @overload
     @staticmethod

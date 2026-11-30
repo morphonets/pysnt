@@ -4,7 +4,7 @@ from typing import Any, List, Dict, Optional, Union, overload, Set, Callable, Tu
 from typing_extensions import deprecated
 
 class BiSearch:
-    """sc.fiji.snt.tracing.BiSearch  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.tracing.BiSearch  (SNT 5.0.90)"""
     @overload
     def __init__(self, snt: SNT, start_x: int, start_y: int, start_z: int, goal_x: int, goal_y: int, goal_z: int, /) -> None: ...
     @overload
@@ -24,7 +24,7 @@ class BiSearch:
 
 
 class BiSearchNode:
-    """sc.fiji.snt.tracing.BiSearchNode  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.tracing.BiSearchNode  (SNT 5.0.90)"""
     @overload
     def __init__(self) -> None: ...
     @overload
@@ -75,7 +75,7 @@ class BiSearchNode:
 
 
 class CrossSectionUtils:
-    """sc.fiji.snt.tracing.CrossSectionUtils  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.tracing.CrossSectionUtils  (SNT 5.0.90)"""
     def __init__(self, *args: Any, **kwargs: Any) -> None: ...
     @staticmethod
     def applyAnnularMask(fp: Any, innerRadius: float, outerRadius: float, /) -> None: ...
@@ -105,7 +105,7 @@ class CrossSectionUtils:
 
 
 class DefaultSearchNode:
-    """sc.fiji.snt.tracing.DefaultSearchNode  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.tracing.DefaultSearchNode  (SNT 5.0.90)"""
     f: float
     g: float
     h: float
@@ -137,7 +137,7 @@ class DefaultSearchNode:
 
 
 class FillerThread:
-    """sc.fiji.snt.tracing.FillerThread  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.tracing.FillerThread  (SNT 5.0.90)"""
     @overload
     def __init__(self, dataset: Any, initialThreshold: float, costFunction: Any, /) -> None: ...
     @overload
@@ -182,7 +182,7 @@ class FillerThread:
 
 
 class SearchNode:
-    """sc.fiji.snt.tracing.SearchNode  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.tracing.SearchNode  (SNT 5.0.90)"""
     def __init__(self, *args: Any, **kwargs: Any) -> None: ...
     def getX(self) -> int: ...
     def getY(self) -> int: ...
@@ -191,7 +191,7 @@ class SearchNode:
 
 
 class SearchThread:
-    """sc.fiji.snt.tracing.SearchThread  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.tracing.SearchThread  (SNT 5.0.90)"""
     CANCELLED: ClassVar[int]
     CLOSED_FROM_GOAL: ClassVar[int]
     CLOSED_FROM_START: ClassVar[int]
@@ -219,7 +219,7 @@ class SearchThread:
 
 
 class TracerThread:
-    """sc.fiji.snt.tracing.TracerThread  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.tracing.TracerThread  (SNT 5.0.90)"""
     @overload
     def __init__(self, snt: SNT, start_x: int, start_y: int, start_z: int, goal_x: int, goal_y: int, goal_z: int, /) -> None: ...
     @overload

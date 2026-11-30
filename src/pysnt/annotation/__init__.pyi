@@ -4,7 +4,7 @@ from typing import Any, List, Dict, Optional, Union, overload, Set, Callable, Tu
 from typing_extensions import deprecated
 
 class AllenCompartment:
-    """sc.fiji.snt.annotation.AllenCompartment  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.annotation.AllenCompartment  (SNT 5.0.90)"""
     @overload
     def __init__(self, uuid: Any, /) -> None: ...
     @overload
@@ -36,7 +36,7 @@ class AllenCompartment:
 
 
 class AllenUtils:
-    """sc.fiji.snt.annotation.AllenUtils  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.annotation.AllenUtils  (SNT 5.0.90)"""
     BRAIN_ROOT_ID: ClassVar[int]
     VERSION: ClassVar[str]
     def __init__(self, *args: Any, **kwargs: Any) -> None: ...
@@ -99,7 +99,7 @@ class AllenUtils:
 
 
 class InsectBrainCompartment:
-    """sc.fiji.snt.annotation.InsectBrainCompartment  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.annotation.InsectBrainCompartment  (SNT 5.0.90)"""
     def __init__(self, *args: Any, **kwargs: Any) -> None: ...
     def acronym(self) -> str: ...
     def aliases(self) -> List[str]: ...
@@ -119,7 +119,7 @@ class InsectBrainCompartment:
 
 
 class InsectBrainUtils:
-    """sc.fiji.snt.annotation.InsectBrainUtils  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.annotation.InsectBrainUtils  (SNT 5.0.90)"""
     def __init__(self, *args: Any, **kwargs: Any) -> None: ...
     @staticmethod
     def getAllNeuronIDs() -> List[Any]: ...
@@ -137,7 +137,7 @@ class InsectBrainUtils:
 
 
 class VFBUtils:
-    """sc.fiji.snt.annotation.VFBUtils  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.annotation.VFBUtils  (SNT 5.0.90)"""
     def __init__(self, *args: Any, **kwargs: Any) -> None: ...
     @staticmethod
     def brainBarycentre(templateBrain: str, /) -> SNTPoint: ...
@@ -157,7 +157,7 @@ class VFBUtils:
 
 
 class ZBAtlasUtils:
-    """sc.fiji.snt.annotation.ZBAtlasUtils  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.annotation.ZBAtlasUtils  (SNT 5.0.90)"""
     def __init__(self, *args: Any, **kwargs: Any) -> None: ...
     @staticmethod
     def brainBarycentre() -> SNTPoint: ...

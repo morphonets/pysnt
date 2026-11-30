@@ -4,7 +4,7 @@ from typing import Any, List, Dict, Optional, Union, overload, Set, Callable, Tu
 from typing_extensions import deprecated
 
 class ShollOverlay:
-    """sc.fiji.snt.analysis.sholl.gui.ShollOverlay  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.analysis.sholl.gui.ShollOverlay  (SNT 5.0.90)"""
     COUNT: ClassVar[str]
     POINTS: ClassVar[str]
     PROP: ClassVar[str]
@@ -58,7 +58,7 @@ class ShollOverlay:
 
 
 class ShollPlot:
-    """sc.fiji.snt.analysis.sholl.gui.ShollPlot  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.analysis.sholl.gui.ShollPlot  (SNT 5.0.90)"""
     THICK_LINE: ClassVar[int]
     @overload
     def __init__(self, profile: Profile, /) -> None: ...
@@ -111,7 +111,7 @@ class ShollPlot:
 
 
 class ShollTable:
-    """sc.fiji.snt.analysis.sholl.gui.ShollTable  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.analysis.sholl.gui.ShollTable  (SNT 5.0.90)"""
     @overload
     def __init__(self) -> None: ...
     @overload

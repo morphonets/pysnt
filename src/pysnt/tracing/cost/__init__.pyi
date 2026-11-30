@@ -4,7 +4,7 @@ from typing import Any, List, Dict, Optional, Union, overload, Set, Callable, Tu
 from typing_extensions import deprecated
 
 class Difference:
-    """sc.fiji.snt.tracing.cost.Difference  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.tracing.cost.Difference  (SNT 5.0.90)"""
     def __init__(self, min: float, max: float, /) -> None: ...
     def costMovingTo(self, valueAtNewPoint: float, /) -> float: ...
     def minStepCost(self) -> float: ...
@@ -12,7 +12,7 @@ class Difference:
 
 
 class DifferenceSq:
-    """sc.fiji.snt.tracing.cost.DifferenceSq  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.tracing.cost.DifferenceSq  (SNT 5.0.90)"""
     MIN_COST_PER_UNIT_DISTANCE: ClassVar[float]
     def __init__(self, min: float, max: float, /) -> None: ...
     def costMovingTo(self, valueAtNewPoint: float, /) -> float: ...
@@ -21,7 +21,7 @@ class DifferenceSq:
 
 
 class OneMinusErf:
-    """sc.fiji.snt.tracing.cost.OneMinusErf  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.tracing.cost.OneMinusErf  (SNT 5.0.90)"""
     def __init__(self, max: float, average: float, standardDeviation: float, /) -> None: ...
     def costMovingTo(self, valueAtNewPoint: float, /) -> float: ...
     def getZFudge(self) -> float: ...
@@ -31,7 +31,7 @@ class OneMinusErf:
 
 
 class Reciprocal:
-    """sc.fiji.snt.tracing.cost.Reciprocal  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.tracing.cost.Reciprocal  (SNT 5.0.90)"""
     CONST_8: ClassVar[float]
     MIN_COST_PER_UNIT_DISTANCE: ClassVar[float]
     RECIPROCAL_FUDGE: ClassVar[float]

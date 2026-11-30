@@ -4,7 +4,7 @@ from typing import Any, List, Dict, Optional, Union, overload, Set, Callable, Tu
 from typing_extensions import deprecated
 
 class ImageParser2D:
-    """sc.fiji.snt.analysis.sholl.parsers.ImageParser2D  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.analysis.sholl.parsers.ImageParser2D  (SNT 5.0.90)"""
     MAX_N_SPANS: ClassVar[int]
     MEAN: ClassVar[int]
     MEDIAN: ClassVar[int]
@@ -53,7 +53,7 @@ class ImageParser2D:
 
 
 class ImageParser3D:
-    """sc.fiji.snt.analysis.sholl.parsers.ImageParser3D  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.analysis.sholl.parsers.ImageParser3D  (SNT 5.0.90)"""
     @overload
     def __init__(self, imp: Any, /) -> None: ...
     @overload
@@ -90,7 +90,7 @@ class ImageParser3D:
 
 
 class TreeParser:
-    """sc.fiji.snt.analysis.sholl.parsers.TreeParser  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.analysis.sholl.parsers.TreeParser  (SNT 5.0.90)"""
     ROOT_NODES_ANY: ClassVar[int]
     ROOT_NODES_APICAL_DENDRITE: ClassVar[int]
     ROOT_NODES_AXON: ClassVar[int]

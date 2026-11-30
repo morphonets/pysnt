@@ -4,7 +4,7 @@ from typing import Any, List, Dict, Optional, Union, overload, Set, Callable, Tu
 from typing_extensions import deprecated
 
 class GrowthAnalyzer:
-    """sc.fiji.snt.analysis.growth.GrowthAnalyzer  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.analysis.growth.GrowthAnalyzer  (SNT 5.0.90)"""
     DEFAULT_ABSOLUTE_WINDOW_SIZE: ClassVar[int]
     DEFAULT_BASE_THRESHOLD_FRACTION: ClassVar[float]
     DEFAULT_MIN_PATH_LENGTH: ClassVar[float]
@@ -43,7 +43,7 @@ class GrowthAnalyzer:
 
 
 class GrowthAnalysisResults:
-    """sc.fiji.snt.analysis.growth.GrowthAnalysisResults  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.analysis.growth.GrowthAnalysisResults  (SNT 5.0.90)"""
     def __init__(self, neuriteGrowthData: Dict[str, Any], frameInterval: float, timeUnits: str, /) -> None: ...
     def getFrameInterval(self) -> float: ...
     def getNeuriteCount(self) -> int: ...

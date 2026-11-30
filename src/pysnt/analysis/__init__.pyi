@@ -4,7 +4,7 @@ from typing import Any, List, Dict, Optional, Union, overload, Set, Callable, Tu
 from typing_extensions import deprecated
 
 class ConvexHull2D:
-    """sc.fiji.snt.analysis.ConvexHull2D  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.analysis.ConvexHull2D  (SNT 5.0.90)"""
     @overload
     def __init__(self, points: List[Any], /) -> None: ...
     @overload
@@ -19,7 +19,7 @@ class ConvexHull2D:
 
 
 class ConvexHull3D:
-    """sc.fiji.snt.analysis.ConvexHull3D  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.analysis.ConvexHull3D  (SNT 5.0.90)"""
     @overload
     def __init__(self, points: List[Any], /) -> None: ...
     @overload
@@ -34,7 +34,7 @@ class ConvexHull3D:
 
 
 class ConvexHullAnalyzer:
-    """sc.fiji.snt.analysis.ConvexHullAnalyzer  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.analysis.ConvexHullAnalyzer  (SNT 5.0.90)"""
     BOUNDARY_SIZE: ClassVar[str]
     BOXIVITY: ClassVar[str]
     COMPACTNESS_3D: ClassVar[str]
@@ -70,7 +70,7 @@ class ConvexHullAnalyzer:
 
 
 class GroupedTreeStatistics:
-    """sc.fiji.snt.analysis.GroupedTreeStatistics  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.analysis.GroupedTreeStatistics  (SNT 5.0.90)"""
     def __init__(self) -> None: ...
     @overload
     def addGroup(self, group: List[Any], groupLabel: str, /) -> None: ...
@@ -104,7 +104,7 @@ class GroupedTreeStatistics:
 
 
 class MultiSpectralRefiner:
-    """sc.fiji.snt.analysis.MultiSpectralRefiner  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.analysis.MultiSpectralRefiner  (SNT 5.0.90)"""
     @overload
     def __init__(self, imp: Any, path: Path, /) -> None: ...
     @overload
@@ -171,7 +171,7 @@ class MultiSpectralRefiner:
 
 
 class MultiTreeColorMapper:
-    """sc.fiji.snt.analysis.MultiTreeColorMapper  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.analysis.MultiTreeColorMapper  (SNT 5.0.90)"""
     ASSIGNED_VALUE: ClassVar[str]
     CABLE_LENGTH: ClassVar[str]
     HIGHEST_PATH_ORDER: ClassVar[str]
@@ -233,7 +233,7 @@ class MultiTreeColorMapper:
 
 
 class MultiTreeStatistics:
-    """sc.fiji.snt.analysis.MultiTreeStatistics  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.analysis.MultiTreeStatistics  (SNT 5.0.90)"""
     ASSIGNED_VALUE: ClassVar[str]
     AVG_BRANCH_LENGTH: ClassVar[str]
     AVG_CONTRACTION: ClassVar[str]
@@ -406,7 +406,7 @@ class MultiTreeStatistics:
 
 
 class NodeColorMapper:
-    """sc.fiji.snt.analysis.NodeColorMapper  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.analysis.NodeColorMapper  (SNT 5.0.90)"""
     BRANCH_LENGTH: ClassVar[str]
     BRANCH_ORDER: ClassVar[str]
     NEAREST_NEIGHBOR_DISTANCE: ClassVar[str]
@@ -455,7 +455,7 @@ class NodeColorMapper:
 
 
 class NodeProfiler:
-    """sc.fiji.snt.analysis.NodeProfiler  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.analysis.NodeProfiler  (SNT 5.0.90)"""
     @overload
     def __init__(self) -> None: ...
     @overload
@@ -485,7 +485,7 @@ class NodeProfiler:
 
 
 class NodeStatistics:
-    """sc.fiji.snt.analysis.NodeStatistics  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.analysis.NodeStatistics  (SNT 5.0.90)"""
     BRANCH_LENGTH: ClassVar[str]
     BRANCH_ORDER: ClassVar[str]
     NEAREST_NEIGHBOR_DISTANCE: ClassVar[str]
@@ -499,6 +499,10 @@ class NodeStatistics:
     @overload
     def __init__(self, points: List[Any], tree: Tree, /) -> None: ...
     def assignBranches(self, tree: Tree, /) -> None: ...
+    @staticmethod
+    def centroid(points: List[Any], /) -> List[float]: ...
+    @staticmethod
+    def clusterByProximity(points: List[Any], threshold: float, partitionKey: Any, /) -> List[Any]: ...
     @staticmethod
     def computeNearestNeighborDistances(points: List[Any], /) -> None: ...
     def filter(self, metric: str, lowerBound: float, upperBound: float, /) -> List[Any]: ...
@@ -526,12 +530,14 @@ class NodeStatistics:
     def getHistogram(self, metric: str, /) -> SNTChart: ...
     @staticmethod
     def getMetrics() -> List[Any]: ...
+    @staticmethod
+    def matchAcrossPartitions(points: List[Any], threshold: float, partitionKey: Any, compatibilityKey: Any, minMembers: int, /) -> List[Any]: ...
     def setLabel(self, label: str, /) -> None: ...
     def __getattr__(self, name: str) -> Any: ...
 
 
 class PCAnalyzer:
-    """sc.fiji.snt.analysis.PCAnalyzer  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.analysis.PCAnalyzer  (SNT 5.0.90)"""
     def __init__(self) -> None: ...
     @overload
     @staticmethod
@@ -558,7 +564,7 @@ class PCAnalyzer:
 
 
 class PathProfiler:
-    """sc.fiji.snt.analysis.PathProfiler  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.analysis.PathProfiler  (SNT 5.0.90)"""
     X_VALUES: ClassVar[str]
     Y_VALUES: ClassVar[str]
     @overload
@@ -623,7 +629,7 @@ class PathProfiler:
 
 
 class PathStatistics:
-    """sc.fiji.snt.analysis.PathStatistics  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.analysis.PathStatistics  (SNT 5.0.90)"""
     N_CHILDREN: ClassVar[str]
     @overload
     def __init__(self, path: Path, /) -> None: ...
@@ -786,7 +792,7 @@ class PathStatistics:
 
 
 class PathStraightener:
-    """sc.fiji.snt.analysis.PathStraightener  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.analysis.PathStraightener  (SNT 5.0.90)"""
     @overload
     def __init__(self, path: Path, imp: Any, /) -> None: ...
     @overload
@@ -800,7 +806,7 @@ class PathStraightener:
 
 
 class PersistenceAnalyzer:
-    """sc.fiji.snt.analysis.PersistenceAnalyzer  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.analysis.PersistenceAnalyzer  (SNT 5.0.90)"""
     def __init__(self, tree: Tree, /) -> None: ...
     def getBarcode(self, descriptor: str, /) -> List[Any]: ...
     @staticmethod
@@ -812,7 +818,7 @@ class PersistenceAnalyzer:
 
 
 class RootAngleAnalyzer:
-    """sc.fiji.snt.analysis.RootAngleAnalyzer  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.analysis.RootAngleAnalyzer  (SNT 5.0.90)"""
     BALANCING_FACTOR: ClassVar[str]
     CENTRIPETAL_BIAS: ClassVar[str]
     MEAN_DIRECTION: ClassVar[str]
@@ -850,7 +856,7 @@ class RootAngleAnalyzer:
 
 
 class SNTChart:
-    """sc.fiji.snt.analysis.SNTChart  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.analysis.SNTChart  (SNT 5.0.90)"""
     @overload
     def __init__(self, title: str, categoryChart: Any, /) -> None: ...
     @overload
@@ -1029,7 +1035,7 @@ class SNTChart:
 
 
 class SNTTable:
-    """sc.fiji.snt.analysis.SNTTable  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.analysis.SNTTable  (SNT 5.0.90)"""
     @overload
     def __init__(self) -> None: ...
     @overload
@@ -1112,7 +1118,7 @@ class SNTTable:
 
 
 class ShollAnalyzer:
-    """sc.fiji.snt.analysis.ShollAnalyzer  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.analysis.ShollAnalyzer  (SNT 5.0.90)"""
     DECAY: ClassVar[str]
     MAX: ClassVar[str]
     MAX_FITTED: ClassVar[str]
@@ -1140,7 +1146,7 @@ class ShollAnalyzer:
 
 
 class StrahlerAnalyzer:
-    """sc.fiji.snt.analysis.StrahlerAnalyzer  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.analysis.StrahlerAnalyzer  (SNT 5.0.90)"""
     def __init__(self, tree: Tree, /) -> None: ...
     @staticmethod
     def classify(graph: DirectedWeightedGraph, reverseOrder: bool, /) -> None: ...
@@ -1168,7 +1174,7 @@ class StrahlerAnalyzer:
 
 
 class TreeColorMapper:
-    """sc.fiji.snt.analysis.TreeColorMapper  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.analysis.TreeColorMapper  (SNT 5.0.90)"""
     INTER_NODE_ANGLE: ClassVar[str]
     INTER_NODE_DISTANCE: ClassVar[str]
     NODE_RADIUS: ClassVar[str]
@@ -1242,7 +1248,7 @@ class TreeColorMapper:
 
 
 class TreeStatistics:
-    """sc.fiji.snt.analysis.TreeStatistics  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.analysis.TreeStatistics  (SNT 5.0.90)"""
     AVG_SPINE_DENSITY: ClassVar[str]
     BRANCH_CONTRACTION: ClassVar[str]
     BRANCH_EXTENSION_ANGLE: ClassVar[str]

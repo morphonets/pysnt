@@ -4,7 +4,7 @@ from typing import Any, List, Dict, Optional, Union, overload, Set, Callable, Tu
 from typing_extensions import deprecated
 
 class AutoTraceConfig:
-    """sc.fiji.snt.tracing.auto.AutoTraceConfig  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.tracing.auto.AutoTraceConfig  (SNT 5.0.90)"""
     def __init__(self, *args: Any, **kwargs: Any) -> None: ...
     def addWarning(self, warning: str, /) -> None: ...
     def applyTo(self, tracer: Any, /) -> None: ...
@@ -41,7 +41,7 @@ class AutoTraceConfig:
 
 
 class AutoTracer:
-    """sc.fiji.snt.tracing.auto.AutoTracer  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.tracing.auto.AutoTracer  (SNT 5.0.90)"""
     ROI_CENTROID: ClassVar[int]
     ROI_CENTROID_WEIGHTED: ClassVar[int]
     ROI_CONTAINED: ClassVar[int]
@@ -58,7 +58,7 @@ class AutoTracer:
 
 
 class BinaryTracer:
-    """sc.fiji.snt.tracing.auto.BinaryTracer  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.tracing.auto.BinaryTracer  (SNT 5.0.90)"""
     LOWEST_INTENSITY_BRANCH: ClassVar[int]
     LOWEST_INTENSITY_VOXEL: ClassVar[int]
     MOST_DISTAL: ClassVar[int]
@@ -108,7 +108,7 @@ class BinaryTracer:
 
 
 class DiskBackedGWDTTracer:
-    """sc.fiji.snt.tracing.auto.DiskBackedGWDTTracer  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.tracing.auto.DiskBackedGWDTTracer  (SNT 5.0.90)"""
     @overload
     def __init__(self, source: Any, /) -> None: ...
     @overload
@@ -213,7 +213,7 @@ class DiskBackedGWDTTracer:
 
 
 class GWDTTracer:
-    """sc.fiji.snt.tracing.auto.GWDTTracer  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.tracing.auto.GWDTTracer  (SNT 5.0.90)"""
     @overload
     def __init__(self, source: Any, /) -> None: ...
     @overload
@@ -318,7 +318,7 @@ class GWDTTracer:
 
 
 class GWDTTracerFactory:
-    """sc.fiji.snt.tracing.auto.GWDTTracerFactory  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.tracing.auto.GWDTTracerFactory  (SNT 5.0.90)"""
     def __init__(self) -> None: ...
     @overload
     @staticmethod
@@ -350,7 +350,7 @@ class GWDTTracerFactory:
 
 
 class RootDetector:
-    """sc.fiji.snt.tracing.auto.RootDetector  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.tracing.auto.RootDetector  (SNT 5.0.90)"""
     def __init__(self, radius: float, /) -> None: ...
     def detect(self, trees: List[Any], /) -> List[Any]: ...
     def setPercentileClip(self, percentileClip: float, /) -> None: ...
@@ -360,7 +360,7 @@ class RootDetector:
 
 
 class SomaUtils:
-    """sc.fiji.snt.tracing.auto.SomaUtils  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.tracing.auto.SomaUtils  (SNT 5.0.90)"""
     OUTPUT_CIRCLE: ClassVar[str]
     OUTPUT_CONTOUR: ClassVar[str]
     OUTPUT_POINT: ClassVar[str]
@@ -393,6 +393,9 @@ class SomaUtils:
     @overload
     @staticmethod
     def detectAllSomas(source: Any, threshold: float, zSlice: int, minRadius: float, minSomaDistance: float, /) -> List[Any]: ...
+    @overload
+    @staticmethod
+    def detectAllSomas(source: Any, threshold: float, minRadius: float, minSomaDistance: float, cancelled: Any, /) -> List[Any]: ...
     @overload
     @staticmethod
     def detectSoma(source: Any, /) -> Any: ...
@@ -443,7 +446,7 @@ class SomaUtils:
 
 
 class SparseGWDTTracer:
-    """sc.fiji.snt.tracing.auto.SparseGWDTTracer  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.tracing.auto.SparseGWDTTracer  (SNT 5.0.90)"""
     @overload
     def __init__(self, source: Any, /) -> None: ...
     @overload
@@ -548,7 +551,7 @@ class SparseGWDTTracer:
 
 
 class TuftDetector:
-    """sc.fiji.snt.tracing.auto.TuftDetector  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.tracing.auto.TuftDetector  (SNT 5.0.90)"""
     def __init__(self, radius: float, /) -> None: ...
     @overload
     def detect(self, tree: Tree, types: List[Any], /) -> List[Any]: ...

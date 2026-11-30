@@ -4,7 +4,7 @@ from typing import Any, List, Dict, Optional, Union, overload, Set, Callable, Tu
 from typing_extensions import deprecated
 
 class LinearProfileStats:
-    """sc.fiji.snt.analysis.sholl.math.LinearProfileStats  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.analysis.sholl.math.LinearProfileStats  (SNT 5.0.90)"""
     @overload
     def __init__(self, profile: Profile, /) -> None: ...
     @overload
@@ -107,7 +107,7 @@ class LinearProfileStats:
 
 
 class NormalizedProfileStats:
-    """sc.fiji.snt.analysis.sholl.math.NormalizedProfileStats  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.analysis.sholl.math.NormalizedProfileStats  (SNT 5.0.90)"""
     @overload
     def __init__(self, profile: Profile, normalizationFlag: int, /) -> None: ...
     @overload
@@ -144,7 +144,7 @@ class NormalizedProfileStats:
 
 
 class PolarProfileStats:
-    """sc.fiji.snt.analysis.sholl.math.PolarProfileStats  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.analysis.sholl.math.PolarProfileStats  (SNT 5.0.90)"""
     @overload
     def __init__(self, profile: Profile, /) -> None: ...
     @overload
@@ -203,7 +203,7 @@ class PolarProfileStats:
 
 
 class ShollStats:
-    """sc.fiji.snt.analysis.sholl.math.ShollStats  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.analysis.sholl.math.ShollStats  (SNT 5.0.90)"""
     ANNULUS: ClassVar[int]
     AREA: ClassVar[int]
     GUESS_SLOG: ClassVar[int]

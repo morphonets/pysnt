@@ -4,7 +4,7 @@ from typing import Any, List, Dict, Optional, Union, overload, Set, Callable, Tu
 from typing_extensions import deprecated
 
 class Frangi:
-    """sc.fiji.snt.filter.Frangi  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.filter.Frangi  (SNT 5.0.90)"""
     @overload
     def __init__(self, scales: List[float], spacing: List[float], stackMax: float, /) -> None: ...
     @overload
@@ -25,7 +25,7 @@ class Frangi:
 
 
 class Tubeness:
-    """sc.fiji.snt.filter.Tubeness  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.filter.Tubeness  (SNT 5.0.90)"""
     @overload
     def __init__(self) -> None: ...
     @overload
@@ -51,7 +51,7 @@ class Tubeness:
 
 
 class SpectralSimilarity:
-    """sc.fiji.snt.filter.SpectralSimilarity  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.filter.SpectralSimilarity  (SNT 5.0.90)"""
     @overload
     def __init__(self, referenceColor: List[float], numThreads: int, /) -> None: ...
     @overload

@@ -4,14 +4,14 @@ from typing import Any, List, Dict, Optional, Union, overload, Set, Callable, Tu
 from typing_extensions import deprecated
 
 class Dijkstra:
-    """sc.fiji.snt.tracing.heuristic.Dijkstra  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.tracing.heuristic.Dijkstra  (SNT 5.0.90)"""
     def __init__(self) -> None: ...
     def estimateCostToGoal(self, current_x: int, current_y: int, current_z: int, goal_x: int, goal_y: int, goal_z: int, /) -> float: ...
     def __getattr__(self, name: str) -> Any: ...
 
 
 class Euclidean:
-    """sc.fiji.snt.tracing.heuristic.Euclidean  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.tracing.heuristic.Euclidean  (SNT 5.0.90)"""
     @overload
     def __init__(self, calibration: Any, /) -> None: ...
     @overload
@@ -21,7 +21,7 @@ class Euclidean:
 
 
 class Heuristic:
-    """sc.fiji.snt.tracing.heuristic.Heuristic  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.tracing.heuristic.Heuristic  (SNT 5.0.90)"""
     def __init__(self, *args: Any, **kwargs: Any) -> None: ...
     def estimateCostToGoal(self, current_x: int, current_y: int, current_z: int, goal_x: int, goal_y: int, goal_z: int, /) -> float: ...
     def __getattr__(self, name: str) -> Any: ...

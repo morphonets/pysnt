@@ -4,7 +4,7 @@ from typing import Any, List, Dict, Optional, Union, overload, Set, Callable, Tu
 from typing_extensions import deprecated
 
 class Profile:
-    """sc.fiji.snt.analysis.sholl.Profile  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.analysis.sholl.Profile  (SNT 5.0.90)"""
     @overload
     def __init__(self) -> None: ...
     @overload
@@ -67,7 +67,7 @@ class Profile:
 
 
 class ProfileEntry:
-    """sc.fiji.snt.analysis.sholl.ProfileEntry  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.analysis.sholl.ProfileEntry  (SNT 5.0.90)"""
     count: float
     extra: float
     length: float
@@ -92,7 +92,7 @@ class ProfileEntry:
 
 
 class ProfileProperties:
-    """sc.fiji.snt.analysis.sholl.ProfileProperties  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.analysis.sholl.ProfileProperties  (SNT 5.0.90)"""
     HEMI_EAST: ClassVar[str]
     HEMI_NONE: ClassVar[str]
     HEMI_NORTH: ClassVar[str]

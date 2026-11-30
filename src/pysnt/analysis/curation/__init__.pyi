@@ -4,7 +4,7 @@ from typing import Any, List, Dict, Optional, Union, overload, Set, Callable, Tu
 from typing_extensions import deprecated
 
 class PlausibilityCalibrator:
-    """sc.fiji.snt.analysis.curation.PlausibilityCalibrator  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.analysis.curation.PlausibilityCalibrator  (SNT 5.0.90)"""
     BUILT_IN_PRESETS: ClassVar[List[str]]
     CURATION_EXTENSION: ClassVar[str]
     def __init__(self, trees: List[Any], /) -> None: ...
@@ -25,13 +25,13 @@ class PlausibilityCalibrator:
 
 
 class PlausibilityCheck:
-    """sc.fiji.snt.analysis.curation.PlausibilityCheck  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.analysis.curation.PlausibilityCheck  (SNT 5.0.90)"""
     def __init__(self, *args: Any, **kwargs: Any) -> None: ...
     def __getattr__(self, name: str) -> Any: ...
 
 
 class PlausibilityMonitor:
-    """sc.fiji.snt.analysis.curation.PlausibilityMonitor  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.analysis.curation.PlausibilityMonitor  (SNT 5.0.90)"""
     def __init__(self) -> None: ...
     def addWarningListener(self, listener: Any, /) -> None: ...
     def clearForkContext(self) -> None: ...

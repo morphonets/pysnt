@@ -4,7 +4,7 @@ from typing import Any, List, Dict, Optional, Union, overload, Set, Callable, Tu
 from typing_extensions import deprecated
 
 class ArraySearchImage:
-    """sc.fiji.snt.tracing.image.ArraySearchImage  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.tracing.image.ArraySearchImage  (SNT 5.0.90)"""
     def __init__(self, c: type, width: int, height: int, /) -> None: ...
     def getValue(self, x: int, y: int, /) -> Any: ...
     def iterator(self) -> Any: ...
@@ -13,7 +13,7 @@ class ArraySearchImage:
 
 
 class ListSearchImage:
-    """sc.fiji.snt.tracing.image.ListSearchImage  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.tracing.image.ListSearchImage  (SNT 5.0.90)"""
     def __init__(self, clazz: type, width: int, height: int, /) -> None: ...
     def getValue(self, x: int, y: int, /) -> Any: ...
     def iterator(self) -> Any: ...
@@ -22,7 +22,7 @@ class ListSearchImage:
 
 
 class MapSearchImage:
-    """sc.fiji.snt.tracing.image.MapSearchImage  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.tracing.image.MapSearchImage  (SNT 5.0.90)"""
     def __init__(self) -> None: ...
     def getValue(self, x: int, y: int, /) -> Any: ...
     def iterator(self) -> Any: ...
@@ -31,7 +31,7 @@ class MapSearchImage:
 
 
 class SearchImageStack:
-    """sc.fiji.snt.tracing.image.SearchImageStack  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.tracing.image.SearchImageStack  (SNT 5.0.90)"""
     @overload
     def __init__(self) -> None: ...
     @overload
@@ -45,7 +45,7 @@ class SearchImageStack:
 
 
 class SupplierUtil:
-    """sc.fiji.snt.tracing.image.SupplierUtil  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.tracing.image.SupplierUtil  (SNT 5.0.90)"""
     def __init__(self, *args: Any, **kwargs: Any) -> None: ...
     @staticmethod
     def createSupplier(clazz: Any, searchNodeClass: type, width: int, height: int, /) -> Any: ...

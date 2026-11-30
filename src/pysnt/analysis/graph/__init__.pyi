@@ -4,7 +4,7 @@ from typing import Any, List, Dict, Optional, Union, overload, Set, Callable, Tu
 from typing_extensions import deprecated
 
 class AnnotationGraph:
-    """sc.fiji.snt.analysis.graph.AnnotationGraph  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.analysis.graph.AnnotationGraph  (SNT 5.0.90)"""
     BRANCH_POINTS: ClassVar[str]
     EDGES: ClassVar[str]
     LENGTH: ClassVar[str]
@@ -41,7 +41,7 @@ class AnnotationGraph:
 
 
 class DirectedWeightedGraph:
-    """sc.fiji.snt.analysis.graph.DirectedWeightedGraph  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.analysis.graph.DirectedWeightedGraph  (SNT 5.0.90)"""
     @overload
     def __init__(self) -> None: ...
     @overload
@@ -106,7 +106,7 @@ class DirectedWeightedGraph:
 
 
 class DirectedWeightedSubgraph:
-    """sc.fiji.snt.analysis.graph.DirectedWeightedSubgraph  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.analysis.graph.DirectedWeightedSubgraph  (SNT 5.0.90)"""
     def __init__(self, *args: Any, **kwargs: Any) -> None: ...
     def getBPs(self) -> List[Any]: ...
     @overload
@@ -126,7 +126,7 @@ class DirectedWeightedSubgraph:
 
 
 class SNTGraph:
-    """sc.fiji.snt.analysis.graph.SNTGraph  (SNT 5.0.24-SNAPSHOT-0d7f17d3180fcfd922d2dc15890b4a8e99f9d7e3)"""
+    """sc.fiji.snt.analysis.graph.SNTGraph  (SNT 5.0.90)"""
     def __init__(self, *args: Any, **kwargs: Any) -> None: ...
     def applyEdges(self, operator: Any, /) -> None: ...
     def applyVertices(self, operator: Any, /) -> None: ...
